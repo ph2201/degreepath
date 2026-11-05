@@ -1,0 +1,10 @@
+/*
+!/.gitignore
+!/README.md
+!/PROPOSAL.md
+!/requirements.txt
+!/assignment1.ipynb
+!/data/
+!/results/
+data/.cache/
+__pycache__/
