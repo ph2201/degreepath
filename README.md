@@ -32,7 +32,13 @@ To run it locally instead: `pip install -r requirements.txt jupyter`, put `GEMIN
 
 It does not include which quarters courses are offered, instructors, seats or waitlists, GE requirement details, degree audits, or petition decisions on transfer credit.
 
-`python3 data/build_dataset.py` rebuilds it from catalog.ucdavis.edu using only the standard library. To add another major, edit `SOURCES`, `REQUIREMENTS`, `SUBJECTS`, `EXTRA_COURSES`, and the `wanted()` filter in that script.
+[data/ucd_npb_bs_2026-27.json](data/ucd_npb_bs_2026-27.json) has the same shape for the Neurobiology, Physiology, & Behavior B.S. (College of Biological Sciences). Its 191 courses cover every undergraduate NPB course and every course named in the requirements, the four track lists, and the college English composition list. Eight courses in the requirements are discontinued and have no entry.
+
+`python3 data/build_dataset.py [cs] [npb]` rebuilds them from catalog.ucdavis.edu using only the standard library. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` (the script's docstring lists the forms) next to the human-readable `rule`.
+
+[checker.py](checker.py) checks a plan against any of these datasets: prerequisites, unit caps, and which requirements are still missing. `python3 checker.py data/ucd_npb_bs_2026-27.json data/histories/<file>.json` prints a quick audit.
+
+[data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one file per student, in the shape of [TEMPLATE.json](data/histories/TEMPLATE.json). `major` is the dataset key (`cs` or `npb`), `track` is the NPB track, and `equivalents` maps transfer or petitioned courses to the catalog course they count as. [FORM.md](data/histories/FORM.md) has the Google Form we collect them with. Raw transcripts go in `data/histories/raw/`, which git ignores.
 
 [data/student_record.json](data/student_record.json) is my course history from OASIS, with grades, AP scores, and student ID removed. To plan for yourself, replace it with your own record in the same shape. The original run saw a version that still had my AP scores and one personal note; those were removed afterward (including from the prompts saved in `results/`), so a re-run sees slightly different input.
 

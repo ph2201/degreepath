@@ -3,8 +3,10 @@
 !/README.md
 !/PROPOSAL.md
 !/requirements.txt
+!/checker.py
 !/assignment1.ipynb
 !/data/
 !/results/
 data/.cache/
+data/histories/raw/
 __pycache__/

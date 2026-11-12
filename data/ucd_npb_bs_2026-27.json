@@ -1,0 +1,3086 @@
+{
+ "meta": {
+  "title": "UC Davis Neurobiology, Physiology, & Behavior, B.S. (College of Biological Sciences) - academic requirements dataset",
+  "catalog_year": "2026-2027",
+  "retrieved": "2026-11-11",
+  "sources": {
+   "major": "https://catalog.ucdavis.edu/departments-programs-degrees/neurobiology-physiology-behavior/neurobiology-bs/",
+   "units": "https://catalog.ucdavis.edu/undergraduate-education/university-degree-requirements/unit-requirements-limitations/",
+   "residence": "https://catalog.ucdavis.edu/undergraduate-education/university-degree-requirements/senior-residence-requirements/",
+   "biological_sciences": "https://catalog.ucdavis.edu/undergraduate-education/college-degree-requirements/biological-sciences/",
+   "course_load": "https://catalog.ucdavis.edu/academic-information-policies-regulations/registration-course-load/",
+   "pass_times": "https://catalog.ucdavis.edu/academic-information-policies-regulations/registration-course-load/registration-pass-times/",
+   "courses": "https://catalog.ucdavis.edu/courses-subject-code/<subject>/"
+  },
+  "coverage": "This dataset contains the 2026-27 catalog requirements for the Neurobiology, Physiology, & Behavior (NPB) B.S., selected university and College of Biological Sciences policies, and catalog entries for undergraduate NPB courses plus every course named in the major requirements, track lists, and the college English composition list. Courses marked discontinued in the catalog are listed in the requirements but may have no course entry. It does NOT contain: which quarters a course is offered, instructors, meeting times, seat or waitlist availability, General Education (GE) requirement details, a student's official degree audit, or decisions on transfer-credit petitions or course substitutions."
+ },
+ "degree_requirements": {
+  "degree": "Neurobiology, Physiology, & Behavior, Bachelor of Science",
+  "college": "College of Biological Sciences",
+  "minimum_major_units": 97,
+  "notes": [
+   "The major requirements are in addition to meeting University Degree Requirements & College Degree Requirements, unless otherwise noted.",
+   "Students choose one of four tracks: Neurobiology, Physiology, Organism-Environmental Interactions, or Integrative Principles. The track decides the lab course and the Track-Specific Depth Electives.",
+   "Subtotals: Preparatory Subject Matter 55-69 units; Depth Subject Matter 41-50 units; Total 96-119 units. The catalog states a 97-unit minimum."
+  ],
+  "requirements": [
+   {
+    "id": "REQ-1",
+    "section": "Preparatory Subject Matter",
+    "name": "Biological Science",
+    "rule": "Complete all. The BIS 002ABCD series is discontinued; students who started it should consult a BASC advisor about which courses complete the lower division biology requirement.",
+    "courses": [
+     "BIO 001",
+     "BIO 001L",
+     "BIO 002",
+     "BIO 002L",
+     "BIO 003"
+    ],
+    "units": "14",
+    "check": {
+     "all": [
+      "BIO 001",
+      "BIO 001L",
+      "BIO 002",
+      "BIO 002L",
+      "BIO 003"
+     ]
+    }
+   },
+   {
+    "id": "REQ-2",
+    "section": "Preparatory Subject Matter",
+    "name": "General Chemistry",
+    "rule": "Choose the 002 series or the 004 series. With BASC advisor approval, these combinations also satisfy it: CHE 004A - CHE 002A (3 units w/no lab) - CHE 002B - CHE 002C; CHE 004A, CHE 004B - CHE 002C.",
+    "courses": [
+     "CHE 002A & CHE 002B & CHE 002C",
+     "CHE 004A & CHE 004B & CHE 004C"
+    ],
+    "units": "15",
+    "check": {
+     "any": [
+      {
+       "all": [
+        "CHE 002A",
+        "CHE 002B",
+        "CHE 002C"
+       ]
+      },
+      {
+       "all": [
+        "CHE 004A",
+        "CHE 004B",
+        "CHE 004C"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "REQ-3",
+    "section": "Preparatory Subject Matter",
+    "name": "Organic Chemistry",
+    "rule": "Choose the 008 series, the 118 series, or the 128 series plus CHE 129A-B. With BASC advisor approval, these combinations also satisfy it: CHE 118A - CHE 008B; CHE 128A - CHE 128B - CHE 008B; CHE 128A - CHE 118B - CHE 118C; CHE 128A - CHE 128B - CHE 129A - CHE 118C; CHE 118A - CHE 128B - CHE 128C - CHE 129A - CHE 129B; CHE 118A - CHE 118B - CHE 128C - CHE 129B.",
+    "courses": [
+     "CHE 008A & CHE 008B",
+     "CHE 118A & CHE 118B & CHE 118C",
+     "CHE 128A & CHE 128B & CHE 128C & CHE 129A & CHE 129B"
+    ],
+    "units": "6-13",
+    "check": {
+     "any": [
+      {
+       "all": [
+        "CHE 008A",
+        "CHE 008B"
+       ]
+      },
+      {
+       "all": [
+        "CHE 118A",
+        "CHE 118B",
+        "CHE 118C"
+       ]
+      },
+      {
+       "all": [
+        "CHE 128A",
+        "CHE 128B",
+        "CHE 128C",
+        "CHE 129A",
+        "CHE 129B"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "REQ-4",
+    "section": "Preparatory Subject Matter",
+    "name": "Mathematics",
+    "rule": "Choose the 017 series or the 021 series (021 recommended). With BASC advisor approval, these combinations also satisfy it: MAT 021A - MAT 017B - MAT 017C; MAT 017A - MAT 021B.",
+    "courses": [
+     "MAT 017A & MAT 017B & MAT 017C",
+     "MAT 021A & MAT 021B & MAT 021C"
+    ],
+    "units": "8-12",
+    "check": {
+     "any": [
+      {
+       "all": [
+        "MAT 017A",
+        "MAT 017B",
+        "MAT 017C"
+       ]
+      },
+      {
+       "all": [
+        "MAT 021A",
+        "MAT 021B",
+        "MAT 021C"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "REQ-5",
+    "section": "Preparatory Subject Matter",
+    "name": "Physics",
+    "rule": "Choose the 007 series or the 009 series. With PHY department and BASC advisor approval, the series can be blended: PHY 009A - PHY 009B - PHY 007B - PHY 007C; PHY 009A - PHY 009C - PHY 007A - PHY 007C.",
+    "courses": [
+     "PHY 007A & PHY 007B & PHY 007C",
+     "PHY 009A & PHY 009B & PHY 009C"
+    ],
+    "units": "12-15",
+    "check": {
+     "any": [
+      {
+       "all": [
+        "PHY 007A",
+        "PHY 007B",
+        "PHY 007C"
+       ]
+      },
+      {
+       "all": [
+        "PHY 009A",
+        "PHY 009B",
+        "PHY 009C"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "REQ-6",
+    "section": "Depth Subject Matter",
+    "name": "Genes & Gene Expression",
+    "rule": "BIS 101 or BIS 101V",
+    "courses": [
+     "BIS 101",
+     "BIS 101V"
+    ],
+    "units": "4",
+    "check": {
+     "any": [
+      "BIS 101",
+      "BIS 101V"
+     ]
+    }
+   },
+   {
+    "id": "REQ-7",
+    "section": "Depth Subject Matter",
+    "name": "Biomolecules & Metabolism",
+    "rule": "BIS 105, or (BIS 102 or BIS 102V) and BIS 103",
+    "courses": [
+     "BIS 105",
+     "BIS 102 & BIS 103",
+     "BIS 102V & BIS 103"
+    ],
+    "units": "3-6",
+    "check": {
+     "any": [
+      "BIS 105",
+      {
+       "all": [
+        {
+         "any": [
+          "BIS 102",
+          "BIS 102V"
+         ]
+        },
+        "BIS 103"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "REQ-8",
+    "section": "Depth Subject Matter",
+    "name": "NPB Foundations",
+    "rule": "Complete all",
+    "courses": [
+     "NPB 110A",
+     "NPB 110B",
+     "NPB 110C"
+    ],
+    "units": "15",
+    "check": {
+     "all": [
+      "NPB 110A",
+      "NPB 110B",
+      "NPB 110C"
+     ]
+    }
+   },
+   {
+    "id": "REQ-9",
+    "section": "Depth Subject Matter",
+    "name": "Statistics",
+    "rule": "Complete STA 100",
+    "courses": [
+     "STA 100"
+    ],
+    "units": "4",
+    "check": "STA 100"
+   },
+   {
+    "id": "REQ-10",
+    "section": "Depth Subject Matter",
+    "name": "Laboratory Requirement",
+    "rule": "Choose 3 units of laboratory work from the track-specific list: Neurobiology track NPB 100L; Physiology track NPB 101L; Organism-Environmental Interactions track NPB 101L; Integrative Principles track NPB 100L or NPB 101L.",
+    "courses": [
+     "NPB 100L",
+     "NPB 101L"
+    ],
+    "units": "3",
+    "check": {
+     "by_track": {
+      "Neurobiology": "NPB 100L",
+      "Physiology": "NPB 101L",
+      "Organism-Environmental Interactions": "NPB 101L",
+      "Integrative Principles": {
+       "any": [
+        "NPB 100L",
+        "NPB 101L"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-11",
+    "section": "Depth Subject Matter",
+    "name": "Depth Electives",
+    "rule": "A minimum of four depth electives: three Track-Specific Depth Electives from the student's track and one Additional Depth Elective that is not used for any other major requirement. At least two of the four must be upper division NPB or EXB courses. Integrative Principles track: any three courses from the three track lists, approved by a BASC advisor. 4 units of NPB 199 or NPB 194HB may replace one Track-Specific Depth Elective with prior approval from an NPB faculty advisor; only one of 4 units of NPB 199, NPB 194HB, or NPB 106 can be used as a major depth elective.",
+    "tracks": {
+     "Neurobiology": [
+      "NPB 101L",
+      "NPB 106",
+      "NPB 107",
+      "NPB 124",
+      "NPB 136",
+      "NPB 143",
+      "NPB 162",
+      "NPB 163",
+      "NPB 164",
+      "NPB 165",
+      "NPB 168",
+      "NPB 169",
+      "NPB 171",
+      "NPB 172",
+      "NPB 173",
+      "PSC 130",
+      "PSC 135",
+      "PSC 137"
+     ],
+     "Physiology": [
+      "ANS 123",
+      "CHA 103",
+      "EXB 101",
+      "EXB 106",
+      "EXB 106L",
+      "EXB 110",
+      "EXB 112",
+      "EXB 117",
+      "EXB 124",
+      "EXB 125",
+      "HPH 157",
+      "MMI 188A",
+      "MMI 188B",
+      "PMI 126",
+      "MCB 150",
+      "NPB 106",
+      "NPB 107",
+      "NPB 109",
+      "NPB 113",
+      "NPB 114",
+      "NPB 116",
+      "NPB 118",
+      "NPB 119",
+      "NPB 121",
+      "NPB 123",
+      "NPB 128",
+      "NPB 130",
+      "NPB 132",
+      "NPB 134",
+      "NPB 139",
+      "NPB 140",
+      "NPB 141",
+      "NPB 141P",
+      "NPB 143",
+      "NPB 152",
+      "NPB 154",
+      "NPB 157",
+      "NPB 168"
+     ],
+     "Organism-Environmental Interactions": [
+      "ANS 104",
+      "ANS 123",
+      "EVE 105",
+      "EVE 107",
+      "EVE 147",
+      "NPB 100L",
+      "NPB 102",
+      "NPB 106",
+      "NPB 113",
+      "NPB 117",
+      "NPB 118",
+      "NPB 123",
+      "NPB 128",
+      "NPB 132",
+      "NPB 140",
+      "NPB 141",
+      "NPB 141P",
+      "NPB 150",
+      "NPB 152",
+      "NPB 159",
+      "NPB 162",
+      "PMI 126",
+      "WFC 130",
+      "WFC 141"
+     ]
+    },
+    "additional_depth_electives": [
+     "ANT 151",
+     "BIS 027A",
+     "BIS 027B",
+     "ENT 104",
+     "ENT 153",
+     "EVE 100",
+     "EVE 100V",
+     "EXB 101",
+     "EXB 102",
+     "EXB 106",
+     "EXB 106L",
+     "EXB 110",
+     "EXB 112",
+     "EXB 117",
+     "EXB 124",
+     "EXB 125",
+     "HPH 157",
+     "MCB 120",
+     "MMG 102",
+     "MIC 102",
+     "NPB 100L",
+     "NPB 101L",
+     "NPB 102",
+     "NPB 106",
+     "NPB 107",
+     "NPB 109",
+     "NPB 113",
+     "NPB 114",
+     "NPB 116",
+     "NPB 117",
+     "NPB 118",
+     "NPB 121",
+     "NPB 123",
+     "NPB 124",
+     "NPB 128",
+     "NPB 130",
+     "NPB 132",
+     "NPB 133",
+     "NPB 134",
+     "NPB 139",
+     "NPB 140",
+     "NPB 141",
+     "NPB 141P",
+     "NPB 143",
+     "NPB 150",
+     "NPB 152",
+     "NPB 154",
+     "NPB 157",
+     "NPB 159",
+     "NPB 161",
+     "NPB 162",
+     "NPB 163",
+     "NPB 164",
+     "NPB 165",
+     "NPB 168",
+     "NPB 169",
+     "NPB 171",
+     "NPB 172",
+     "NPB 173"
+    ],
+    "units": "12-18",
+    "check": {
+     "by_track": {
+      "Neurobiology": {
+       "pick_sets": [
+        {
+         "n": 3,
+         "from": [
+          "NPB 101L",
+          "NPB 106",
+          "NPB 107",
+          "NPB 124",
+          "NPB 136",
+          "NPB 143",
+          "NPB 162",
+          "NPB 163",
+          "NPB 164",
+          "NPB 165",
+          "NPB 168",
+          "NPB 169",
+          "NPB 171",
+          "NPB 172",
+          "NPB 173",
+          "PSC 130",
+          "PSC 135",
+          "PSC 137"
+         ],
+         "label": "Track-Specific Depth Elective"
+        },
+        {
+         "n": 1,
+         "from": [
+          "ANT 151",
+          "BIS 027A",
+          "BIS 027B",
+          "ENT 104",
+          "ENT 153",
+          "EVE 100",
+          "EVE 100V",
+          "EXB 101",
+          "EXB 102",
+          "EXB 106",
+          "EXB 106L",
+          "EXB 110",
+          "EXB 112",
+          "EXB 117",
+          "EXB 124",
+          "EXB 125",
+          "HPH 157",
+          "MCB 120",
+          "MMG 102",
+          "MIC 102",
+          "NPB 100L",
+          "NPB 101L",
+          "NPB 102",
+          "NPB 106",
+          "NPB 107",
+          "NPB 109",
+          "NPB 113",
+          "NPB 114",
+          "NPB 116",
+          "NPB 117",
+          "NPB 118",
+          "NPB 121",
+          "NPB 123",
+          "NPB 124",
+          "NPB 128",
+          "NPB 130",
+          "NPB 132",
+          "NPB 133",
+          "NPB 134",
+          "NPB 139",
+          "NPB 140",
+          "NPB 141",
+          "NPB 141P",
+          "NPB 143",
+          "NPB 150",
+          "NPB 152",
+          "NPB 154",
+          "NPB 157",
+          "NPB 159",
+          "NPB 161",
+          "NPB 162",
+          "NPB 163",
+          "NPB 164",
+          "NPB 165",
+          "NPB 168",
+          "NPB 169",
+          "NPB 171",
+          "NPB 172",
+          "NPB 173"
+         ],
+         "label": "Additional Depth Elective"
+        }
+       ],
+       "min": [
+        {
+         "n": 2,
+         "from": [
+          "NPB 100-199",
+          "EXB 100-199"
+         ],
+         "label": "upper division NPB or EXB electives"
+        }
+       ]
+      },
+      "Physiology": {
+       "pick_sets": [
+        {
+         "n": 3,
+         "from": [
+          "ANS 123",
+          "CHA 103",
+          "EXB 101",
+          "EXB 106",
+          "EXB 106L",
+          "EXB 110",
+          "EXB 112",
+          "EXB 117",
+          "EXB 124",
+          "EXB 125",
+          "HPH 157",
+          "MMI 188A",
+          "MMI 188B",
+          "PMI 126",
+          "MCB 150",
+          "NPB 106",
+          "NPB 107",
+          "NPB 109",
+          "NPB 113",
+          "NPB 114",
+          "NPB 116",
+          "NPB 118",
+          "NPB 119",
+          "NPB 121",
+          "NPB 123",
+          "NPB 128",
+          "NPB 130",
+          "NPB 132",
+          "NPB 134",
+          "NPB 139",
+          "NPB 140",
+          "NPB 141",
+          "NPB 141P",
+          "NPB 143",
+          "NPB 152",
+          "NPB 154",
+          "NPB 157",
+          "NPB 168"
+         ],
+         "label": "Track-Specific Depth Elective"
+        },
+        {
+         "n": 1,
+         "from": [
+          "ANT 151",
+          "BIS 027A",
+          "BIS 027B",
+          "ENT 104",
+          "ENT 153",
+          "EVE 100",
+          "EVE 100V",
+          "EXB 101",
+          "EXB 102",
+          "EXB 106",
+          "EXB 106L",
+          "EXB 110",
+          "EXB 112",
+          "EXB 117",
+          "EXB 124",
+          "EXB 125",
+          "HPH 157",
+          "MCB 120",
+          "MMG 102",
+          "MIC 102",
+          "NPB 100L",
+          "NPB 101L",
+          "NPB 102",
+          "NPB 106",
+          "NPB 107",
+          "NPB 109",
+          "NPB 113",
+          "NPB 114",
+          "NPB 116",
+          "NPB 117",
+          "NPB 118",
+          "NPB 121",
+          "NPB 123",
+          "NPB 124",
+          "NPB 128",
+          "NPB 130",
+          "NPB 132",
+          "NPB 133",
+          "NPB 134",
+          "NPB 139",
+          "NPB 140",
+          "NPB 141",
+          "NPB 141P",
+          "NPB 143",
+          "NPB 150",
+          "NPB 152",
+          "NPB 154",
+          "NPB 157",
+          "NPB 159",
+          "NPB 161",
+          "NPB 162",
+          "NPB 163",
+          "NPB 164",
+          "NPB 165",
+          "NPB 168",
+          "NPB 169",
+          "NPB 171",
+          "NPB 172",
+          "NPB 173"
+         ],
+         "label": "Additional Depth Elective"
+        }
+       ],
+       "min": [
+        {
+         "n": 2,
+         "from": [
+          "NPB 100-199",
+          "EXB 100-199"
+         ],
+         "label": "upper division NPB or EXB electives"
+        }
+       ]
+      },
+      "Organism-Environmental Interactions": {
+       "pick_sets": [
+        {
+         "n": 3,
+         "from": [
+          "ANS 104",
+          "ANS 123",
+          "EVE 105",
+          "EVE 107",
+          "EVE 147",
+          "NPB 100L",
+          "NPB 102",
+          "NPB 106",
+          "NPB 113",
+          "NPB 117",
+          "NPB 118",
+          "NPB 123",
+          "NPB 128",
+          "NPB 132",
+          "NPB 140",
+          "NPB 141",
+          "NPB 141P",
+          "NPB 150",
+          "NPB 152",
+          "NPB 159",
+          "NPB 162",
+          "PMI 126",
+          "WFC 130",
+          "WFC 141"
+         ],
+         "label": "Track-Specific Depth Elective"
+        },
+        {
+         "n": 1,
+         "from": [
+          "ANT 151",
+          "BIS 027A",
+          "BIS 027B",
+          "ENT 104",
+          "ENT 153",
+          "EVE 100",
+          "EVE 100V",
+          "EXB 101",
+          "EXB 102",
+          "EXB 106",
+          "EXB 106L",
+          "EXB 110",
+          "EXB 112",
+          "EXB 117",
+          "EXB 124",
+          "EXB 125",
+          "HPH 157",
+          "MCB 120",
+          "MMG 102",
+          "MIC 102",
+          "NPB 100L",
+          "NPB 101L",
+          "NPB 102",
+          "NPB 106",
+          "NPB 107",
+          "NPB 109",
+          "NPB 113",
+          "NPB 114",
+          "NPB 116",
+          "NPB 117",
+          "NPB 118",
+          "NPB 121",
+          "NPB 123",
+          "NPB 124",
+          "NPB 128",
+          "NPB 130",
+          "NPB 132",
+          "NPB 133",
+          "NPB 134",
+          "NPB 139",
+          "NPB 140",
+          "NPB 141",
+          "NPB 141P",
+          "NPB 143",
+          "NPB 150",
+          "NPB 152",
+          "NPB 154",
+          "NPB 157",
+          "NPB 159",
+          "NPB 161",
+          "NPB 162",
+          "NPB 163",
+          "NPB 164",
+          "NPB 165",
+          "NPB 168",
+          "NPB 169",
+          "NPB 171",
+          "NPB 172",
+          "NPB 173"
+         ],
+         "label": "Additional Depth Elective"
+        }
+       ],
+       "min": [
+        {
+         "n": 2,
+         "from": [
+          "NPB 100-199",
+          "EXB 100-199"
+         ],
+         "label": "upper division NPB or EXB electives"
+        }
+       ]
+      },
+      "Integrative Principles": {
+       "pick_sets": [
+        {
+         "n": 3,
+         "from": [
+          "ANS 104",
+          "ANS 123",
+          "CHA 103",
+          "EVE 105",
+          "EVE 107",
+          "EVE 147",
+          "EXB 101",
+          "EXB 106",
+          "EXB 106L",
+          "EXB 110",
+          "EXB 112",
+          "EXB 117",
+          "EXB 124",
+          "EXB 125",
+          "HPH 157",
+          "MCB 150",
+          "MMI 188A",
+          "MMI 188B",
+          "NPB 100L",
+          "NPB 101L",
+          "NPB 102",
+          "NPB 106",
+          "NPB 107",
+          "NPB 109",
+          "NPB 113",
+          "NPB 114",
+          "NPB 116",
+          "NPB 117",
+          "NPB 118",
+          "NPB 119",
+          "NPB 121",
+          "NPB 123",
+          "NPB 124",
+          "NPB 128",
+          "NPB 130",
+          "NPB 132",
+          "NPB 134",
+          "NPB 136",
+          "NPB 139",
+          "NPB 140",
+          "NPB 141",
+          "NPB 141P",
+          "NPB 143",
+          "NPB 150",
+          "NPB 152",
+          "NPB 154",
+          "NPB 157",
+          "NPB 159",
+          "NPB 162",
+          "NPB 163",
+          "NPB 164",
+          "NPB 165",
+          "NPB 168",
+          "NPB 169",
+          "NPB 171",
+          "NPB 172",
+          "NPB 173",
+          "PMI 126",
+          "PSC 130",
+          "PSC 135",
+          "PSC 137",
+          "WFC 130",
+          "WFC 141"
+         ],
+         "label": "Track-Specific Depth Elective"
+        },
+        {
+         "n": 1,
+         "from": [
+          "ANT 151",
+          "BIS 027A",
+          "BIS 027B",
+          "ENT 104",
+          "ENT 153",
+          "EVE 100",
+          "EVE 100V",
+          "EXB 101",
+          "EXB 102",
+          "EXB 106",
+          "EXB 106L",
+          "EXB 110",
+          "EXB 112",
+          "EXB 117",
+          "EXB 124",
+          "EXB 125",
+          "HPH 157",
+          "MCB 120",
+          "MMG 102",
+          "MIC 102",
+          "NPB 100L",
+          "NPB 101L",
+          "NPB 102",
+          "NPB 106",
+          "NPB 107",
+          "NPB 109",
+          "NPB 113",
+          "NPB 114",
+          "NPB 116",
+          "NPB 117",
+          "NPB 118",
+          "NPB 121",
+          "NPB 123",
+          "NPB 124",
+          "NPB 128",
+          "NPB 130",
+          "NPB 132",
+          "NPB 133",
+          "NPB 134",
+          "NPB 139",
+          "NPB 140",
+          "NPB 141",
+          "NPB 141P",
+          "NPB 143",
+          "NPB 150",
+          "NPB 152",
+          "NPB 154",
+          "NPB 157",
+          "NPB 159",
+          "NPB 161",
+          "NPB 162",
+          "NPB 163",
+          "NPB 164",
+          "NPB 165",
+          "NPB 168",
+          "NPB 169",
+          "NPB 171",
+          "NPB 172",
+          "NPB 173"
+         ],
+         "label": "Additional Depth Elective"
+        }
+       ],
+       "min": [
+        {
+         "n": 2,
+         "from": [
+          "NPB 100-199",
+          "EXB 100-199"
+         ],
+         "label": "upper division NPB or EXB electives"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-12",
+    "section": "College requirement",
+    "name": "English Composition (College of Biological Sciences)",
+    "rule": "8 units, including 4 upper division units, of English composition with a C- or Passed grade from: COM 001, 002, 003, 004; ENL 003; NAS 005; UWP 001, 001V, 001Y, 048, 049, 101, 101V, 101Y, 104AV, 104AY, 104FV, 104FY, the 102 series, or the 104 series. Or pass the English Composition Examination after completing 70 units.",
+    "courses": [
+     "COM 001",
+     "COM 002",
+     "COM 003",
+     "COM 004",
+     "ENL 003",
+     "NAS 005",
+     "UWP 001",
+     "UWP 001V",
+     "UWP 001Y",
+     "UWP 048",
+     "UWP 049",
+     "UWP 101",
+     "UWP 101V",
+     "UWP 101Y",
+     "UWP 102A",
+     "UWP 102B",
+     "UWP 102C",
+     "UWP 102D",
+     "UWP 102E",
+     "UWP 102F",
+     "UWP 102G",
+     "UWP 102H",
+     "UWP 102I",
+     "UWP 102J",
+     "UWP 102K",
+     "UWP 102L",
+     "UWP 102M",
+     "UWP 102N",
+     "UWP 104A",
+     "UWP 104AV",
+     "UWP 104AY",
+     "UWP 104B",
+     "UWP 104C",
+     "UWP 104D",
+     "UWP 104E",
+     "UWP 104F",
+     "UWP 104FV",
+     "UWP 104FY",
+     "UWP 104I",
+     "UWP 104J",
+     "UWP 104T"
+    ],
+    "units": "8",
+    "check": {
+     "pick": 2,
+     "from": [
+      "COM 001",
+      "COM 002",
+      "COM 003",
+      "COM 004",
+      "ENL 003",
+      "NAS 005",
+      "UWP 001",
+      "UWP 001V",
+      "UWP 001Y",
+      "UWP 048",
+      "UWP 049",
+      "UWP 101",
+      "UWP 101V",
+      "UWP 101Y",
+      "UWP 102A",
+      "UWP 102B",
+      "UWP 102C",
+      "UWP 102D",
+      "UWP 102E",
+      "UWP 102F",
+      "UWP 102G",
+      "UWP 102H",
+      "UWP 102I",
+      "UWP 102J",
+      "UWP 102K",
+      "UWP 102L",
+      "UWP 102M",
+      "UWP 102N",
+      "UWP 104A",
+      "UWP 104AV",
+      "UWP 104AY",
+      "UWP 104B",
+      "UWP 104C",
+      "UWP 104D",
+      "UWP 104E",
+      "UWP 104F",
+      "UWP 104FV",
+      "UWP 104FY",
+      "UWP 104I",
+      "UWP 104J",
+      "UWP 104T"
+     ],
+     "min": [
+      {
+       "n": 1,
+       "from": [
+        "UWP 101",
+        "UWP 101V",
+        "UWP 101Y",
+        "UWP 102A",
+        "UWP 102B",
+        "UWP 102C",
+        "UWP 102D",
+        "UWP 102E",
+        "UWP 102F",
+        "UWP 102G",
+        "UWP 102H",
+        "UWP 102I",
+        "UWP 102J",
+        "UWP 102K",
+        "UWP 102L",
+        "UWP 102M",
+        "UWP 102N",
+        "UWP 104A",
+        "UWP 104AV",
+        "UWP 104AY",
+        "UWP 104B",
+        "UWP 104C",
+        "UWP 104D",
+        "UWP 104E",
+        "UWP 104F",
+        "UWP 104FV",
+        "UWP 104FY",
+        "UWP 104I",
+        "UWP 104J",
+        "UWP 104T"
+       ],
+       "label": "upper division composition course"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "policies": [
+  {
+   "id": "POL-1",
+   "source": "units",
+   "title": "Unit requirement (university)",
+   "text": "A minimum of 180 quarter units is required for graduation. These must be distributed according to the minimum requirements set forth by the faculty of your college."
+  },
+  {
+   "id": "POL-2",
+   "source": "biological_sciences",
+   "title": "Unit requirements (College of Biological Sciences)",
+   "text": "Complete no less than 180 units, including 64 upper division units. No student may exceed 225 units without approval of the Dean (AP and IB units do not count toward this limit). Upon reaching 200 units, a student must submit an Academic Graduation Plan and an Excess Unit Petition on OASIS."
+  },
+  {
+   "id": "POL-3",
+   "source": "biological_sciences",
+   "title": "Letter grades for the major (College of Biological Sciences)",
+   "text": "All courses used to satisfy major requirements must be taken on a letter-graded basis, unless courses are only offered on a Passed/Not Passed basis. P-graded units are limited to one third of the units completed on the UC Davis campus."
+  },
+  {
+   "id": "POL-4",
+   "source": "biological_sciences",
+   "title": "Special study and nonstandard courses (College of Biological Sciences)",
+   "text": "Students must complete 90 units before enrolling in 192, 194H and 199 to receive degree and upper division credit. No more than 5 units per quarter of special study (099, 194H, 199). A maximum of 20 units of nonstandard courses (tutoring, internship, research and similar) count toward the degree, including at most 3 tutoring units and 6 internship units. Maximum of 6 units of physical education and 105 units from community colleges."
+  },
+  {
+   "id": "POL-5",
+   "source": "residence",
+   "title": "Senior residence requirement",
+   "text": "The minimum senior residence requirement for a bachelor's degree is one academic year (three quarters). Thirty-five of the final 45 quarter units completed by each candidate must be earned while in residence on the UC Davis campus. Each summer session in which a student completes a course of at least 2 quarter units may be counted as half a quarter's residence."
+  },
+  {
+   "id": "POL-6",
+   "source": "course_load",
+   "title": "Full-time course load",
+   "text": "Undergraduate students need to carry a study load of at least 12 units each quarter in order to be certified as full-time students."
+  },
+  {
+   "id": "POL-7",
+   "source": "pass_times",
+   "title": "Registration unit maximums (undergraduate)",
+   "text": "Max enrollment units (including registered and wait-listed courses): Pass One 17 units; Pass Two 19 units; Schedule Adjustment 28.5 units."
+  },
+  {
+   "id": "POL-8",
+   "source": "biological_sciences",
+   "title": "Scholarship (College of Biological Sciences)",
+   "text": "Students must attain at least a 2.000 GPA for all courses required in their major by graduation, and a 2.000 GPA in all Depth Subject Matter courses required in their major. Courses with a grade of D+ or less may be repeated once; more repeats need a Multiple Repeat Petition."
+  }
+ ],
+ "courses": [
+  {
+   "code": "ANS 104",
+   "title": "Principles & Applications of Domestic Animal Behavior",
+   "units": "4",
+   "description": "Basic principles of animal behavior as applied to domesticated species. Emphasis placed on application of the principles of animal behavior.",
+   "prerequisites": "ANS 002 or BIS 002B.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Animal Science majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ANS 123",
+   "title": "Animal Growth & Development",
+   "units": "4",
+   "description": "Growth and development of animals from conception to maturity, viewed from practical and biological perspectives; includes genetic, metabolic, nutritional control of cell and organism function.",
+   "prerequisites": "(ABI 103 or BIS 103); (ANS 100 or NPB 101 or NPB 101V).",
+   "learning_activities": "Lecture 3 hour(s), Lecture/Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Visual Literacy (VL)."
+  },
+  {
+   "code": "ANT 151",
+   "title": "Primate Evolution",
+   "units": "4",
+   "description": "Origin and relationships of the prosimians, monkeys, and apes.",
+   "prerequisites": "ANT 001 or BIS 002B or BIS 002C or EVE 010 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Writing Experience (WE)."
+  },
+  {
+   "code": "BIO 001",
+   "title": "Introductory Biology: Ecology & Evolution",
+   "units": "4",
+   "description": "Fundamentals of ecology, evolution, and heredity. Processes that generate and maintain biological diversity, spanning genes to ecosystems. May be taught abroad.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "No credit to students who have taken BIS 002B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL); Visual Literacy (VL)."
+  },
+  {
+   "code": "BIO 001L",
+   "title": "Introductory Biology Lab: Ecology & Evolution",
+   "units": "1",
+   "description": "Inquiry-based, hands-on field and lab experience in ecology, evolution, and heredity. Processes that generate and maintain biological diversity, spanning genes to ecosystems.",
+   "prerequisites": "BIO 001 (can be concurrent).",
+   "learning_activities": "Laboratory 2.5 hour(s).",
+   "credit_limitations": "No credit to students who have taken BIS 002B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIO 002",
+   "title": "Introductory Biology: Molecules to Cells",
+   "units": "4",
+   "description": "Molecular basis of life, illustrating mechanistic underpinnings and evolution. Fundamentals of molecular biology, cellular biology, and metabolism. May be taught abroad.",
+   "prerequisites": "BIO 001 C- or better or BIS 002B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken BIS 002A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIO 002L",
+   "title": "Introductory Biology Lab: Molecules to Cells",
+   "units": "1",
+   "description": "Inquiry-based, hands-on laboratory experience in molecular and cellular biology. Interactions and responses of cells to a changing environment.",
+   "prerequisites": "(BIO 001L C- or better or BIS 002B C- or better); BIO 002 (can be concurrent).",
+   "learning_activities": "Laboratory 2.5 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIO 003",
+   "title": "Introductory Biology: Cells Through Organisms",
+   "units": "4",
+   "description": "How multicellular organisms solve life’s problems. Basics of cell communication, cell organization into tissues and organs, and examples of how organisms across the tree of life address challenges such as sensing and responding to the abiotic and biotic environment, acquiring resources, maintaining homeostasis, preventing disease, and reproducing.",
+   "prerequisites": "(BIO 001 C- or better or BIS 002B C- or better); (BIO 002 C- or better or BIS 002A C- or better).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 3 units of credit for students who have taken BIS 002D.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIS 027A",
+   "title": "Linear Algebra with Applications to Biology",
+   "units": "4",
+   "description": "Introduction to linear algebra with biological, medical, and bioengineering applications. Matrix algebra, vector spaces, orthogonality, determinants, eigenvalues, eigenvectors, principal component analysis, singular value decomposition, and linear transformations. Computer labs cover mathematical and computational techniques for modeling biological systems.",
+   "prerequisites": "MAT 017C C- or better or MAT 021C C- or better or MAT 021CH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 2 hour(s).",
+   "credit_limitations": "Only 1 unit of credit for students who have completed MAT 022A.",
+   "cross_listing": "MAT 027A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIS 027B",
+   "title": "Differential Equations with Applications to Biology",
+   "units": "4",
+   "description": "Solutions of differential equations with biological, medical, and bioengineering applications. First and second order linear equations, phase plane analysis, nonlinear dynamics, Laplace transforms, and the diffusion equation. Computer labs cover mathematical and numerical techniques for modeling biological systems.",
+   "prerequisites": "(BIS 027A C- or better or MAT 027A C- or better) or (MAT 022A C- or better, (MAT 022AL C- or better or ENG 006 C- or better or ECS 032A C- or better or ECS 032AV C- or better or ECS 036A C- or better or ECH 060 C- or better or EME 005 C- or better)).",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 2 hour(s).",
+   "credit_limitations": "Only 1 unit of credit for students who have completed MAT 022B.",
+   "cross_listing": "MAT 027B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIS 101",
+   "title": "Genes & Gene Expression",
+   "units": "4",
+   "description": "Nucleic acid structure and function; gene expression and its regulation; replication; transcription and translation; transmission genetics; molecular evolution.",
+   "prerequisites": "(BIS 002A C- or better or BIO 002 C- or better); (BIS 002B C- or better or BIO 001 C- or better); (CHE 008A or CHE 118A or CHE 128A); (STA 013 or STA 013V or STA 013Y or STA 100 or STA 102 or STA 130A); STA 100 preferred.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "BIS 101V",
+   "title": "Genes & Gene Expression",
+   "units": "4",
+   "description": "Nucleic acid structure and function; gene expression and its regulation; replication; transcription and translation; transmission genetics; molecular evolution.",
+   "prerequisites": "(BIS 002A C- or better or BIO 002 C- or better); (BIS 002B C- or better or BIO 001 C- or better); (CHE 008A or CHE 118A or CHE 128A); (STA 013 or STA 013V or STA 013Y or STA 100 or STA 102 or STA 130A); STA 100 preferred.",
+   "learning_activities": "Web Virtual Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "BIS 102",
+   "title": "Structure & Function of Biomolecules",
+   "units": "3",
+   "description": "Structure and function of macromolecules with emphasis on proteins, catalysis, enzyme kinetics, lipids, membranes, and proteins as machines. May be taught abroad.",
+   "prerequisites": "(BIS 002A or BIO 002); (CHE 008B or CHE 118B or CHE 128B).",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Only 1 unit of credit for students who have completed ABI 102; only 1.5 units of credit for students who have completed BIS 105.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "BIS 102V",
+   "title": "Structure & Function of Biomolecules",
+   "units": "3",
+   "description": "Structure and function of macromolecules with emphasis on proteins, catalysis, enzyme kinetics, lipids, membranes, and proteins as machines. May be taught abroad.",
+   "prerequisites": "(BIS 002A or BIO 002); (CHE 008B or CHE 118B or CHE 128B).",
+   "learning_activities": "Web Virtual Lecture 3 hour(s).",
+   "credit_limitations": "Only 1 unit of credit for students who have completed ABI 102; only 1.5 units of credit for students who have completed BIS 105.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "BIS 103",
+   "title": "Bioenergetics & Metabolism",
+   "units": "3",
+   "description": "Fundamentals of the carbon, nitrogen, and sulfur cycles in nature, including key reactions of biomolecules such as carbohydrates, amino acids, lipids, and nucleotides, and of energy production and use in different types of organisms. Principles of metabolic regulation.",
+   "prerequisites": "BIS 102 or BI 102V.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "1.5 units of credit for students who have completed BIS 105; 1 unit of credit if students who have completed ABI 103.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIS 104",
+   "title": "Cell Biology",
+   "units": "3",
+   "description": "Membrane receptors and signal transduction; cell trafficking; cell cycle; cell growth and division; extracellular matrix and cell-cell junctions; cell development; immune system.",
+   "prerequisites": "(BIS 101 or BIS 101V); (BIS 102 or BIS 102V or BIS 105 or ABI 102 C- or better).",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIS 105",
+   "title": "Biomolecules & Metabolism",
+   "units": "3",
+   "description": "Fundamentals of biochemical processes, with emphasis on protein structure and activity; energy metabolism; catabolism of sugars, amino acids, and lipids; and gluconeogenesis.",
+   "prerequisites": "(BIS 002A or BIO 002); (CHE 008B or CHE 118B or CHE 128B).",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "1.5 units of credit for students who have completed BIS 102 or BIS 103; no credit for students who have completed both BIS 102 and BIS 103; 1 unit of credit for students who have completed ABI 102 or ABI 103; no credit for students who have completed both ABI 102 and ABI 103.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "CHA 103",
+   "title": "Human Clinical Neuroanatomy",
+   "units": "4",
+   "description": "Clinically relevant anatomy of the normal human nervous system, including external and internal anatomy of the brain, spinal cord, and cranial nerves. Blood supply to the brain and spinal cord. Functional neuroanatomy of motor, sensory, and cognitive systems. Application of neuroanatomical principles relevant to clinical problem solving for students entering health care professions.",
+   "prerequisites": "CHA 101; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "enrollment_restrictions": "Open to upper division students.",
+   "cross_listing": "NEU 103.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "CHE 002A",
+   "title": "General Chemistry",
+   "units": "5",
+   "description": "Periodic table, stoichiometry, chemical equations, physical properties and kinetic theory of gases, chemical equilibrium, acids and bases. Laboratory experiments in stoichiometric relations, properties and collection of gases, atomic spectroscopy, introductory quantitative analysis and acids and bases.",
+   "prerequisites": "High school chemistry and physics, and concurrent enrollment in mathematics at or above the level of MAT 012 strongly recommended; must earn a qualifying score of 24 or higher on the Chemistry Placement Exam or complete CHE 001 or CHE 001V with a C- or higher; more information about the Chemistry Placement Requirements can be found at https://chemistry.ucdavis.edu/undergraduate/general-chemistry-series/chemistry-placement-requirements/0000.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
+   "credit_limitations": "Only 3 units of credit for students who have completed CHE 004A; not open for credit for students who have completed CHE 002AH or CHE 004B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 002B",
+   "title": "General Chemistry",
+   "units": "5",
+   "description": "Continuation of CHE 002A. Thermodynamics, atomic and molecular structure and chemical bonding, condensed phases and intermolecular forces, solubility. Laboratory experiments in thermochemistry, equilibria, and quantitative analysis using volumetric methods.",
+   "prerequisites": "CHE 002A C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
+   "credit_limitations": "Only three units of credit for students who have completed CHE 004A; not open for credit for students who have completed CHE 002BH or CHE 004B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "CHE 002C",
+   "title": "General Chemistry",
+   "units": "5",
+   "description": "Continuation of CHE 002B. Kinetics, electrochemistry, spectroscopy, structure and bonding in transition metal compounds, application of principles to chemical reactions. Laboratory experiments in selected analytical methods and syntheses.",
+   "prerequisites": "CHE 002B C- or better or CHE 002BH C- or better or CHE 004B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken CHE 002CH.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 004A",
+   "title": "General Chemistry for the Physical Sciences & Engineering",
+   "units": "5",
+   "description": "General chemistry course with a more rigorous treatment of material covered in CHE 002A, intended for students majoring in the physical sciences and engineering.",
+   "prerequisites": "MAT 021A (can be concurrent); must earn a qualifying score of 28 or higher on the Chemistry Placement Exam or complete CHE 001 or CHE 001V with a C- or higher; high school chemistry and physics strongly recommended; more information about the Chemistry Placement Requirements can be found at https://chemistry.ucdavis.edu/undergraduate/general-chemistry-series/chemistry-placement-requirements/0000.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
+   "credit_limitations": "Only 3 units of credit for students who have completed CHE 002A; not open for credit for students who have completed CHE 002AH or 002B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 004B",
+   "title": "General Chemistry for the Physical Sciences & Engineering",
+   "units": "5",
+   "description": "General chemistry course with a more rigorous treatment of material covered in CHE 002B, intended for students majoring in the physical sciences and engineering.",
+   "prerequisites": "MAT 021B (can be concurrent); (CHE 004A C- or better or CHE 002AH C- or better); or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
+   "credit_limitations": "Only three units of credit for students who have completed CHE 002A; not open for credit for students who have completed CHE 002B or 002BH.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 004C",
+   "title": "General Chemistry for the Physical Sciences & Engineering",
+   "units": "5",
+   "description": "General chemistry course with a more rigorous treatment of material covered in CHE 002C, intended for students majoring in the physical sciences and engineering.",
+   "prerequisites": "(CHE 004B C- or better or CHE 002B B or better or CHE 002BH B or better); or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
+   "credit_limitations": "Not open for credit for students who have completed CHE 002C or 002CH.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 008A",
+   "title": "Organic Chemistry: Brief Course",
+   "units": "2",
+   "description": "With CHE 008B, an introduction to the nomenclature, structure, chemistry, and reaction mechanisms of organic compounds. Intended for students majoring in areas other than organic chemistry.",
+   "prerequisites": "CHE 002B C- or better or CHE 002BH C- or better or CHE 004B C- or better.",
+   "learning_activities": "Lecture 2 hour(s).",
+   "credit_limitations": "No credit to students who have completed CHE 118A or 128A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "CHE 008B",
+   "title": "Organic Chemistry: Brief Course",
+   "units": "4",
+   "description": "Laboratory concerned primarily with organic laboratory techniques and the chemistry of the common classes of organic compounds. Lecture portion a continuation of CHE 008A.",
+   "prerequisites": "CHE 008A or CHE 118A or CHE 128A.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "credit_limitations": "Varying credit hours according to courses taken previously and corresponding expected workload for this course; full credit to students who complete CHE 118A or 128A; 3 units credit to students who have completed CHE 128A and CHE 129A (students who have completed CHE 129A are exempt from the laboratory portion of CHE 008B); 2 units credit to students who have completed CHE 128B; 1 unit credit to students who have completed CHE 118B or CHE 128B and CHE 129A (students who have completed CHE 118B are exempt from the laboratory portion of CHE 008B).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "CHE 118A",
+   "title": "Organic Chemistry for Health & Life Sciences",
+   "units": "4",
+   "description": "The 118A-C series is for students planning professional school studies in health and life sciences. Rigorous, in-depth presentation of basic principles with emphasis on stereochemistry and spectroscopy and preparations and reactions of nonaromatic hydrocarbons, haloalkanes, alcohols and ethers.",
+   "prerequisites": "CHE 002C C- or better or CHE 002CH C- or better or CHE 004C C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1.50 hour(s).",
+   "credit_limitations": "Only 2 units credit for students who have completed CHE 008A; not open for credit to students who have completed CHE 008B or CHE 128A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 118B",
+   "title": "Organic Chemistry for Health & Life Sciences",
+   "units": "4",
+   "description": "Continuation of CHE 118A, with emphasis on spectroscopy and the preparation and reactions of aromatic hydrocarbons, organometallic compounds, aldehydes and ketones.",
+   "prerequisites": "CHE 118A or CHE 128A.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "credit_limitations": "Only 1 unit of credit to students who completed CHE 128B.; not open for credit to students who have completed 8 or more units of CHE 128 and CHE 129.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 118C",
+   "title": "Organic Chemistry for Health & Life Sciences",
+   "units": "4",
+   "description": "Continuation of CHE 118B, with emphasis on the preparation, reactions and identification of carboxylic acids and their derivatives, alkyl and acyl amines, ß-dicarbonyl compounds, and various classes of naturally occurring, biologically important compounds.",
+   "prerequisites": "CHE 118B or (CHE 128B, CHE 129A).",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "enrollment_restrictions": "Open to students changing from the CHE 128 course sequence only if they have completed prior organic laboratory work (at least course CHE 129A).",
+   "credit_limitations": "Not open for credit to students who have completed CHE 128C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "CHE 128A",
+   "title": "Organic Chemistry",
+   "units": "3",
+   "description": "Introduction to the basic concepts of organic chemistry with emphasis on stereochemistry and the chemistry of hydrocarbons. Designed primarily for majors in chemistry. Chemistry majors should enroll in CHE 129A concurrently.",
+   "prerequisites": "CHE 002C C or better or CHE 002CH C or better or CHE 004C C- or better.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Only 2 units credit allowed for students who have completed CHE 008A; not open for credit to students who have completed CHE 008B or 118A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "CHE 128B",
+   "title": "Organic Chemistry",
+   "units": "3",
+   "description": "Continuation of CHE 128A with emphasis on the chemistry of alcohols, ethers, their sulfur analogs, and carbonyl compounds. Introduction to the application of spectroscopic methods to organic chemistry. Introduction to synthesis of moderately complex organic molecules.",
+   "prerequisites": "CHE 128A; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Full credit to students who completed CHE 008B or CHE 118A; not open for credit to students who have completed CHE 118B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "CHE 128C",
+   "title": "Organic Chemistry",
+   "units": "3",
+   "description": "Continuation of CHE 128B with emphasis on enolate condensations and the chemistry of amines, phenols, and sugars; selected biologically important compounds.",
+   "prerequisites": "CHE 128B.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Full credit to students who completed CHE 118B; Not open for credit to students who have completed CHE 118C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "CHE 129A",
+   "title": "Organic Chemistry Laboratory",
+   "units": "2",
+   "description": "Introduction to laboratory techniques of organic chemistry. Emphasis on methods used for separation and purification of organic compounds.",
+   "prerequisites": "(CHE 002C C or better or CHE 002CH C or better or CHE 004C C- or better); CHE 128A (can be concurrent).",
+   "learning_activities": "Lecture 1 hour(s), Laboratory 3 hour(s).",
+   "credit_limitations": "Full credit to students who completed CHE 008B; not open for credit to students who have completed CHE 118B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "CHE 129B",
+   "title": "Organic Chemistry Laboratory",
+   "units": "2",
+   "description": "Continuation of CHE 129A. Emphasis on methods used for synthesis and isolation of organic compounds.",
+   "prerequisites": "CHE 129A; CHE 128B (can be concurrent).",
+   "learning_activities": "Laboratory 6 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed CHE 118C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "COM 001",
+   "title": "Major Works of the Ancient World",
+   "units": "4",
+   "description": "Introduction, through class discussion and frequent written assignments, to some of the major works of the ancient world (up to 5th century CE) such as The Odyssey, the Bible, Augustine's Confessions, and works by Plato and Confucius. Examined genres include religious texts, the epic, philosophy, drama, poetry.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+  },
+  {
+   "code": "COM 002",
+   "title": "Major Works of the Medieval & Early Modern World",
+   "units": "4",
+   "description": "Introduction, through class discussion and frequent written assignments, to some of the major works of the medieval and early modern worlds (6th century to the mid-17th century) such as Dante’s Comedy, 1001 Nights, The Tale of Genji, and Elizabethan/Jacobean plays. Examined genres include framed narratives, courtly literature, and early modern drama.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+  },
+  {
+   "code": "COM 003",
+   "title": "Major Works of the Modern World",
+   "units": "4",
+   "description": "Introduction, through class discussion and frequent written assignments, to some of the major works of the modern world (mid-17th to the mid-20th centuries) such as those by Dostoevsky, Tolstoy, Flaubert, Woolf, Lu Xun, Borges and Yeats. Examined genres include realist fiction, modernist fiction, and modernist poetry.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+  },
+  {
+   "code": "COM 004",
+   "title": "Major Works of the Contemporary World",
+   "units": "4",
+   "description": "Comparative study of selected major Western and non-Western texts composed in the period from 1945 to the present. Intensive focus on writing about these texts, with frequent papers written about these works.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+  },
+  {
+   "code": "ENL 003",
+   "title": "Introduction to Literature",
+   "units": "4",
+   "description": "Introductory study of several genres of English literature, emphasizing both analysis of particular works and the range of forms and styles in English prose and poetry. Frequent writing assignments.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR); or concurrent enrollment in ENL 003A.",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "ENT 104",
+   "title": "Behavioral Ecology of Insects",
+   "units": "3",
+   "description": "Basic principles and mechanisms of insect behavior and ecology. An evolutionary approach to understanding behavioral ecology of insects.",
+   "prerequisites": "Introductory biology or zoology.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "ENT 153",
+   "title": "Medical Entomology",
+   "units": "3",
+   "description": "Basic biology and classification of medically important arthropods with special emphasis on the ecology of arthropodborne diseases and principles of their control. Relationships of arthropods to human health.",
+   "prerequisites": "BIS 002A; BIS 002B; or consent of instructor; upper division standing in one of the biological sciences.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL); Writing Experience (WE)."
+  },
+  {
+   "code": "EVE 100",
+   "title": "Introduction to Evolution",
+   "units": "4",
+   "description": "General survey of the origins of biological diversity and evolutionary mechanisms.",
+   "prerequisites": "(MAT 016A or MAT 017A or MAT 019A or MAT 021A); (MAT 016B or MAT 017B or MAT 019B or MAT 021B); ((BIS 002A, BIS 002B, BIS 002C) or (BIO 001, BIO 002, BIO 003)); STA 100 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "EVE 100V",
+   "title": "Introduction to Evolution",
+   "units": "4",
+   "description": "General survey of the origins of biological diversity and evolutionary mechanisms.",
+   "prerequisites": "(MAT 016A or MAT 017A or MAT 019A or MAT 021A); (MAT 016B or MAT 017B or MAT 019B or MAT 021B); ((BIS 002A, BIS 002B, BIS 002C) or (BIO 001, BIO 002, BIO 003)); STA 100 recommended.",
+   "learning_activities": "Web Virtual Lecture 2 hour(s), Web Electronic Discussion 2 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "EVE 107",
+   "title": "Animal Communication",
+   "units": "4",
+   "description": "How animals use songs, dances, colors, chemicals, electricity and vibrations to communicate. Mechanisms of signal production and detection (sensory systems), theory of information transfer and signal design, and the role of natural selection in shaping communication.",
+   "prerequisites": "BIS 002B or BIO 001.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL)."
+  },
+  {
+   "code": "EVE 147",
+   "title": "Biogeography",
+   "units": "4",
+   "description": "Movements of terrestrial organisms. The role of geologic, climatic, and biologic changes in the geographic distribution of organisms.",
+   "prerequisites": "BIS 002B or BIO 001.",
+   "learning_activities": "Lecture 3 hour(s), Term Paper.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL); Visual Literacy (VL); Writing Experience (WE)."
+  },
+  {
+   "code": "EXB 101",
+   "title": "Exercise Physiology",
+   "units": "4",
+   "description": "Physiology of Exercise; acute responses and adaptations to training. Neuromuscular function; bioenergetics; metabolic responses to acute exercise; adaptation to trainings; cardiorespiratory; and, applications to environmental physiology, and human health.",
+   "prerequisites": "NPB 101 or NPB 101V or NPB 110C; or consent of instructor.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EXB 106",
+   "title": "Human Gross Anatomy",
+   "units": "4",
+   "description": "Detailed study of the gross anatomical structure of the human body, with emphasis on function and clinical relevance to students entering health care professions.",
+   "prerequisites": "BIS 002A; concurrent enrollment in EXB 106L or CHA 101L strongly recommended.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "enrollment_restrictions": "Upper division students only; Pass One open to upper division Exercise Biology or Anthropology majors only; Pass Two open to Seniors in any major; open enrollment at the start of the quarter for upper division students in any major.",
+   "cross_listing": "CHA 101.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EXB 106L",
+   "title": "Human Gross Anatomy Laboratory",
+   "units": "3",
+   "description": "Detailed study of prosected human cadavers in small group format with extensive hands-on experience.",
+   "prerequisites": "BIS 002A; EXB 106 (can be concurrent) or CHA 101 (can be concurrent); must have completed EXB 106 or CHA 101 or required concurrently.",
+   "learning_activities": "Laboratory 9 hour(s).",
+   "enrollment_restrictions": "Upper division students only; Pass One open to upper division Exercise Biology or Anthropology majors only; Pass Two open to Seniors in any major; open enrollment at the start of the quarter for upper division students in any major; mandatory attendance on first day of lab.",
+   "cross_listing": "CHA 101L.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EXB 110",
+   "title": "Exercise Metabolism",
+   "units": "3",
+   "description": "Exercise metabolism, with emphasis on skeletal muscle and cardiac muscle metabolism during activity and inactivity. Basics of bioenergetics, substrate utilization, and cell signaling; mechanisms that regulate these properties, and differences between skeletal muscle and cardiac muscle metabolism.",
+   "prerequisites": "EXB 101 or NPB 101 or NPB 101V or NPB 110C.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EXB 112",
+   "title": "Clinical Exercise Physiology",
+   "units": "4",
+   "description": "Physical activity as a therapeutic modality in normal and diseased populations (cardiovascular, pulmonary, diabetic). Effects of exercise and inactivity in terms of normal physiology, pathophysiology, and therapeutic benefit. Exercise fitness and disease assessment methods.",
+   "prerequisites": "NPB 101 or NPB 101V or NPB 110C; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EXB 117",
+   "title": "Exercise & Aging in Health & Disease",
+   "units": "3",
+   "description": "Etiology of and standard therapy for various diseases associated with inactivity and aging; e.g., cardiovascular, pulmonary, diabetes, obesity, lipemias, etc. Exercise will then be considered as a protective and/or therapeutic modality.",
+   "prerequisites": "NPB 101 or NPB 101V or NPB 110C; or consent of instructor.",
+   "learning_activities": "Lecture 2 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EXB 124",
+   "title": "Physiology of Maximal Human Performance",
+   "units": "4",
+   "description": "Molecular mechanisms underlying adaptation to training. Learn how to exercise to maximize their own performance as well as learning how the frequency, intensity and timing of exercise and nutrition affect the molecular signals that underlie performance.",
+   "prerequisites": "EXB 101; or consent of instructor; BIS 101, BIS 102, and BIS 103 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Practice 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EXB 125",
+   "title": "Neuromuscular & Behavioral Aspects of Motor Control",
+   "units": "3",
+   "description": "Factors which affect control of movement from neuropsychological, physiological, behavioral, and mechanical viewpoints. Topics include central vs. peripheral control mechanisms, open and closed loop theories, motor programming, cognitive learning strategies, and the effects of biochemical and biomechanical influences.",
+   "prerequisites": "EXB 101.",
+   "learning_activities": "Lecture 2 hour(s), Discussion/Laboratory 2 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "HPH 157",
+   "title": "Advanced Physiology of Animal/Human Disease",
+   "units": "3",
+   "description": "Centers on fundamental mechanisms and pathophysiological basis for animal and human diseases. Case-based and uses animal and human diseases to help exemplify the physiological consequences of organ dysfunction.",
+   "prerequisites": "NPB 101 B+ or better or NPB 101V B+ or better or NPB 110C B+ or better; consent of instructor.",
+   "learning_activities": "Lecture 1 hour(s), Lecture/Discussion 2 hour(s).",
+   "enrollment_restrictions": "Limited to 35 students initially.",
+   "cross_listing": "NPB 157.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "MAT 017A",
+   "title": "Calculus for Biology & Medicine",
+   "units": "4",
+   "description": "Introduction to differential calculus via applications in biology and medicine. Limits, derivatives of polynomials, trigonometric, and exponential functions, graphing, applications of the derivative to biology and medicine.",
+   "prerequisites": "Two years of high school algebra, plane geometry, plane trigonometry, and analytical geometry, and satisfying the Mathematics Placement Requirement.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 021A, MAT 021B, or MAT 021C; only 2 units of credit to students who have completed MAT 016A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "MAT 017B",
+   "title": "Calculus for Biology & Medicine",
+   "units": "4",
+   "description": "Introduction to integral calculus and elementary differential equations via applications to biology and medicine. Fundamental theorem of calculus, techniques of integration including integral tables and numerical methods, improper integrals, elementary first order differential equations, applications in biology and medicine.",
+   "prerequisites": "MAT 016A C- or better or MAT 017A C- or better or MAT 019A C- or better or MAT 021A C- or better or MAT 021AH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MAT 016C, MAT 021B, or MAT 021C; only 2 units of credit for students who have completed MAT 016B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "MAT 017C",
+   "title": "Calculus for Biology & Medicine",
+   "units": "4",
+   "description": "Matrix algebra, functions of several variables, partial derivatives, systems of differential equations, and applications to biology and medicine.",
+   "prerequisites": "MAT 017B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MAT 021C; only 2 units of credit to students who have completed MAT 016C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "MAT 021A",
+   "title": "Calculus",
+   "units": "4",
+   "description": "Functions, limits, continuity. Slope and derivative. Differentiation of algebraic and transcendental functions. Applications to motion, natural growth, graphing, extrema of a function. Differentials. L'Hopital's rule.",
+   "prerequisites": "Two years of high school algebra, plane geometry, plane trigonometry, and analytical geometry, and satisfying the Mathematics Placement Requirement.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C; only 2 units of credit to students who have completed MAT 016A or MAT 017A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "MAT 021B",
+   "title": "Calculus",
+   "units": "4",
+   "description": "Continuation of MAT 021A. Definition of definite integral, fundamental theorem of calculus, techniques of integration. Application to area, volume, arc length, average of a function, improper integral, surface of revolution.",
+   "prerequisites": "(MAT 021A C- or better or MAT 021AH C- or better) or MAT 017A B or better or MAT 019A B or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 2 units of credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "MAT 021C",
+   "title": "Calculus",
+   "units": "4",
+   "description": "Continuation of MAT 021B. Sequences, series, tests for convergence, Taylor expansions. Vector algebra, vector calculus, scalar and vector fields. Partial derivatives, total differentials. Applications to maximum and minimum problems in two or more variables. Applications to physical systems.",
+   "prerequisites": "MAT 016C C- or better or MAT 017C C- or better or MAT 017B B or better or MAT 019C C- or better or MAT 021B C- or better or MAT 021BH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "MCB 120",
+   "title": "Molecular Biology & Biochemistry Laboratory Associated Lecture",
+   "units": "3",
+   "description": "Introduction to laboratory methods and procedures employed in studying molecular biology and biochemical processes. Lecture component for MCB 120L.",
+   "prerequisites": "BIS 102 or BIS 102V; or consent of instructor.",
+   "learning_activities": "Lecture 2 hour(s), Discussion/Laboratory 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to upper division Biochemistry & Molecular Biology majors; Spring quarter Pass One restricted to senior Biochemistry & Molecular Biology majors; concurrent enrollment in MCB 120L required; on-time attendance for first lecture is mandatory.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "MCB 150",
+   "title": "Developmental Biology",
+   "units": "4",
+   "description": "Analysis of the mechanistic basis for animal development with a focus on experimental evidence and the relevant fundamental experimental strategies. Fertilization and early development, morphogenesis and patterning, cell differentiation, regulation of cell proliferation and tissue growth.",
+   "prerequisites": "BIS 101 or BIS 101V.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "MMG 102",
+   "title": "Introductory Microbiology",
+   "units": "3",
+   "description": "Essentials of microbial biology, emphasizing phylogeny, physiology, genetics, ecology, and pathogenesis. Interactions with other microbes, humans, and the biosphere. Uses of microbes in agriculture and biotechnology. May be taught abroad.",
+   "prerequisites": "(BIS 001A or BIS 002A or BIO 002); CHE 002B (can be concurrent).",
+   "learning_activities": "Lecture/Discussion 3 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MIC 101, MIC 102, or MIC 104.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "MMI 188A",
+   "title": "Human Immunology",
+   "units": "3",
+   "description": "Understand the human immune system, the nomenclature and functional significance of the tissues, cells, proteins and genes, as well as the normal regulatory mechanisms and pathologic outcomes related to the immune response.",
+   "prerequisites": "Undergraduate level introductory Biology course.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "enrollment_restrictions": "Student cannot enroll in this course if already taken MMI 188 or MMI 188B.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "MMI 188B",
+   "title": "Human Immunology",
+   "units": "4",
+   "description": "Understand the human immune system, the nomenclature and functional significance of the tissues, cells, proteins and genes, as well as the normal regulatory mechanisms and pathologic outcomes related to the immune response.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Not open to students who have taken MMI 188 or MMI 188A.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NAS 005",
+   "title": "Introduction to Native American Literature",
+   "units": "4",
+   "description": "Focus on the development of writing skills through close readings and analysis of Native American literary texts, with scaffolded writing assignments to develop critical thinking and composition skills.",
+   "prerequisites": "NAS 005A (can be concurrent) or UWP 001A (can be concurrent); or completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Domestic Diversity (DD); Oral Skills (OL); Writing Experience (WE)."
+  },
+  {
+   "code": "NPB 010",
+   "title": "Elementary Human Physiology",
+   "units": "3",
+   "description": "Introduction to physiology for non-science majors. Includes basic cell physiology and survey of major organ systems and how they function in homeostasis and human health.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 101.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 011",
+   "title": "Exercise & Fitness: Principles & Practice",
+   "units": "3",
+   "description": "Human movement from physiological, psychological, sociological, and historical perspectives. Biology and psychology of exercise across the human lifespan.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken EXB 010 or an upper division EXB or NPB course.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 012",
+   "title": "The Human Brain & Disease",
+   "units": "3",
+   "description": "Normal function and diseases of the human brain and nervous system. Diseases discussed include Parkinson's, Alzheimer's, leprosy, amnesia and schizophrenia. Intended for non-science majors.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Not open for credit for students who have completed NPB 100, NPB 101, NPB 112, or PSC 121.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 013",
+   "title": "Extreme Animal Athletes",
+   "units": "3",
+   "description": "Overview of biomechanics, focusing on animal locomotion. Physical principles underlying traits such as speed, maneuverability, endurance, and precision. Comparisons of animals and human athletes performing similar feats, with animals often outperforming humans by a wide margin. Biomechanical concepts through hands-on exercises, problem sets, and readings from the scientific literature.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 014",
+   "title": "Illusions: Fooling the Brain",
+   "units": "3",
+   "description": "Introduction to perceptual processing in the human nervous system; illusions.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 015",
+   "title": "The Biology & Physiology of Aging",
+   "units": "4",
+   "description": "Broad examination of age-associated changes in body functions. Includes basic cell physiology, a survey of major organ systems and the age-induced alterations in system function. Some age-associated diseases will also be examined. Intended for non-science majors.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 015V.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 016",
+   "title": "Neuroendocrinology & Physiology of Animal Behavior Unleashed: Experiential Learning on the Ranch",
+   "units": "4",
+   "description": "Neurobiology, physiology, and behavior through direct engagement with animals at a working ranch. Experiential learning, real-time application of theoretical concepts, and bridging academic rigor with practical experience.",
+   "learning_activities": "Lecture 1 hour(s), Laboratory 6 hour(s).",
+   "enrollment_restrictions": "No concurrent enrollment in ANS 001, ANS 002, ANS 041L, ANS 049, ANS 134, ANS 135, ANS 137, ANS 138, ANS 143, ANS 144, ANS 146.",
+   "credit_limitations": "Only two units of credit to students who have previously completed ANS 002 or ANS 106.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 017",
+   "title": "The Path to Cyborgs: Introduction to Prostheses & Human Machine Interfaces",
+   "units": "3",
+   "description": "Interface of biology and technology. Mind-controlled prosthetic limbs, artificial organs, and implantable devices. Emphasis on basic physiological functions and how they can be replaced by devices. Suitable for majors and non-majors.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 018",
+   "title": "Biological Science for Social Justice",
+   "units": "3",
+   "description": "Broad survey of the many ways one can use the biological sciences to better the lives of others and break down barriers that have restricted social mobility.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE) or Social Sciences (SS); Domestic Diversity (DD); Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 068",
+   "title": "Biology of Drug Addiction & Abuse",
+   "units": "3",
+   "description": "Broad examination of addictive substances and their use/abuse. Topics include historical perspective, physiological effects, etiology, neurobiology of addiction and the impact of drugs on contemporary society. Intended for non-science majors.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Not open for credit to students having completed NPB 168.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 090C",
+   "title": "Current Issues in Animal Behavior",
+   "units": "2",
+   "description": "The mechanisms and outcomes of sexual selection (mate choice and mate competition). Theory, current models and evidence that supports or refutes the models.",
+   "prerequisites": "Lower division standing.",
+   "learning_activities": "Seminar 2 hour(s).",
+   "enrollment_restrictions": "Limited enrollment.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 090F",
+   "title": "Visual Impairment & Blindness: A World Wide Problem",
+   "units": "2",
+   "description": "Examination of various abnormalities of the eye and the important geographic and cultural factors that influence the epidemiology of those abnormalities.",
+   "prerequisites": "Lower division standing.",
+   "learning_activities": "Seminar 2 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 091C",
+   "title": "Research Conference",
+   "units": "1",
+   "description": "Research findings and methods in neurobiology, physiology, and/or behavior. Presentation and discussion of research by faculty and students.",
+   "prerequisites": "NPB 099 (can be concurrent); and consent of instructor; lower division standing in Neurobiology, Physiology and Behavior or related biological science; NPB 099 required concurrently.",
+   "learning_activities": "Discussion 1 hour(s).",
+   "enrollment_restrictions": "Restricted to lower division students.",
+   "repeat_credit": "May be repeated.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 092",
+   "title": "Internship",
+   "units": "1-12",
+   "description": "Work experience off and on campus in all subject areas offered in the Department of Neurobiology, Physiology, and Behavior. Internships supervised by a member of the faculty.",
+   "prerequisites": "Consent of instructor; lower division standing.",
+   "learning_activities": "Internship 3-36 hour(s).",
+   "repeat_credit": "May be repeated.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 098",
+   "title": "Directed Group Study",
+   "units": "1-5",
+   "description": "Directed group study.",
+   "prerequisites": "Consent of instructor; lower division standing.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 099",
+   "title": "Special Study for Undergraduates",
+   "units": "1-5",
+   "description": "Special study for undergraduates.",
+   "prerequisites": "Consent of instructor. Lower division standing.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 100",
+   "title": "Neurobiology",
+   "units": "4",
+   "description": "Brains and nervous systems, neurons and neural circuits. Coordination of movement. Development of nervous systems. Vision, hearing, and feature extraction by the central nervous system. The cell biology of learning and memory. Perception, cognition, and disorders of the brain.",
+   "prerequisites": "BIS 002A; PHY 009A, PHY 009B or PHY 007A, PHY 007B recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 110B, NPB 112, NPB 160, NPB 161 or NPB 162, or NSC 221 or NSC 222.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "NPB 100L",
+   "title": "Neurobiology Laboratory",
+   "units": "3",
+   "description": "Experimental basis of neurobiology principles discussed in NPB 100. Topics include neurophysiology, sensory systems, motor systems, cellular neuroscience, cognitive neuroscience, and quantitative data analysis and modeling techniques.",
+   "prerequisites": "NPB 100 (can be concurrent) or NPB 110B (can be concurrent).",
+   "learning_activities": "Lecture 1 hour(s), Laboratory 3 hour(s), Extensive Writing/Discussion.",
+   "enrollment_restrictions": "Pass One restricted to Seniors.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 101",
+   "title": "Systemic Physiology",
+   "units": "5",
+   "description": "Systemic physiology with emphasis on aspects of human physiology. Functions of major organ systems, with the structure of those systems described as a basis for understanding the functions.",
+   "prerequisites": "(BIO 002 or BIS 002A); (CHE 002B or CHE 002BH); or consent of instructor; PHY 001B or PHY 007C strongly recommended.",
+   "learning_activities": "Lecture 5 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 110C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 101D",
+   "title": "Systemic Physiology Discussion",
+   "units": "1.5",
+   "description": "Discussion and problem solving related to fundamental principles of systemic physiology as presented in NPB 101.",
+   "prerequisites": "NPB 101 (can be concurrent) or NPB 101V (can be concurrent); consent of instructor.",
+   "learning_activities": "Discussion 1.50 hour(s).",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 101L",
+   "title": "Systemic Physiology Laboratory",
+   "units": "3",
+   "description": "Selected experiments to illustrate functional characteristics of organ systems discussed in NPB 101.",
+   "prerequisites": "ANS 100 or NPB 101 or NPB 101V or NPB 110C.",
+   "learning_activities": "Laboratory 3 hour(s), Discussion 2 hour(s), Term Paper.",
+   "enrollment_restrictions": "Pass One restricted to seniors in BBIS, ACNU, BHUB, ANSC, and BNPB.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 101V",
+   "title": "Systemic Physiology",
+   "units": "5",
+   "description": "Systemic physiology with emphasis on aspects of human physiology. Functions of major organ systems, with the structure of those systems described as a basis for understanding the functions.",
+   "prerequisites": "(BIO 002 or BIS 002A); (CHE 002B or CHE 002BH); or consent of instructor; PHY 001B or PHY 007C strongly recommended.",
+   "learning_activities": "Web Virtual Lecture 5 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 110C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 102",
+   "title": "Animal Behavior",
+   "units": "3",
+   "description": "Basic principles of behavioral organization in vertebrate and invertebrate animals. Underlying physiological and ethological mechanisms. The evolution of behavior, with special emphasis on behavior under natural conditions.",
+   "prerequisites": "(BIS 001A, BIS 001B, BIS 001C) or (BIS 002A, BIS 002B, BIS 002C).",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 155. (Former NPB 155.)",
+   "grade_mode": "Letter.",
+   "general_education": "Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 102Q",
+   "title": "Quantitative Topics in Animal Behavior",
+   "units": "1",
+   "description": "Study of the quantitative concepts and exemplar models used in animal behavior.",
+   "prerequisites": "MAT 016B; NPB 102 (can be concurrent).",
+   "learning_activities": "Auto Tutorial 1.50 hour(s), Extensive Problem Solving 1.50 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 103",
+   "title": "Cellular Physiology/Neurobiology",
+   "units": "3",
+   "description": "Cellular physiology with emphasis on membrane transport processes and neuronal physiology. Fundamental physical-chemical and biological mechanisms of membrane transport will be considered in relation to cytoplasmic homeostasis, communication between cells, and the cellular mechanisms of sensory and motor transduction.",
+   "prerequisites": "(BIS 103 or BIS 105); BIS 104; PHY 007C recommended.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 100B. (Former NPB 100B.)",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 106",
+   "title": "Experiments in Neurobiology, Physiology, & Behavior: Design & Execution",
+   "units": "3",
+   "description": "Design and execution of experiments in neurobiology, physiology, and/or behavior. Choose and design a project in consultation with the sponsoring faculty member.",
+   "prerequisites": "(NPB 110A or NPB 100 or NPB 101 or NPB 101V or NPB 102); NPB 199; and consent of instructor.",
+   "learning_activities": "Laboratory 7.50 hour(s), Discussion 0.50 hour(s).",
+   "repeat_credit": "May be repeated 1 time(s) to complete project; with consent of instructor.",
+   "grade_mode": "Pass/No Pass only.",
+   "general_education": "Oral Skills (OL); Quantitative Literacy (QL); Visual Literacy (VL); Writing Experience (WE)."
+  },
+  {
+   "code": "NPB 107",
+   "title": "Cell Signaling in Health & Disease",
+   "units": "3",
+   "description": "Basics of cell signaling pathways, their disruption in disease, and their current utility and future potential as therapeutic targets. Focus is on signaling pathways specific to nervous, endocrine and immune systems, and those fundamental to all cells.",
+   "prerequisites": "BIS 102 or BIS 102V or BIS 105.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 108Y",
+   "title": "Animal Behavior Laboratory",
+   "units": "3",
+   "description": "Hybrid course, consisting of limited in-person lectures and the rest laboratory exercises. Laboratory exercises are online, and require students to view and score videos of animal behavior in order to test behavioral hypotheses.",
+   "learning_activities": "Lecture 3 hour(s), Web Electronic Discussion 12 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 109",
+   "title": "Kinesiology: Analysis & Control of Human Movement",
+   "units": "4",
+   "description": "Functional anatomy, motor control, and biomechanics of human movement understood in the context of body structures, basic principles of physics, and functional characteristics of muscle.",
+   "prerequisites": "PHY 007A; PHY 007B; NPB 101 or NPB 110C recommended; CHA 101 CHA 101L (same as EXB 106 EXB 106L) or equivalent recommended.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 110A",
+   "title": "Foundations 1: From Molecules to Individuals",
+   "units": "5",
+   "description": "Major concepts in cell biology with special emphasis on connections between cell biology and behavior. Includes: cellular metabolism, cellular sensing and signaling, membrane structure-function, molecular switches, electrical and chemical signaling, endocrine signaling, cell cycle and differentiation, cytoskeleton, and integrative examples.",
+   "prerequisites": "((BIS 002A, BIS 002B) or (BIO 001, BIO 002)); (CHE 002B or CHE 003A); PHY 007A and PHY 007B recommended; BIS 002C recommended.",
+   "learning_activities": "Lecture 4 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to majors in Neurobiology, Physiology and Behavior.",
+   "credit_limitations": "Credit limited to 3 units for students who have taken BIS 104.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 110B",
+   "title": "Foundations 2: Neurobiology",
+   "units": "5",
+   "description": "Core concepts of neurobiology including single-neuron biophysics, synapses and transmitters, neuronal development, motor systems, central pattern generation, neuronal circuits, intracellular signal transduction, sensory processing, multisensory integration, autonomic nervous system, neuromodulation, learning and memory, and higher cognition and disease.",
+   "prerequisites": "NPB 110A C- or better; PHY 007A and PHY 007B recommended.",
+   "learning_activities": "Lecture 4 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Open to declared NPB majors only.",
+   "credit_limitations": "Credit limited to 2 units for students who have taken NPB 100.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 110C",
+   "title": "Foundations 3: Physiology",
+   "units": "5",
+   "description": "Focuses on the structure, function, and interactions of human and other animal organ systems in homeostasis and reproduction, and the response to perturbations of homeostasis; neural and endocrine signaling; skeletal muscle and movement; cardiovascular and respiratory systems; renal, digestive, immune, and reproductive physiology.",
+   "prerequisites": "NPB 110A C- or better; PHY 007A; PHY 007B and PHY 007C recommended.",
+   "learning_activities": "Lecture 4 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Open to declared NPB majors only.",
+   "credit_limitations": "Only 2 units for students who have taken NPB 101.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 113",
+   "title": "Cardiovascular, Respiratory, & Renal Physiology",
+   "units": "4",
+   "description": "Intense and advanced presentation of concepts in cardiovascular, respiratory, and renal physiology including discussion of acid-base balance.",
+   "prerequisites": "(NPB 110C or NPB 101 or NPB 101V); CHE 008B, PHY 007B and PHY 007C recommended.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 114",
+   "title": "Gastrointestinal Physiology",
+   "units": "3",
+   "description": "Gastrointestinal anatomy and physiology. Digestion, secretion, absorption, motility, comparative physiology and pathology. Strong emphasis on neural and hormonal regulation and on cellular mechanisms of secretion and absorption.",
+   "prerequisites": "(NPB 110C or NPB 101 or NPB 101V); BIS 105 or BIS 103 recommended, BIS 105 preferred.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 116",
+   "title": "Stress Physiology in Health & Disease",
+   "units": "3",
+   "description": "Adaptive and maladaptive physiological responses to acute and chronic stress in mammals, with emphasis on humans. Role of endocrine and autonomic nervous system in stress response. Prenatal and postnatal effects of stress on cognitive and affective development. Wellness interventions.",
+   "prerequisites": "BIS 002A C- or better; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 117",
+   "title": "Avian Physiology",
+   "units": "3",
+   "description": "Physiology of the various systems of birds with emphasis on digestion, respiration, excretion, and endocrine systems.",
+   "prerequisites": "((BIS 002A, BIS 002B) or BIO 001 or BIO 002); CHE 002B. NPB 101 or NPB 110C strongly recommended.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 118",
+   "title": "Comparative Biomechanics",
+   "units": "3",
+   "description": "Comparative biomechanics, exploring how animals and other organisms interact with their physical environment. Animal locomotion, form and function of morphological traits, mechanical properties of biological materials, and rules for fluid flow and structural design. Biomechanical concepts through hands-on exercises, quantitative problem sets, and readings from the scientific literature.",
+   "prerequisites": "(MAT 012 or MAT 016A or MAT 017A or MAT 019A or MAT 021A or MAT 021AH or MAT 021M); (PHY 001A or PHY 007A or PHY 009A); (BIS 002A or BIS 002B or BIS 002C or BIS 010); or consent of instructor.",
+   "learning_activities": "Lecture/Discussion 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 119",
+   "title": "Physiology of Aging & Senescence",
+   "units": "3",
+   "description": "Molecular and genetic basis of aging and senescence in various model organisms, from yeast to mammals. Organ and system level changes that take place as organisms age and their impact on their fitness and outcomes. The role of inflammation as a key contributor to aging. Mechanisms of common diseases of aging including: Alzheimer's, arthritis, atherosclerosis, osteoporosis. Theories of Aging. Ageism in modern society. Course is based on reading and evaluating primary literature.",
+   "prerequisites": "NPB 101 or NPB 101V or NPB 110C or ANS 100.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 121",
+   "title": "Physiology of Reproduction",
+   "units": "4",
+   "description": "Physiological mechanisms related to reproduction, breeding efficiency and fertility, with special reference to domestic animals.",
+   "prerequisites": "NPB 101 or NPB 101V or NPB 110C or ANS 100.",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Quantitative Literacy (QL); Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 121L",
+   "title": "Physiology of Reproduction Laboratory",
+   "units": "1",
+   "description": "Experiments on the reproductive systems of domestic animals including male and female gametes.",
+   "prerequisites": "NPB 121 (can be concurrent).",
+   "learning_activities": "Laboratory 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 123",
+   "title": "Comparative Vertebrate Organology",
+   "units": "4",
+   "description": "Functional anatomy of major organ systems in vertebrates. Each system examined from cellular to gross level in fish, birds, and mammals. Emphasis on how differentiated cell types are integrated into tissues and organs to perform diverse physiological functions.",
+   "prerequisites": "(BIS 001A, BIS 001B) or (BIS 002A, BIS 002B).",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "cross_listing": "APC 100.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 124",
+   "title": "Comparative Neuroanatomy",
+   "units": "3",
+   "description": "Overview of the neuroanatomy in mammalian vertebrates, focusing on the cerebral cortex and experimental techniques. Examine changes or modifications to neural structures as a result of morphological or behavioral specializations.",
+   "prerequisites": "NPB 101 or NPB 101V or NPB 100 or NPB 110B or PSC 121.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "cross_listing": "PSC 124.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 124L",
+   "title": "Comparative Neuroanatomy Laboratory",
+   "units": "2",
+   "description": "Comparative neuroanatomy laboratory illustrating modern neuroanatomical techniques in determining neural connections within the mammalian brain. Includes experimentation and presentation of results.",
+   "prerequisites": "NPB 124 (can be concurrent).",
+   "learning_activities": "Laboratory 6 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to PSC and NPB majors; must be concurrently enrolled in NPB 124.",
+   "cross_listing": "PSC 124L.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 128",
+   "title": "Comparative Physiology: Endrocrinology",
+   "units": "3",
+   "description": "Comparison of physiological functions in the animal kingdom: animal hormones and their functions.",
+   "prerequisites": "NPB 101 or NPB 101V.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 130",
+   "title": "Physiology of the Endocrine Glands",
+   "units": "4",
+   "description": "Advanced presentation of concepts in endocrinology with emphasis on the role of hormones in reproduction, metabolism, and disease.",
+   "prerequisites": "(ANS 100 or NPB 101 or NPB 101V or NPB 110C).",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Visual Literacy (VL)."
+  },
+  {
+   "code": "NPB 132",
+   "title": "Nature vs. Nurture: Physiological Interactions Among Genes, Nutrients & Health",
+   "units": "3",
+   "description": "Biochemical, physiological, genetic, and nutritional causes of important medical problems such as obesity, anorexia, heart disease and diabetes.",
+   "prerequisites": "BIS 001A or BIS 002A or BIO 002; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Only 1 unit of credit allowed to students who have completed NPB 131.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 133",
+   "title": "Genes & the Brain",
+   "units": "4",
+   "description": "Genetic contributions to brain evolution, development and disorders. Topics include evolution of genomic programs of neurodevelopment and the role of genetics in autism, intellectual disability, and schizophrenia.",
+   "prerequisites": "NPB 110B or NPB 100; or consent of instructor. BIS 101 recommended.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 134",
+   "title": "General Immunology for Physiologists",
+   "units": "3",
+   "description": "Immunology for undergrads interested in physiology aimed at understanding the physiological role of immune responses. Illustrated with examples of human diseases including diabetes, allergies and asthma, and emerging diseases such as Ebola and Zika.",
+   "prerequisites": "NPB 101 C- or better or NPB 101V C- or better or NPB 110C C- or better; or consent of instructor.",
+   "learning_activities": "Lecture 2 hour(s), Lecture/Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 136",
+   "title": "Neural Networks & Machine Learning in Biology",
+   "units": "4",
+   "description": "Neural networks as models of brain function and as powerful tools in machine learning. How neuroscience and machine learning have shaped each other. Applications of machine learning tools to biological research and health.",
+   "prerequisites": "MAT 017C C or better or MAT 021B C or better; or consent of Instructor; some background in neuroscience, cognitive science or programming (any one of the three) is recommended.",
+   "learning_activities": "Lecture 2 hour(s), Discussion/Laboratory 2 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 139",
+   "title": "Frontiers in Physiology",
+   "units": "3",
+   "description": "Lectures by leading authorities and discussion of the latest research in newly emerging areas in physiology. Offered every fourth year.",
+   "prerequisites": "NPB 100; (NPB 101 or NPB 101V); NPB 102 (can be concurrent).",
+   "learning_activities": "Lecture 2 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "NPB 140",
+   "title": "Principles of Environmental Physiology",
+   "units": "3",
+   "description": "Physiological aspects of interactions of organisms and environmental, cellular, system, and organismal levels. Emphasis on regulatory responses/mechanisms to thermal, pressure, gravity and light environmental variables.",
+   "prerequisites": "NPB 101 or NPB 101V or NPB 110C; BIS 102 recommended.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed NPB 148. (Former NPB 148.)",
+   "grade_mode": "Letter.",
+   "general_education": "Writing Experience (WE)."
+  },
+  {
+   "code": "NPB 143",
+   "title": "Neurobiology & Psychopharmacology of Mental Illness",
+   "units": "3",
+   "description": "Comparison of the neurobiology and physiology of mental health to the pathophysiology of mental illness. Causative factors of mental illness (e.g., genetic, social, environmental) through a neurobiology and pathophysiology lens (e.g., neurotransmission, neuroimmunology, nervous system malfunction).",
+   "prerequisites": "NPB 100 C- or better; or NPB 110B C- or better; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 150",
+   "title": "Advanced Animal Behavior",
+   "units": "4",
+   "description": "Advanced integrative survey of biological principles of behavioral organization, emphasizing historical roots, current research directions, conceptual issues and controversies. Laboratory exercises on the description and analysis of the behavior of captive and free-living animals.",
+   "prerequisites": "NPB 102 or PSC 101; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "cross_listing": "PSC 122.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 152",
+   "title": "Hormones & Behavior",
+   "units": "3",
+   "description": "Endocrine physiology with an emphasis on the principles of behavior. Fundamental relationships between hormones and various behaviors engaged in by the organism during its lifetime. Role of hormones in behavioral homeostasis, social behavior, reproductive behavior, parental behavior, adaptation to stress.",
+   "prerequisites": "(NPB 101 or NPB 101V or NPB 110C); (NPB 102 or PSC 101).",
+   "learning_activities": "Lecture 3 hour(s).",
+   "cross_listing": "PSC 123.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 154",
+   "title": "Diabetes: Physiology & Management",
+   "units": "4",
+   "description": "Normal regulation of blood glucose contrasted with dysfunction in diabetes. Types of diabetes, physiological consequences of diabetes, as well as current and future medications and treatments.",
+   "prerequisites": "NPB 110C or NPB 101 or NPB 101V.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL); Visual Literacy (VL)."
+  },
+  {
+   "code": "NPB 157",
+   "title": "Advanced Physiology of Animal/Human Disease",
+   "units": "3",
+   "description": "Centers on fundamental mechanisms and pathophysiological basis for animal and human diseases. Case-based and uses animal and human diseases to help exemplify the physiological consequences of organ dysfunction.",
+   "prerequisites": "NPB 101 B+ or better or NPB 101V B+ or better or NPB 110C B+ or better; consent of instructor.",
+   "learning_activities": "Lecture 1 hour(s), Lecture/Discussion 2 hour(s).",
+   "enrollment_restrictions": "Limited to 35 students initially.",
+   "cross_listing": "HPH 157.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 159",
+   "title": "Frontiers in Behavior",
+   "units": "3",
+   "description": "Lectures by leading authorities and discussion of the latest research in newly emerging areas in behavioral biology. Offered every fourth year.",
+   "prerequisites": "(NPB 100, NPB 102, (NPB 101 or NPB 101V)) or (NPB 110A, NPB 110B, NPB 110C).",
+   "learning_activities": "Lecture 2 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "NPB 162",
+   "title": "Neural Mechanisms of Behavior",
+   "units": "3",
+   "description": "Relationship between brain and behavior. Identification and analysis of the relevant neural circuits involved. Examples of systems to be considered are birdsong, locomotion, echolocation.",
+   "prerequisites": "NPB 100 or NPB 101 or NPB 101V or NPB 110B.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 163",
+   "title": "Systems Neuroscience",
+   "units": "4",
+   "description": "Concepts and techniques in systems neuroscience: e.g., measuring and manipulating neural activity, structure of neocortex, sensory processing, motor control, storage of information, neural codes, neural mechanisms underlying cognitive functions.",
+   "prerequisites": "NPB 100 or NPB 110B; or equivalent basic neuroscience training with consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Lecture/Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 165",
+   "title": "Neurobiology of Speech Perception",
+   "units": "3",
+   "description": "Interdisciplinary approach to speech perception with emphasis on functional neuroanatomy and behavior. Topics include auditory processing in time and space, intelligibility in noisy environments, visual speech, evolution of vocal communication, models of speech perception, development, and hearing impairment.",
+   "prerequisites": "NPB 110B or NPB 100 or NPB 101 or NPB 101V; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 166",
+   "title": "Math Tools for Neuroscience",
+   "units": "4",
+   "description": "Introduction to mathematics techniques used in neuroscience. Applications to neuroscience of differential equations, linear algebra, Fourier transforms, correlation and convolution, and probability theory.",
+   "prerequisites": "(NPB 100 or NPB 110B); (MAT 016A, MAT 016B, MAT 016C) or (MAT 017A, MAT 017B, MAT 017C) or (MAT 021A, MAT 021B, MAT 021C); or consent of instructor.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 167",
+   "title": "Computational Neuroscience",
+   "units": "5",
+   "description": "Mathematical models and data analysis techniques used to describe computations performed by nervous systems. Lecture topics include single neuron biophysics, neural coding, network dynamics, memory, plasticity, and learning. Lab topics include programming mathematical models and data analysis techniques in MATLAB.",
+   "prerequisites": "(NPB 100 or NPB 110B); (MAT 016A, MAT 016B, MAT 016C) or (MAT 017A, MAT 017B, MAT 017C) or (MAT 019A, MAT 019B, MAT 019C) or (MAT 021A, MAT 021B, MAT 021C); or consent of instructor; PHY 007A, PHY 007B or equivalent recommended.",
+   "learning_activities": "Lecture 4 hour(s), Lecture/Lab 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "NPB 168",
+   "title": "Neurobiology of Addictive Drugs",
+   "units": "4",
+   "description": "Neurobiological basis for the effects and mechanisms of action of drugs with addictive potential, including opiates (morphine, heroin, methadone), amphetamines, cocaine, nicotine, marijuana (cannabinoids), alcohol, caffeine, and mind-altering drugs such as LSD and antidepressants.",
+   "prerequisites": "NPB 100 or NPB 110B or NPB 110C or NPB 101 or NPB 101V; or equivalents.",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Scientific Literacy (SL); Visual Literacy (VL)."
+  },
+  {
+   "code": "NPB 169",
+   "title": "Frontiers in Neurobiology",
+   "units": "3",
+   "description": "Lectures by leading authorities and discussion of the latest research in newly emerging areas in neurobiology. Offered every fourth year.",
+   "prerequisites": "NPB 100 or NPB 110A.",
+   "learning_activities": "Lecture 2 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Quantitative Literacy (QL)."
+  },
+  {
+   "code": "NPB 171",
+   "title": "Physiology of Neuroimmune Interactions",
+   "units": "4",
+   "description": "Explores the complex interactions of the nervous and immune systems, and examine how the systems function together to serve homeostasis, behavior, and disease (such as Alzheimer's, autism, and multiple sclerosis).",
+   "prerequisites": "(BIS 002A or BIO 002); (NPB 012 (can be concurrent) or NPB 100 (can be concurrent) or NPB 110B (can be concurrent)); or consent of instructor; completion of PMI 126 or MMI 188 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Lecture/Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Scientific Literacy (SL)."
+  },
+  {
+   "code": "NPB 173",
+   "title": "Neurobiology of Brain Disorders",
+   "units": "3",
+   "description": "Examination of brain disorders from a basic science perspective to gain insights into the mechanisms of their action. Genetic, molecular, cellular, circuit, and environmental basis of a variety of brain disorders. How insights about underlying mechanisms may lead to the development of improved therapies.",
+   "prerequisites": "NPB 110B or NPB 100; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "NPB 180C",
+   "title": "Research Conference in Animal Behavior",
+   "units": "1",
+   "description": "Research methods and findings on current topics in animal behavior, delivered by experts in the field and PhD students in the UC Davis Animal Behavior Graduate Group. Current research trends in the field of Animal Behavior, including both basic and applied areas of behavior.",
+   "learning_activities": "Conference 1 hour(s).",
+   "enrollment_restrictions": "Restricted to undergraduate students.",
+   "repeat_credit": "May be repeated.",
+   "grade_mode": "P/NP only."
+  },
+  {
+   "code": "NPB 190C",
+   "title": "Research Conference",
+   "units": "1",
+   "description": "Research findings and methods in neurobiology, physiology, and/or behavior. Presentation and discussion of research by faculty and students.",
+   "prerequisites": "NPB 199 (can be concurrent); and consent of instructor; upper division standing in Neurobiology, Physiology, and Behavior or related biological science; NPB 199 required concurrently.",
+   "learning_activities": "Discussion 1 hour(s).",
+   "repeat_credit": "May be repeated.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 192",
+   "title": "Internship",
+   "units": "1-12",
+   "description": "Work experience off and on campus in all subject areas offered in neurobiology, physiology, & behavior.",
+   "prerequisites": "Consent of instructor; completion of 84 units.",
+   "learning_activities": "Internship 3-36 hour(s).",
+   "repeat_credit": "May be repeated.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 194HA",
+   "title": "Neurobiology, Physiology, & Behavior: Honors",
+   "units": "1",
+   "description": "Honors project in Neurobiology, Physiology, and Behavior. Laboratory research on a specific question. Project is developed with the sponsoring faculty member and approved by the student’s Honors Thesis Committee. Honors thesis to be submitted upon completion of the project.",
+   "prerequisites": "Senior standing; minimum 3.500 GPA in courses counted toward major; approval by the master advisor.",
+   "learning_activities": "Laboratory 12 hour(s).",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 194HB",
+   "title": "Neurobiology, Physiology & Behavior: Honors",
+   "units": "4",
+   "description": "Honors project in Neurobiology, Physiology, and Behavior. Laboratory research on a specific question. Project is developed with the sponsoring faculty member and approved by the student’s Honors Thesis Committee. Honors thesis to be submitted upon completion of the project.",
+   "prerequisites": "Senior standing; minimum 3.500 GPA in courses counted toward major; approval by the master advisor.",
+   "learning_activities": "Laboratory 12 hour(s).",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 194HC",
+   "title": "Neurobiology, Physiology, & Behavior: Honors",
+   "units": "2",
+   "description": "Honors project in Neurobiology, Physiology, and Behavior. Laboratory research on a specific question. Project is developed with the sponsoring faculty member and approved by the student’s Honors Thesis Committee. Honors thesis to be submitted upon completion of the project.",
+   "prerequisites": "Senior standing; minimum 3.500 GPA in courses counted toward major; approval by the master advisor.",
+   "learning_activities": "Laboratory 12 hour(s).",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 197T",
+   "title": "Tutoring in Neurobiology, Physiology, & Behavior",
+   "units": "1-5",
+   "description": "Assisting the instructor by tutoring students in one of the Department's regular courses.",
+   "prerequisites": "Consent of instructor; upper division standing.",
+   "learning_activities": "Discussion 2-6 hour(s).",
+   "repeat_credit": "May be repeated.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 198",
+   "title": "Directed Group Study",
+   "units": "1-5",
+   "description": "Directed group study.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "NPB 199",
+   "title": "Special Study for Advanced Undergraduates",
+   "units": "1-5",
+   "description": "Special study for advanced undergraduates.",
+   "prerequisites": "Consent of instructor.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "PHY 007A",
+   "title": "General Physics",
+   "units": "4",
+   "description": "Introduction to general principles and analytical methods used in physics for students majoring in a biological science.",
+   "prerequisites": "MAT 016B (can be concurrent) or MAT 017B (can be concurrent) or MAT 021B (can be concurrent); completion or concurrent enrollment in MAT 017B or MAT 021B.",
+   "learning_activities": "Lecture 1.50 hour(s), Discussion/Laboratory 5 hour(s).",
+   "credit_limitations": "Only 2 units of credit allowed to students who have completed PHY 001B or PHY 009B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "PHY 007B",
+   "title": "General Physics",
+   "units": "4",
+   "description": "Continuation of PHY 007A.",
+   "prerequisites": "PHY 007A C- or better.",
+   "learning_activities": "Lecture 1.50 hour(s), Discussion/Laboratory 5 hour(s).",
+   "credit_limitations": "Only 2 units of credit allowed to students who have completed PHY 001A or PHY 009A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "PHY 007C",
+   "title": "General Physics",
+   "units": "4",
+   "description": "Continuation of PHY 007B.",
+   "prerequisites": "PHY 007B C- or better.",
+   "learning_activities": "Lecture 1.50 hour(s), Discussion/Laboratory 5 hour(s).",
+   "credit_limitations": "Only 2 units of credit allowed to students who have completed PHY 009C or PHY 005C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "PHY 009A",
+   "title": "Classical Physics",
+   "units": "5",
+   "description": "Introduction to general principles and analytical methods used in physics for physical science and engineering majors. Classical mechanics.",
+   "prerequisites": "MAT 021B C- or better or MAT 021BH C- or better or MAT 021M C- or better or MAT 017C C- or better or MAT 017B B or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 2 units of credit for students who have completed PHY 001A or PHY 007B; not open for credit to students who have completed PHY 009HA.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "PHY 009B",
+   "title": "Classical Physics",
+   "units": "5",
+   "description": "Continuation of PHY 009A. Fluid mechanics, thermodynamics, wave phenomena, optics.",
+   "prerequisites": "(PHY 009A C- or better or PHY 009HA C- or better); (MAT 017C C- or better or MAT 021C C- or better or MAT 021CH C- or better).",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 2 units of credit for students who have completed PHY 007A; not open for credit to students who have completed PHY 009HB, PHY 009HC, or ENG 105.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "PHY 009C",
+   "title": "Classical Physics",
+   "units": "5",
+   "description": "Electricity and magnetism including circuits and Maxwell's equations.",
+   "prerequisites": "PHY 009A C- or better or PHY 009HA C- or better; PHY 009B C- or better; MAT 021D C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 3 units of credit for students who have completed PHY 007C; not open for credit to students who have completed PHY 009HD.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "PMI 126",
+   "title": "Fundamentals of Immunology",
+   "units": "3",
+   "description": "Fundamental concepts of immunology including components of the immune system, initiation and regulation of the immune response, infection and immunity, allergy and hypersensitivity, autoimmunity, and transplantation.",
+   "prerequisites": "BIS 102 or BIS 102V or BIS 105 or ABI 102; or equivalent, or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "cross_listing": "APC 126.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "PSC 130",
+   "title": "Human Learning & Memory",
+   "units": "4",
+   "description": "Consideration of major theories of human learning and memory with critical examination of relevant experimental data.",
+   "prerequisites": "(PSC 001 or PSC 001Y or PSC 001V); (PSC 041 or PSC 041V); (PSC 012Y or STA 013 or STA 013V or STA 013Y or STA 100); or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "PSC 135",
+   "title": "Cognitive Neuroscience: The Biological Foundations of the Mind",
+   "units": "4",
+   "description": "Neuroscientific foundations of higher mental processes including attention, memory, language, higher-level perceptual and motor processes, and consciousness. Emphasis on the neural mechanisms which form the substrates of human cognition and the relationship of mind to brain. May be taught abroad.",
+   "prerequisites": "(PSC 001 or PSC 001Y or PSC 001V); (PSC 041 or PSC 041V); or consent of instructor; PSC 101 or PSC 121 recommended.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "PSC 137",
+   "title": "Neurobiology of Learning & Memory",
+   "units": "4",
+   "description": "Overview of the neural basis of learning and memory focusing on modern behavioral neuroscience research with animals. Topics include consolidation, neural plasticity, cellular competition for memory storage, and the role of neurogenesis in learning.",
+   "prerequisites": "(PSC 001 or PSC 001Y or PSC 001V); (PSC 041 or PSC 041V); PSC 101.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "STA 100",
+   "title": "Applied Statistics for Biological Sciences",
+   "units": "4",
+   "description": "Descriptive statistics, probability, sampling distributions, estimation, hypothesis testing, contingency tables, ANOVA, regression; implementation of statistical methods using computer package.",
+   "prerequisites": "MAT 016B C- or better or MAT 017B C- or better or MAT 019B C- or better or MAT 021B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "credit_limitations": "Only 2 units credit allowed to students who have taken STA 013, STA 032 or 103; not open for credit to students who have taken STA 102.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "UWP 001",
+   "title": "Introduction to Academic Literacies",
+   "units": "4",
+   "description": "Introduction to reading and composing processes and key rhetorical concepts for academic literacies. Multiple drafts of composing projects in a variety of genres and modes with feedback from peers and the instructor.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken UWP 001Y or UWP 001V.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 001A",
+   "title": "Writers’ Workshop",
+   "units": "2",
+   "description": "Writing course focuses on the development of writing and revision strategies, exploring ways to understand a writing task; to develop appropriate content for a writing task; to revise content to reflect competence as a communicator.",
+   "prerequisites": "Has not yet completed the Entry Level Writing Requirement (ELWR) required and concurrent enrollment in (UWP 001 (can be concurrent) or UWP 001V (can be concurrent) or UWP 001Y (can be concurrent));",
+   "learning_activities": "Discussion/Laboratory 2 hour(s).",
+   "enrollment_restrictions": "Concurrent enrollment in a lower division writing course required, preferably UWP 001; if necessary, based upon demand and academic advisor approval, students may concurrently enroll in an equivalent course instead; e.g., ENL 003 or NAS 005.",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "UWP 001V",
+   "title": "Introduction to Academic Literacies: Online",
+   "units": "4",
+   "description": "Introduction to reading and composing processes and key rhetorical concepts for academic literacies. Multiple drafts of composing projects in a variety of genres and modes with feedback from peers and the instructor.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Web Virtual Lecture 2 hour(s), Web Electronic Discussion 2 hour(s).",
+   "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001Y.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 001Y",
+   "title": "Introduction to Academic Literacies",
+   "units": "4",
+   "description": "Introduction to reading and composing processes and key rhetorical concepts for academic literacies. Multiple drafts of composing projects in a variety of genres and modes with feedback from peers and the instructor.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 2 hour(s), Web Electronic Discussion 2 hour(s).",
+   "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001V.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 048",
+   "title": "Style in the Essay",
+   "units": "4",
+   "description": "Principles of style, language, and structure in the essay. Analysis and development of voice and genre, including sentence revision for force and clarity, and development of effective paragraphs and essays.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; or equivalent.",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "enrollment_restrictions": "Restricted to completion of UWP 001, or equivalent, with C- (P) or better.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 018.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 049",
+   "title": "Writing Research Papers",
+   "units": "4",
+   "description": "Principles of research writing. Analysis and development of research topics and effective arguments, including critical reading, analysis, integration, and documentation of source material.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better; or equivalent.",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "enrollment_restrictions": "Restricted to completion of UWP 1, or equivalent, with C- (P) or better.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 019.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 101",
+   "title": "Advanced Composition",
+   "units": "4",
+   "description": "Instruction for students in all disciplines in advanced principles of academic and professional writing. Focus on writing tasks both within and beyond the academy. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 101V",
+   "title": "Advanced Composition",
+   "units": "4",
+   "description": "Instruction for students in all disciplines in advanced principles of academic and professional writing. Focus on writing tasks both within and beyond the academy.",
+   "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better; upper division standing.",
+   "learning_activities": "Extensive Writing, Web Electronic Discussion 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 101Y",
+   "title": "Advanced Composition",
+   "units": "4",
+   "description": "Instruction for students in all disciplines in advanced principles of academic and professional writing. Focus on writing tasks both within and beyond the academy.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102A",
+   "title": "Writing in the Disciplines: Special Topics",
+   "units": "4",
+   "description": "Advanced instruction in writing in that discipline and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors or to students concurrently enrolled in an upper division course in a specific academic discipline or interdisciplinary field.",
+   "repeat_credit": "May be repeated 1 time(s) when taken in conjunction with a different subject-matter course.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102B",
+   "title": "Writing in the Disciplines: Biology",
+   "units": "4",
+   "description": "Advanced instruction in writing in biology.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in a biological science or to students concurrently enrolled in an upper division biological science course.",
+   "credit_limitations": "Not open for credit to students who have completed ENL 102B.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102C",
+   "title": "Writing in the Disciplines: History",
+   "units": "4",
+   "description": "Advanced instruction in writing in history.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in history or to students concurrently enrolled in an upper division course accepted for the history major.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102D",
+   "title": "Writing in the Disciplines: International Relations",
+   "units": "4",
+   "description": "Advanced instruction in writing in international relations.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in international relations or to students concurrently enrolled in an upper division course accepted for the major.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102E",
+   "title": "Writing in the Disciplines: Engineering",
+   "units": "4",
+   "description": "Advanced instruction in writing in engineering.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to upper division students in the College of Engineering and to students enrolled in an upper division engineering or computer science course for the major.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102F",
+   "title": "Writing in the Disciplines: Food Science & Technology",
+   "units": "4",
+   "description": "Advanced instruction in writing in food science & technology.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in food science and technology and to students concurrently enrolled in an upper division course in food science and technology.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102G",
+   "title": "Writing in the Disciplines: Environmental Writing",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in the fields of environmental study, policy, or advocacy.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to students with upper division coursework with an environmental focus.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102H",
+   "title": "Writing in the Disciplines: Human Development & Psychology",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in Human Development & Psychology.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Human Development or Psychology.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102I",
+   "title": "Writing in the Disciplines: Ethnic Studies",
+   "units": "4",
+   "description": "Advanced instruction in cross-disciplinary writing about race and ethnicity and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors in ethnic studies, or students with upper division coursework focusing on race and ethnicity.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102J",
+   "title": "Writing in the Disciplines: Fine Arts",
+   "units": "4",
+   "description": "Advanced instruction in writing about the arts and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Art History, Art Studio, Design, Music, or Theater & Dance.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102K",
+   "title": "Writing in the Disciplines: Sociology",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in Sociology and related academic and professional fields.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors in Sociology or to students concurrently enrolled in an upper division Sociology course.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102L",
+   "title": "Writing in the Disciplines: Film Studies",
+   "units": "4",
+   "description": "Advanced instruction in writing about film and practice in effective styles of communication. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Film Studies, Technocultural Studies, English, American Studies, or any other upper division course that includes the analysis and understanding of film as a medium.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102M",
+   "title": "Writing in the Disciplines: Community & Regional Development",
+   "units": "4",
+   "description": "Advanced instruction in writing in the Community & Regional Development discipline and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to upper division Community and Regional Development majors and minors or upper division students concurrently enrolled in an upper division Community and Regional Development course.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); American Cultures, Governance, & History (ACGH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102N",
+   "title": "Writing in the Disciplines: Anthropology",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in Anthropology and related academic and professional fields.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; 4 or 5 on AP English Lit and Comp exam; or 6 or better on IB HL English Exam.",
+   "learning_activities": "Lecture 3 hour(s), Term Paper.",
+   "enrollment_restrictions": "Restricted to upper division standing; Anthropology Major or Minor.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102O",
+   "title": "Writing in Human Rights Studies",
+   "units": "4",
+   "description": "Rhetorical concepts and processes applied to writing in Human Rights Studies through exploration of policy briefs, academic articles, journalism, and testimony. How authors use writing to inform readers, press the audience to empathize with others, reflect on the past, learn about injustices, and propose solutions.",
+   "prerequisites": "UWP 001 C- or better; or UWP 001V C- or better; or UWP 001Y C- or better; or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or NAS 005V C- or better; or COM 001 C- or better; or COM 002 C- or better; or COM 003 C- or better; or COM 004 C- or better; upper-division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104A",
+   "title": "Writing in the Professions: Business Writing",
+   "units": "4",
+   "description": "Effective communication in and for organizations, including corporations, government agencies, and non-profit. Suitable for students entering careers such as management, public relations, and grant writing.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104AY or UWP 104AV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104AV",
+   "title": "Writing in the Professions: Business Writing",
+   "units": "4",
+   "description": "Effective communication in and for organizations, including corporations, government agencies, and nonprofit. Suitable for students entering careers such as management, public relations, and grant writing.",
+   "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104A or 104AY.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104AY",
+   "title": "Writing in the Professions: Business Writing",
+   "units": "4",
+   "description": "Effective communication in and for organizations, including corporations, government agencies, and nonprofit. Suitable for students entering careers such as management, public relations, and grant writing.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104A or UWP 104AV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104B",
+   "title": "Writing in the Professions: Law",
+   "units": "4",
+   "description": "Advanced principles of critical thinking, argumentation, and style, with special emphasis on their application in the legal profession. Suitable for students planning careers in law, business, administration, or management.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104C",
+   "title": "Writing in the Professions: Journalism",
+   "units": "4",
+   "description": "Non-fiction for magazines and newspapers, with attention to style and language. Emphasis on research, interviewing, market analysis, and query letters. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104D",
+   "title": "Writing in the Professions: Elementary & Secondary Education",
+   "units": "4",
+   "description": "Advanced expository writing in the contemporary American classroom. Strongly recommended for teaching credential candidates.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104E",
+   "title": "Writing in the Professions: Science",
+   "units": "4",
+   "description": "Writing abstracts, research proposals, scientific papers, other forms of scientific communication. Presenting data graphically. Primarily for students engaged in or planning careers in basic or applied research.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing or enrollment in a graduate science curriculum.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104F",
+   "title": "Writing in the Professions: Health",
+   "units": "4",
+   "description": "Advanced expository writing common in the health professions, emphasizing effective communication between the writer and different audiences. Topics relate to health, disability, and disease. Suitable for students planning careers in professions such as medicine, dentistry, physical therapy, optometry.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104FY or UWP 104FV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104FV",
+   "title": "Writing in the Professions: Health",
+   "units": "4",
+   "description": "Advanced expository writing common in the health professions, emphasizing effective communication between the writer and different audiences. Topics relate to health, disability, and disease. Suitable for students planning careers in professions such as medicine, dentistry, physical therapy, optometry.",
+   "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FY.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104FY",
+   "title": "Writing in the Professions: Health",
+   "units": "4",
+   "description": "Advanced expository writing common in the health professions, emphasizing effective communication between the writer and different audiences. Topics relate to health, disability, and disease. Suitable for students planning careers in professions such as medicine, dentistry, physical therapy, optometry.",
+   "prerequisites": "UWP 001 C- or better; UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104I",
+   "title": "Writing in the Professions: Internships",
+   "units": "4",
+   "description": "Advanced instruction in writing in the workplace, including public and private sectors, government agencies, profit and non-profit organizations. Collaborative work and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to students concurrently enrolled in an internship and to Contemporary Leadership minors.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104J",
+   "title": "Writing in the Professions: Writing for Social Justice",
+   "units": "4",
+   "description": "Advanced instruction in writing for Social Justice, using an interdisciplinary approach combining feminist, critical race, ethnic, cultural, and transnational studies; practice in techniques of research and styles of communication for diverse audiences. Suitable for activists in community organizing, non-profits, politics. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 104T",
+   "title": "Writing in the Professions: Technical Writing",
+   "units": "4",
+   "description": "Communicating effectively about technology and other technical subjects to varied audiences for varied purposes. Suitable for students entering professions that require communicating technical information to subject matter experts, managers, technicians, and non-specialists.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104A prior to fall 2012.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "WFC 130",
+   "title": "Physiological Ecology of Wildlife",
+   "units": "4",
+   "description": "Principles of physiological ecology, emphasizing vertebrates. Ecological, evolutionary, and behavioral perspectives on physiological mechanisms used by animals to adapt to their environment, including consideration of climate-change and other threats to biodiversity. Tropical, temperate, and polar ecosystems are highlighted.",
+   "prerequisites": "(BIO 001 or BIS 002B); EVE 101 or ESP 100 recommended; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "WFC 141",
+   "title": "Behavioral Ecology",
+   "units": "4",
+   "description": "Basic theories underlying the functional and evolutionary significance of behavior, and the role of ecological constraints. Supporting empirical evidence taken mainly from studies of wild vertebrates.",
+   "prerequisites": "(EVE 101 (can be concurrent) or ESP 100 (can be concurrent)); ((BIS 002A or BIO 002);(BIS 002B or BIO 001); (BIS 002C or BIO 003)); or equivalent course.",
+   "learning_activities": "Lecture 3 hour(s), Film Viewing 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  }
+ ]
+}

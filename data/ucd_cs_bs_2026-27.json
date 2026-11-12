@@ -2,7 +2,7 @@
  "meta": {
   "title": "UC Davis Computer Science, B.S. (College of Engineering) - academic requirements dataset",
   "catalog_year": "2026-2027",
-  "retrieved": "2026-11-04",
+  "retrieved": "2026-11-11",
   "sources": {
    "major": "https://catalog.ucdavis.edu/departments-programs-degrees/computer-science-engineering/computer-science-bs/",
    "units": "https://catalog.ucdavis.edu/undergraduate-education/university-degree-requirements/unit-requirements-limitations/",
@@ -33,7 +33,14 @@
      "MAT 021B",
      "MAT 021C"
     ],
-    "units": "12"
+    "units": "12",
+    "check": {
+     "all": [
+      "MAT 021A",
+      "MAT 021B",
+      "MAT 021C"
+     ]
+    }
    },
    {
     "id": "REQ-2",
@@ -45,7 +52,14 @@
      "MAT 027A",
      "MAT 067"
     ],
-    "units": "3-4"
+    "units": "3-4",
+    "check": {
+     "any": [
+      "MAT 022A",
+      "MAT 027A",
+      "MAT 067"
+     ]
+    }
    },
    {
     "id": "REQ-3",
@@ -59,7 +73,16 @@
      "ECS 036C",
      "ECS 050"
     ],
-    "units": "20"
+    "units": "20",
+    "check": {
+     "all": [
+      "ECS 020",
+      "ECS 036A",
+      "ECS 036B",
+      "ECS 036C",
+      "ECS 050"
+     ]
+    }
    },
    {
     "id": "REQ-4",
@@ -83,7 +106,37 @@
      "PHY 009B",
      "PHY 009C"
     ],
-    "units": "14-15"
+    "units": "14-15",
+    "check": {
+     "choose": 3,
+     "of": [
+      {
+       "all": [
+        "BIO 001",
+        "BIO 001L"
+       ]
+      },
+      {
+       "all": [
+        "BIO 002",
+        "BIO 002L"
+       ]
+      },
+      "BIO 003",
+      "BIS 002A",
+      "BIS 002B",
+      "BIS 002C",
+      "CHE 002A",
+      "CHE 002B",
+      "CHE 002C",
+      "CHE 004A",
+      "CHE 004B",
+      "CHE 004C",
+      "PHY 009A",
+      "PHY 009B",
+      "PHY 009C"
+     ]
+    }
    },
    {
     "id": "REQ-5",
@@ -96,7 +149,15 @@
      "ECS 150",
      "ECS 154A"
     ],
-    "units": "16"
+    "units": "16",
+    "check": {
+     "all": [
+      "ECS 122A",
+      "ECS 140A",
+      "ECS 150",
+      "ECS 154A"
+     ]
+    }
    },
    {
     "id": "REQ-6",
@@ -107,7 +168,13 @@
      "ECS 120",
      "ECS 122B"
     ],
-    "units": "4"
+    "units": "4",
+    "check": {
+     "any": [
+      "ECS 120",
+      "ECS 122B"
+     ]
+    }
    },
    {
     "id": "REQ-7",
@@ -119,7 +186,14 @@
      "MAT 135A",
      "STA 131A"
     ],
-    "units": "4"
+    "units": "4",
+    "check": {
+     "any": [
+      "ECS 132",
+      "MAT 135A",
+      "STA 131A"
+     ]
+    }
    },
    {
     "id": "REQ-8",
@@ -152,7 +226,41 @@
      "UWP 104J",
      "UWP 104T"
     ],
-    "units": "4"
+    "units": "4",
+    "check": {
+     "any": [
+      "UWP 101",
+      "UWP 101V",
+      "UWP 101Y",
+      "UWP 102A",
+      "UWP 102B",
+      "UWP 102C",
+      "UWP 102D",
+      "UWP 102E",
+      "UWP 102F",
+      "UWP 102G",
+      "UWP 102H",
+      "UWP 102I",
+      "UWP 102J",
+      "UWP 102K",
+      "UWP 102L",
+      "UWP 102M",
+      "UWP 102N",
+      "UWP 104A",
+      "UWP 104AV",
+      "UWP 104AY",
+      "UWP 104B",
+      "UWP 104C",
+      "UWP 104D",
+      "UWP 104E",
+      "UWP 104F",
+      "UWP 104FV",
+      "UWP 104FY",
+      "UWP 104I",
+      "UWP 104J",
+      "UWP 104T"
+     ]
+    }
    },
    {
     "id": "REQ-9",
@@ -160,7 +268,63 @@
     "name": "Computer Science Electives",
     "rule": "Choose a minimum of seven courses, including at least one Mathematics (MAT) or Statistics (STA) course. A minimum of four electives must be (ECS) courses. No course can count as both a required course and a Computer Science elective.",
     "eligible_courses": "Chosen from ECS 120-ECS 189 inclusive; ECS 193A-ECS 193B (counts as one); one approved 3-5 unit course from ECS 192 or ECS 197T or ECS 199 or ECS 199FB; ECN 122; EEC 100, EEC 171, EEC 172; LIN 127, LIN 177; MAT 100-MAT 189, excluding MAT 111; STA 131A, STA 131B, STA 141B, STA 141C, STA 142A, STA 142B; STS 115; PSC 120.",
-    "units": "26-31"
+    "units": "26-31",
+    "check": {
+     "pick": 7,
+     "from": [
+      "ECS 120-189",
+      "ECS 193A",
+      "ECS 192",
+      "ECS 197T",
+      "ECS 199",
+      "ECS 199FB",
+      "MAT 100-189",
+      "STA 131A",
+      "STA 131B",
+      "STA 141B",
+      "STA 141C",
+      "STA 142A",
+      "STA 142B",
+      "ECN 122",
+      "EEC 100",
+      "EEC 171",
+      "EEC 172",
+      "LIN 127",
+      "LIN 177",
+      "STS 115",
+      "PSC 120"
+     ],
+     "exclude": [
+      "MAT 111"
+     ],
+     "min": [
+      {
+       "n": 4,
+       "from": [
+        "ECS 120-189",
+        "ECS 193A",
+        "ECS 192",
+        "ECS 197T",
+        "ECS 199",
+        "ECS 199FB"
+       ],
+       "label": "ECS electives"
+      },
+      {
+       "n": 1,
+       "from": [
+        "MAT 100-189",
+        "STA 131A",
+        "STA 131B",
+        "STA 141B",
+        "STA 141C",
+        "STA 142A",
+        "STA 142B"
+       ],
+       "label": "MAT or STA elective"
+      }
+     ]
+    }
    }
   ]
  },
@@ -358,7 +522,7 @@
   },
   {
    "code": "ECS 036B",
-   "title": "Software Development & Object-Oriented Programming in C++",
+   "title": "Software Development & Object-Oriented Programming",
    "units": "4",
    "description": "Object-oriented programming in C++. Basic data structures and their use. Writing good programs of increased complexity and efficiency. Methods for debugging and verification.",
    "prerequisites": "ECS 030 C- or better or ECS 036A C- or better.",
@@ -370,7 +534,7 @@
   },
   {
    "code": "ECS 036C",
-   "title": "Data Structures, Algorithms, & Programming",
+   "title": "Data Structures & Algorithms",
    "units": "4",
    "description": "Design and analysis of data structures for a variety of applications; trees, heaps, searching, sorting, hashing, and graphs. Extensive programming.",
    "prerequisites": "(ECS 040 C- or better or ECS 036B C- or better); ECS 020 C- or better.",
