@@ -133,6 +133,11 @@ class TestCheckPlan(unittest.TestCase):
         )
         self.assertIn(("Fall 2026", "ECS 020", "already taken"), report.problems)
 
+    def test_repeatable_course_is_not_already_taken(self):
+        chk = Checker.load(ROOT / "data/ucd_npb_bs_2026-27.json", ROOT / "data/ucd_course_index_2026-27.json")
+        report = chk.check_plan(_history("FAP 192C"), {"Winter 2024": ["FAP 192C"]})
+        self.assertNotIn(("Winter 2024", "FAP 192C", "already taken"), report.problems)
+
     def test_mat_128a_prerequisites_not_met(self):
         report = self.chk.check_plan(
             _history("MAT 021C"),
