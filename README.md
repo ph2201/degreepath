@@ -1,6 +1,6 @@
 # DegreePath AI
 
-AI Club project: an AI-powered degree planner for UC Davis students. The full pitch is in [docs/PROPOSAL.md](docs/PROPOSAL.md). Team progress, deadlines, and decisions are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
+UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis students. The full pitch is in [docs/PROPOSAL.md](docs/PROPOSAL.md). Team progress, deadlines, and decisions are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Assignment 1: LLM-based academic planning assistant
 
