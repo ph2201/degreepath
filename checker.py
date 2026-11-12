@@ -39,7 +39,10 @@ def prereq_met(text, done, concurrent=()):
     clauses = [c for c in clauses if known.search(c)]
     if not clauses:
         return None if unknown else True
-    s = " and ".join(f"({c})" for c in clauses)
+    s = f"({clauses[0]})"
+    for c in clauses[1:]:
+        alt = re.match(r"\s*or\b(.*)", c, re.S)
+        s = f"({s}) or ({alt.group(1)})" if alt else f"({s}) and ({c})"
     s = re.sub(r"\b[A-D][+-]? or better\b|\{[^}]*\}|\(can be concurrent\)", " ", s)
     s = re.sub(r"consent of (the )?instructor|upper division standing|senior standing", " TRUE ", s, flags=re.I)
     tokens, subject = [], None
