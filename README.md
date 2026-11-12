@@ -23,7 +23,7 @@ To run it locally instead: `pip install -r requirements.txt jupyter`, put `GEMIN
 
 ## Dataset
 
-[data/ucd_cs_bs_2026-27.json](data/ucd_cs_bs_2026-27.json) comes from the 2026-27 UC Davis General Catalog (retrieved Nov 4, 2026):
+[data/ucd_cs_bs_2026-27.json](data/ucd_cs_bs_2026-27.json) comes from the 2026-27 UC Davis General Catalog (retrieved Nov 11, 2026; Assignment 1 used the Nov 4 copy):
 
 - `meta`: catalog year, retrieval date, source URLs, and a coverage note listing what's missing.
 - `degree_requirements.requirements`: `REQ-1` to `REQ-9`. These cover calculus, linear algebra, lower division ECS, lab science, required upper division ECS, ECS 120 or 122B, probability, upper division composition, and the elective rules.
