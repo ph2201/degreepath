@@ -287,7 +287,7 @@ class Checker:
                 notes = [{True: "prereqs met", False: "PREREQS NOT MET", None: "check prereqs by hand"}[met]]
                 if met is False:
                     problems.append((term, code, "prerequisites not met"))
-                if code in done:
+                if code in done and not self.courses[code].get("repeat_credit"):
                     notes.append("ALREADY TAKEN")
                     problems.append((term, code, "already taken"))
                 if code in (unavailable or {}).get(term, ()):

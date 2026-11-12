@@ -479,13 +479,13 @@ def build(key):
 
 
 def build_index():
-    """Every course in the catalog (code, title, units, prerequisites), to tell real courses from invented ones."""
+    """Every course in the catalog (code, title, units, prerequisites, repeat credit), to tell real courses from invented ones."""
     subjects = sorted(set(re.findall(r'href="/courses-subject-code/([a-z]+)/"',
                                      fetch(COURSES_URL.replace("<subject>/", ""), "subjects.html"))))
     catalog = {}
     for s in subjects:
         catalog.update(parse_courses(fetch(COURSES_URL.replace("<subject>", s), f"courses_{s}.html")))
-    keep = ("code", "title", "units", "prerequisites")
+    keep = ("code", "title", "units", "prerequisites", "repeat_credit")
     index = {
         "meta": {"title": "UC Davis 2026-2027 General Catalog course index", "retrieved": date.today().isoformat(),
                  "source": COURSES_URL, "subjects": len(subjects)},
