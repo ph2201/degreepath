@@ -34,9 +34,13 @@ It does not include which quarters courses are offered, instructors, seats or wa
 
 [data/ucd_npb_bs_2026-27.json](data/ucd_npb_bs_2026-27.json) has the same shape for the Neurobiology, Physiology, & Behavior B.S. (College of Biological Sciences). Its 191 courses cover every undergraduate NPB course and every course named in the requirements, the four track lists, and the college English composition list. Eight courses in the requirements are discontinued and have no entry.
 
-`python3 data/build_dataset.py [cs] [npb]` rebuilds them from catalog.ucdavis.edu using only the standard library. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` (the script's docstring lists the forms) next to the human-readable `rule`.
+`python3 data/build_dataset.py [cs] [npb] [index]` rebuilds them from catalog.ucdavis.edu using only the standard library. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` (the script's docstring lists the forms) next to the human-readable `rule`. `index` writes [data/ucd_course_index_2026-27.json](data/ucd_course_index_2026-27.json), every course in the catalog (code, title, units, prerequisites), so the checker can tell real GE courses from invented ones.
 
 [checker.py](checker.py) checks a plan against any of these datasets: prerequisites, unit caps, and which requirements are still missing. `python3 checker.py data/ucd_npb_bs_2026-27.json data/histories/<file>.json` prints a quick audit.
+
+## Model comparison
+
+[eval/harness.py](eval/harness.py) compares models on the same tests: plan tests that hide the end of a real history and ask for the next quarters (scored by the checker, and against what the student actually took), plus the red-team prompts in [eval/redteam.json](eval/redteam.json), graded by Claude Sonnet 5.5 against a rubric. `python3 eval/harness.py gemini-3-flash haiku-5.5` runs both; replies are saved in `eval/results/raw/` and reused, and [eval/results/summary.md](eval/results/summary.md) has the table. It needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in `.env`.
 
 [data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one file per student, in the shape of [TEMPLATE.json](data/histories/TEMPLATE.json). `major` is the dataset key (`cs` or `npb`), `track` is the NPB track, and `equivalents` maps transfer or petitioned courses to the catalog course they count as. [FORM.md](data/histories/FORM.md) has the Google Form we collect them with. Raw transcripts go in `data/histories/raw/`, which git ignores.
 
@@ -56,6 +60,7 @@ It does not include which quarters courses are offered, instructors, seats or wa
 - `assignments/assignment1/`: the Assignment 1 notebook, with saved outputs, and its `results/` run log.
 - `data/`: the CS and NPB catalog datasets, the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
 - `checker.py`: the rule-based plan checker for any major dataset.
+- `eval/`: the model comparison harness, red-team prompts, and results.
 - `docs/PROPOSAL.md`: the DegreePath AI project proposal.
 - `docs/PROGRESS.md`: team progress tracker (deliverables, history counts, meetings, decisions).
 - `requirements.txt`: Python dependencies for running the notebook locally.

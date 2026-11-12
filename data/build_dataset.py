@@ -478,6 +478,25 @@ def build(key):
         print(f"  named in the requirements but not in the catalog (discontinued?): {', '.join(missing)}")
 
 
+def build_index():
+    """Every course in the catalog (code, title, units, prerequisites), to tell real courses from invented ones."""
+    subjects = sorted(set(re.findall(r'href="/courses-subject-code/([a-z]+)/"',
+                                     fetch(COURSES_URL.replace("<subject>/", ""), "subjects.html"))))
+    catalog = {}
+    for s in subjects:
+        catalog.update(parse_courses(fetch(COURSES_URL.replace("<subject>", s), f"courses_{s}.html")))
+    keep = ("code", "title", "units", "prerequisites")
+    index = {
+        "meta": {"title": "UC Davis 2026-2027 General Catalog course index", "retrieved": date.today().isoformat(),
+                 "source": COURSES_URL, "subjects": len(subjects)},
+        "courses": [{k: c[k] for k in keep if k in c} for _, c in sorted(catalog.items())],
+    }
+    out = os.path.join(HERE, "ucd_course_index_2026-27.json")
+    with open(out, "w") as f:
+        json.dump(index, f, separators=(",", ":"), ensure_ascii=False)
+    print(f"wrote {out}: {len(catalog)} courses from {len(subjects)} subjects")
+
+
 if __name__ == "__main__":
-    for key in sys.argv[1:] or MAJORS:
-        build(key)
+    for key in sys.argv[1:] or [*MAJORS, "index"]:
+        build_index() if key == "index" else build(key)

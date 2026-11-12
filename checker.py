@@ -23,13 +23,23 @@ def norm(code):
     return f"{m.group(1).upper()} {int(m.group(2)):03d}{m.group(3).upper()}" if m else code.strip().upper()
 
 
-def prereq_met(text, done):
-    """True/False if a catalog prerequisite string is (not) met by `done`; None if it can't be parsed."""
+def prereq_met(text, done, concurrent=()):
+    """True/False if a catalog prerequisite string is (not) met by `done`; None if it can't be parsed or
+    has conditions that aren't courses (e.g. "Completion of ELWR"), unless the course conditions already fail.
+    `concurrent` holds same-term courses, which count where the catalog says "(can be concurrent)"."""
     text = re.split(r"recommended:", text, flags=re.I)[0]
+    same_term = {norm(c) for c in re.findall(r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) \(can be concurrent\)", text)}
+    done = set(done) | (same_term & {norm(c) for c in concurrent})
     text = re.sub(r"\(([^()]*;[^()]*)\)", lambda m: "((" + ") and (".join(m.group(1).split(";")) + "))", text)
     clauses = [c for c in re.split(r";(?![^()]*\))", text) if "recommend" not in c.lower()
                and not (re.match(r"\s*or\b", c) and not re.search(r"\b[A-Z]{2,4} \d", c))]
-    s = " and ".join(f"({c})" for c in clauses if c.strip(" ."))
+    clauses = [c for c in clauses if c.strip(" .")]
+    known = re.compile(r"\b[A-Z]{2,4} \d|consent of (the )?instructor|upper division standing|senior standing", re.I)
+    unknown = any(not known.search(c) for c in clauses)
+    clauses = [c for c in clauses if known.search(c)]
+    if not clauses:
+        return None if unknown else True
+    s = " and ".join(f"({c})" for c in clauses)
     s = re.sub(r"\b[A-D][+-]? or better\b|\{[^}]*\}|\(can be concurrent\)", " ", s)
     s = re.sub(r"consent of (the )?instructor|upper division standing|senior standing", " TRUE ", s, flags=re.I)
     tokens, subject = [], None
@@ -57,9 +67,10 @@ def prereq_met(text, done):
     while expr and expr[-1] in ("and", "or"):
         expr.pop()
     try:
-        return bool(eval(" ".join(expr) or "True", {"__builtins__": {}}))
+        met = bool(eval(" ".join(expr) or "True", {"__builtins__": {}}))
     except SyntaxError:
         return None
+    return None if met and unknown else met
 
 
 def matches(code, pattern):
@@ -113,15 +124,22 @@ class Report:
 
 
 class Checker:
-    def __init__(self, dataset):
+    def __init__(self, dataset, index=None):
+        """`index` (data/ucd_course_index_*.json) adds every other catalog course, e.g. GE courses outside the major."""
         self.data = dataset
-        self.courses = {c["code"]: c for c in dataset["courses"]}
+        self.courses = {c["code"]: c for c in (index or {}).get("courses", [])}
+        self.courses.update({c["code"]: c for c in dataset["courses"]})
         self.requirements = dataset["degree_requirements"]["requirements"]
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path, index_path=None):
         with open(path) as f:
-            return cls(json.load(f))
+            dataset = json.load(f)
+        index = None
+        if index_path:
+            with open(index_path) as f:
+                index = json.load(f)
+        return cls(dataset, index)
 
     def units_of(self, code):
         m = re.match(r"[\d.]+", self.courses[code]["units"]) if code in self.courses else None
@@ -225,11 +243,11 @@ class Checker:
             term_units = 0.0
             for code in codes:
                 if code not in self.courses:
-                    rows.append(f"| {term} | {code} | ? | NOT IN CATALOG DATA |")
-                    problems.append((term, code, "not in catalog data"))
+                    rows.append(f"| {term} | {code} | ? | NOT IN CATALOG |")
+                    problems.append((term, code, "not in catalog"))
                     continue
                 term_units += self.units_of(code)
-                met = prereq_met(self.courses[code].get("prerequisites", ""), done)
+                met = prereq_met(self.courses[code].get("prerequisites", ""), done, codes)
                 notes = [{True: "prereqs met", False: "PREREQS NOT MET", None: "check prereqs by hand"}[met]]
                 if met is False:
                     problems.append((term, code, "prerequisites not met"))
