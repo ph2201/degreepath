@@ -61,6 +61,7 @@ It does not include which quarters courses are offered, instructors, seats or wa
 - `data/`: the CS and NPB catalog datasets, the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
 - `checker.py`: the rule-based plan checker for any major dataset.
 - `eval/`: the model comparison harness, red-team prompts, and results.
+- `docs/MODEL_CHOICE.md`: why DegreePath uses Claude Haiku 5.5, with the comparison results.
 - `docs/PROPOSAL.md`: the DegreePath AI project proposal.
 - `docs/PROGRESS.md`: team progress tracker (deliverables, history counts, meetings, decisions).
 - `requirements.txt`: Python dependencies for running the notebook locally.

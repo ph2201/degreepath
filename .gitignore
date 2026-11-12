@@ -10,6 +10,7 @@
 /docs/*
 !/docs/PROPOSAL.md
 !/docs/PROGRESS.md
+!/docs/MODEL_CHOICE.md
 data/.cache/
 data/histories/raw/
 __pycache__/
