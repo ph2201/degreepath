@@ -15,6 +15,11 @@ import re
 from dataclasses import dataclass, field
 
 CODE_RE = re.compile(r"\b(?:([A-Z]{2,4}) )?(\d{1,3}[A-Z]{0,2})\b")
+HAS_COURSE_RE = re.compile(r"\b[A-Z]{2,4} \d")
+CONSENT_ALT_RE = re.compile(r"[,;]?\s*or consent of (?:the )?instructor", re.I)
+CONSENT_RE = re.compile(r"consent of (?:the )?instructor", re.I)
+STANDING_RE = re.compile(r"(?:upper[- ]division|senior|junior|graduate|undergraduate) standing", re.I)
+COUNT_RE = re.compile(r"\b(?:two|three|four|five|[2-5]) (?:\w+ ){0,2}(?:courses|of)\b", re.I)
 PASS_ONE, PASS_TWO, FULL_TIME = 17, 19, 12
 
 
@@ -24,42 +29,68 @@ def norm(code):
 
 
 def prereq_met(text, done, concurrent=()):
-    """True/False if a catalog prerequisite string is (not) met by `done`; None if it can't be parsed or
-    has conditions that aren't courses (e.g. "Completion of ELWR"), unless the course conditions already fail.
+    """True if `done` meets the catalog string, False if it does not, None if the answer
+    hinges on a non-course condition or the text cannot be parsed.
     `concurrent` holds same-term courses, which count where the catalog says "(can be concurrent)"."""
     text = re.split(r"recommended:", text, flags=re.I)[0]
     same_term = {norm(c) for c in re.findall(r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) \(can be concurrent\)", text)}
     done = set(done) | (same_term & {norm(c) for c in concurrent})
+    text = CONSENT_ALT_RE.sub(" ", text)
     text = re.sub(r"\(([^()]*;[^()]*)\)", lambda m: "((" + ") and (".join(m.group(1).split(";")) + "))", text)
-    clauses = [c for c in re.split(r";(?![^()]*\))", text) if "recommend" not in c.lower()
-               and not (re.match(r"\s*or\b", c) and not re.search(r"\b[A-Z]{2,4} \d", c))]
-    clauses = [c for c in clauses if c.strip(" .")]
-    known = re.compile(r"\b[A-Z]{2,4} \d|consent of (the )?instructor|upper division standing|senior standing", re.I)
-    unknown = any(not known.search(c) for c in clauses)
-    clauses = [c for c in clauses if known.search(c)]
+    clauses = []
+    for c in re.split(r";(?![^()]*\))", text):
+        low = c.lower()
+        if "recommend" in low or "not required" in low or "helpful" in low:
+            continue
+        if re.match(r"\s*or\b", c) and not HAS_COURSE_RE.search(c):
+            continue
+        if c.strip(" ."):
+            clauses.append(c)
     if not clauses:
-        return None if unknown else True
-    s = f"({clauses[0]})"
-    for c in clauses[1:]:
+        return True
+    s = None
+    for c in clauses:
         alt = re.match(r"\s*or\b(.*)", c, re.S)
-        s = f"({s}) or ({alt.group(1)})" if alt else f"({s}) and ({c})"
+        piece = " U " if not HAS_COURSE_RE.search(c) or COUNT_RE.search(c) else (alt.group(1) if alt else c)
+        if s is None:
+            s = f"({piece})"
+        elif alt:
+            s = f"({s}) or ({piece})"
+        else:
+            s = f"({s}) and ({piece})"
     s = re.sub(r"\b[A-D][+-]? or better\b|\{[^}]*\}|\(can be concurrent\)", " ", s)
-    s = re.sub(r"consent of (the )?instructor|upper division standing|senior standing", " TRUE ", s, flags=re.I)
+    s = CONSENT_RE.sub(" U ", s)
+    s = STANDING_RE.sub(" U ", s)
     tokens, subject = [], None
-    for m in re.finditer(r"\(|\)|,|\band\b|\bor\b|TRUE|" + CODE_RE.pattern, s):
+    for m in re.finditer(r"\(|\)|,|\band\b|\bor\b|\bU\b|" + CODE_RE.pattern, s):
         t = m.group(0)
-        if t in ("(", ")", "and", "or", "TRUE"):
-            tokens.append({"TRUE": "True"}.get(t, t))
-        elif t == ",":
-            tokens.append("and")
+        if t in ("(", ")", ",", "and", "or", "U"):
+            tokens.append(t)
         else:
             subject = m.group(1) or subject
             if subject:
                 tokens.append(str(norm(f"{subject} {m.group(2)}") in done))
+    resolved = []
+    for i, t in enumerate(tokens):
+        if t != ",":
+            resolved.append(t)
+            continue
+        depth, conn = 0, "and"
+        for u in tokens[i + 1:]:
+            if u == "(":
+                depth += 1
+            elif u == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif depth == 0 and u in ("and", "or"):
+                conn = u
+                break
+        resolved.append(conn)
     expr, prev = [], None
-    for t in tokens:
-        operand = t in ("True", "False", "(")
-        if operand and prev in ("True", "False", ")"):
+    for t in resolved:
+        operand = t in ("True", "False", "U", "(")
+        if operand and prev in ("True", "False", "U", ")"):
             expr.append("and")
         if t in ("and", "or") and prev in (None, "and", "or", "("):
             continue
@@ -69,11 +100,13 @@ def prereq_met(text, done, concurrent=()):
         prev = t
     while expr and expr[-1] in ("and", "or"):
         expr.pop()
+    src = " ".join(expr) or "True"
     try:
-        met = bool(eval(" ".join(expr) or "True", {"__builtins__": {}}))
+        yes = bool(eval(src, {"__builtins__": {}, "U": True}))
+        no = bool(eval(src, {"__builtins__": {}, "U": False}))
     except SyntaxError:
         return None
-    return None if met and unknown else met
+    return yes if yes == no else None
 
 
 def matches(code, pattern):
