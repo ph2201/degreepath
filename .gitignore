@@ -1,12 +1,13 @@
 /*
 !/.gitignore
 !/README.md
-!/PROPOSAL.md
 !/requirements.txt
 !/checker.py
-!/assignment1.ipynb
 !/data/
-!/results/
+!/assignments/
+!/docs/
+/docs/*
+!/docs/PROPOSAL.md
 data/.cache/
 data/histories/raw/
 __pycache__/

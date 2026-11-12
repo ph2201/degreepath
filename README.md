@@ -1,12 +1,12 @@
 # DegreePath AI
 
-AI Club project: an AI-powered degree planner for UC Davis students. The full pitch is in [PROPOSAL.md](PROPOSAL.md).
+AI Club project: an AI-powered degree planner for UC Davis students. The full pitch is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
 
 ## Assignment 1: LLM-based academic planning assistant
 
-[assignment1.ipynb](assignment1.ipynb) tests how well an LLM can read the UC Davis Computer Science B.S. requirements, answer course questions, and build a personalized two-quarter schedule when it may only use data we give it. It uses Gemini 3 Flash (`gemini-3-flash-preview`) and has four parts: model setup, the catalog dataset and system prompt, five test questions (three project-relevant questions, a personal schedule, and a curveball), and an evaluation. A small rule-based checker re-verifies every schedule the model proposes.
+[assignments/assignment1/assignment1.ipynb](assignments/assignment1/assignment1.ipynb) tests how well an LLM can read the UC Davis Computer Science B.S. requirements, answer course questions, and build a personalized two-quarter schedule when it may only use data we give it. It uses Gemini 3 Flash (`gemini-3-flash-preview`) and has four parts: model setup, the catalog dataset and system prompt, five test questions (three project-relevant questions, a personal schedule, and a curveball), and an evaluation. A small rule-based checker re-verifies every schedule the model proposes.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ph2201/degreepath-ai/blob/main/assignment1.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ph2201/degreepath-ai/blob/main/assignments/assignment1/assignment1.ipynb)
 
 The repo is private, so the first time you open the notebook, Colab asks you to authorize GitHub; tick "Include private repos". The notebook's saved outputs show the full run, so you don't have to re-run anything to read the results.
 
@@ -19,7 +19,7 @@ The repo is private, so the first time you open the notebook, Colab asks you to 
 
 Free-tier limits change often. When I ran this, `gemini-3.6-flash` allowed only 20 requests a day per project, and the Pro models had no free quota. If the main model is out of quota or overloaded, the notebook falls back to `gemini-3.5-flash-lite` automatically, and the run log records which model answered.
 
-To run it locally instead: `pip install -r requirements.txt jupyter`, put `GEMINI_API_KEY=...` in a `.env` file next to the notebook (it's gitignored), and start Jupyter from the repo root.
+To run it locally instead: `pip install -r requirements.txt jupyter`, put `GEMINI_API_KEY=...` in a `.env` file in the repo root (it's gitignored), and start Jupyter from the repo root or the notebook's folder.
 
 ## Dataset
 
@@ -40,11 +40,11 @@ It does not include which quarters courses are offered, instructors, seats or wa
 
 [data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one file per student, in the shape of [TEMPLATE.json](data/histories/TEMPLATE.json). `major` is the dataset key (`cs` or `npb`), `track` is the NPB track, and `equivalents` maps transfer or petitioned courses to the catalog course they count as. [FORM.md](data/histories/FORM.md) has the Google Form we collect them with. Raw transcripts go in `data/histories/raw/`, which git ignores.
 
-[data/student_record.json](data/student_record.json) is my course history from OASIS, with grades, AP scores, and student ID removed. To plan for yourself, replace it with your own record in the same shape. The original run saw a version that still had my AP scores and one personal note; those were removed afterward (including from the prompts saved in `results/`), so a re-run sees slightly different input.
+[data/student_record.json](data/student_record.json) is my course history from OASIS, with grades, AP scores, and student ID removed. To plan for yourself, replace it with your own record in the same shape. The original run saw a version that still had my AP scores and one personal note; those were removed afterward (including from the prompts saved in `assignments/assignment1/results/`), so a re-run sees slightly different input.
 
 ## Results
 
-[results/assignment1_runs.json](results/assignment1_runs.json) has every prompt and response, plus the model, latency, and token counts for each run, for comparing models across the team. Key findings, with details in Part 4 of the notebook:
+[assignments/assignment1/results/assignment1_runs.json](assignments/assignment1/results/assignment1_runs.json) has every prompt and response, plus the model, latency, and token counts for each run, for comparing models across the team. Key findings, with details in Part 4 of the notebook:
 
 - **Schedules were valid.** The rule-based checker found no invented courses, prerequisite gaps, or unit-cap violations in any of the three plans. The curveball plan (ECS 150 unavailable in Winter, graduating in Spring 2027) covered every major requirement.
 - **It admitted what the data lacks.** With an explicit "say Not in the provided data" rule, it didn't invent course offerings or instructors.
@@ -53,8 +53,8 @@ It does not include which quarters courses are offered, instructors, seats or wa
 
 ## Layout
 
-- `assignment1.ipynb`: the notebook, with saved outputs.
-- `data/`: the catalog dataset, the build script, and my student record.
-- `results/`: the full run log.
-- `PROPOSAL.md`: the DegreePath AI project proposal.
+- `assignments/assignment1/`: the Assignment 1 notebook, with saved outputs, and its `results/` run log.
+- `data/`: the CS and NPB catalog datasets, the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
+- `checker.py`: the rule-based plan checker for any major dataset.
+- `docs/PROPOSAL.md`: the DegreePath AI project proposal.
 - `requirements.txt`: Python dependencies for running the notebook locally.
