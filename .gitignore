@@ -6,6 +6,7 @@
 !/data/
 !/assignments/
 !/eval/
+!/tests/
 !/docs/
 /docs/*
 !/docs/PROPOSAL.md

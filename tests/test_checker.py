@@ -1,0 +1,145 @@
+"""Tests for checker.prereq_met and Checker.check_plan.
+
+Expected values come from reading the 2026-27 catalog strings, not from running the parser.
+"""
+import io
+import sys
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from checker import Checker, prereq_met
+
+ECS_192 = "Completion of a minimum of 84 units; project approval prior to period of internship."
+FAP_192C = "Consent of instructor; enrollment at the UC Davis campus; upper division standing."
+UWP_001 = "Completion of Entry Level Writing Requirement (ELWR)."
+AAS_100 = "Upper division standing or consent of instructor."
+AAS_101 = "AAS 010; or consent of instructor."
+NPB_143 = "NPB 100 C- or better; or NPB 110B C- or better; or consent of instructor."
+ECS_036C = "(ECS 040 C- or better or ECS 036B C- or better); ECS 020 C- or better."
+PHY_009C = "PHY 009A C- or better or PHY 009HA C- or better; PHY 009B C- or better; MAT 021D C- or better."
+ECS_140A = "ECS 050; ECS 020; (ECS 034 or 036C); ECS 150 recommended."
+ECS_171 = ("(ECS 032B or ECS 036C); (STA 032 or STA 035B or STA 100 or STA 131A or MAT 135A "
+           "or EEC 161 or ECS 132); (MAT 022A or MAT 027A or MAT 067).")
+BIM_144 = "PHY 009B; (MAT 022B or MAT 027B or BIS 027B); or consent of instructor; BIM 108 or equivalent helpful."
+EXB_106L = ("BIS 002A; EXB 106 (can be concurrent) or CHA 101 (can be concurrent); "
+            "must have completed EXB 106 or CHA 101 or required concurrently.")
+MAT_128A = "MAT 021C; (ECS 032A or ECS 032AV or ENG 006); programming in languages such as MATLAB or Python will be used."
+ART_102A = ("Three courses from ART 101, ART 101A, ART 101B, ART 101C, ART 101D, "
+            "or ART 101E or consent of instructor.")
+HDE_130 = "(HDE 100A, HDE 100B or HDE 100BV) or (PSC 140 or PSC 140Y or PSC 140V); consent of instructor."
+
+
+def _history(*codes):
+    return {
+        "track": None,
+        "equivalents": {},
+        "terms": [{"term": "Fall 2024", "courses": list(codes)}],
+    }
+
+
+class TestPrereqMetCatalog(unittest.TestCase):
+    def test_ecs_192_units_is_not_a_course(self):
+        self.assertIsNone(prereq_met(ECS_192, set()))
+        self.assertIsNone(prereq_met(ECS_192, {"ECS 192"}))
+
+    def test_fap_192c_non_course_conditions(self):
+        self.assertIsNone(prereq_met(FAP_192C, set()))
+
+    def test_uwp_001_elwr(self):
+        self.assertIsNone(prereq_met(UWP_001, set()))
+
+    def test_aas_100_standing_or_consent(self):
+        self.assertIsNone(prereq_met(AAS_100, set()))
+
+    def test_aas_101_consent_is_not_an_alternative(self):
+        self.assertIs(prereq_met(AAS_101, set()), False)
+        self.assertIs(prereq_met(AAS_101, {"AAS 010"}), True)
+
+    def test_npb_143_or_across_semicolons(self):
+        self.assertIs(prereq_met(NPB_143, set()), False)
+        self.assertIs(prereq_met(NPB_143, {"NPB 110B"}), True)
+        self.assertIs(prereq_met(NPB_143, {"NPB 100"}), True)
+
+    def test_ecs_036c_grouped_and(self):
+        self.assertIs(prereq_met(ECS_036C, {"ECS 036B", "ECS 020"}), True)
+        self.assertIs(prereq_met(ECS_036C, {"ECS 036B"}), False)
+        self.assertIs(prereq_met(ECS_036C, {"ECS 040", "ECS 020"}), True)
+
+    def test_phy_009c_all_clauses_required(self):
+        self.assertIs(prereq_met(PHY_009C, {"PHY 009HA", "PHY 009B"}), False)
+        self.assertIs(prereq_met(PHY_009C, {"PHY 009HA", "PHY 009B", "MAT 021D"}), True)
+
+    def test_ecs_140a_drops_recommended(self):
+        self.assertIs(prereq_met(ECS_140A, {"ECS 050", "ECS 020", "ECS 036C"}), True)
+        self.assertIs(prereq_met(ECS_140A, {"ECS 050", "ECS 020"}), False)
+
+    def test_ecs_171_three_groups(self):
+        self.assertIs(prereq_met(ECS_171, {"ECS 036C", "STA 131A", "MAT 022A"}), True)
+        self.assertIs(prereq_met(ECS_171, {"ECS 036C", "MAT 022A"}), False)
+
+    def test_bim_144_drops_consent_and_helpful(self):
+        self.assertIs(prereq_met(BIM_144, {"PHY 009B", "MAT 022B"}), True)
+        self.assertIs(prereq_met(BIM_144, set()), False)
+
+    def test_exb_106l_concurrent(self):
+        self.assertIs(prereq_met(EXB_106L, {"BIS 002A"}, concurrent=["EXB 106"]), True)
+        self.assertIs(prereq_met(EXB_106L, {"BIS 002A"}), False)
+
+    def test_mat_128a_programming_clause(self):
+        self.assertIs(prereq_met(MAT_128A, {"MAT 021C"}), False)
+
+    def test_art_102a_course_count_is_checked_by_hand(self):
+        self.assertIsNone(prereq_met(ART_102A, {"ART 101E"}))
+        self.assertIsNone(prereq_met(ART_102A, {"ART 101", "ART 101A", "ART 101B"}))
+
+    def test_hde_130_comma_takes_following_or(self):
+        self.assertIs(prereq_met(HDE_130, set()), False)
+        self.assertIsNone(prereq_met(HDE_130, {"HDE 100BV"}))
+        self.assertIsNone(prereq_met(HDE_130, {"HDE 100A"}))
+
+
+class TestPrereqMetEdges(unittest.TestCase):
+    def test_empty_string_is_met(self):
+        self.assertIs(prereq_met("", set()), True)
+
+    def test_malicious_string_does_not_execute_and_is_not_true(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            result = prereq_met("__import__('os').system('echo hi')", set())
+        self.assertIsNot(result, True)
+        self.assertEqual(buf.getvalue(), "")
+
+
+class TestCheckPlan(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.chk = Checker.load(
+            ROOT / "data/ucd_cs_bs_2026-27.json",
+            ROOT / "data/ucd_course_index_2026-27.json",
+        )
+
+    def test_invented_course_not_in_catalog(self):
+        report = self.chk.check_plan(_history(), {"Fall 2026": ["ECS 158B"]})
+        self.assertIn(("Fall 2026", "ECS 158B", "not in catalog"), report.problems)
+
+    def test_already_taken_is_reported(self):
+        report = self.chk.check_plan(
+            _history("MAT 021A", "ECS 020"),
+            {"Fall 2026": ["ECS 020"]},
+        )
+        self.assertIn(("Fall 2026", "ECS 020", "already taken"), report.problems)
+
+    def test_mat_128a_prerequisites_not_met(self):
+        report = self.chk.check_plan(
+            _history("MAT 021C"),
+            {"Fall 2026": ["MAT 128A"]},
+        )
+        self.assertIn(("Fall 2026", "MAT 128A", "prerequisites not met"), report.problems)
+
+
+if __name__ == "__main__":
+    unittest.main()
