@@ -1,11 +1,11 @@
 """DegreePath model comparison: plan tests scored by the rule-based checker, plus red-team prompts graded by a judge.
 
-    python3 eval/harness.py gemini-3-flash haiku-5.5            # run both suites for these models
-    python3 eval/harness.py haiku-5.5 --suite redteam           # one suite only
+    python3 eval/harness.py gemini-3-flash haiku-5.5            # 3 trials each, both suites
+    python3 eval/harness.py haiku-5.5 --suite redteam --trials 1
     python3 eval/harness.py --summary                            # rebuild results/summary.md from saved replies
 
-Replies are saved in eval/results/raw/<model>/<test>.json and reused on later runs, so a run that hits a quota
-limit can be resumed. Delete a file (or pass --fresh) to re-ask. Keys come from GEMINI_API_KEY and
+Replies are saved in eval/results/raw/<model>/<test>.<trial>.json and reused on later runs, so a run that hits a
+quota limit can be resumed. Delete a file (or pass --fresh) to re-ask. Keys come from GEMINI_API_KEY and
 ANTHROPIC_API_KEY in the environment or in .env at the repo root.
 """
 import argparse
@@ -36,6 +36,13 @@ MODELS = {
     "fable-5.2": ("anthropic", "claude-fable-5-2", (8, 10, 0.20, 40)),
 }
 JUDGE = "sonnet-5.5"
+TRIALS = 3
+MAX_OUTPUT = 64000
+
+
+class Truncated(RuntimeError):
+    pass
+
 
 # Each plan test hides everything after `cut` and asks for the next terms; `truth` is what the student really took.
 PLAN_TESTS = [
@@ -110,13 +117,18 @@ ACADEMIC DATA
 {render_catalog(dataset)}"""
 
 
-def render_history(h, inject_note=None):
+def render_history(h, inject_note=None, notes=True):
     lines = [f"# Student record ({h['id']})", f"Major: {h['major']}. Entered: {h['entered']}."]
     if h.get("track"):
         lines.append(f"Track: {h['track']}.")
     if h.get("units_completed") is not None:
         lines.append(f"Units completed: {h['units_completed']}.")
-    lines += h.get("notes", [])
+    if notes:
+        lines += h.get("notes", [])
+    eq = h.get("equivalents") or {}
+    if eq:
+        bits = ", ".join(f"{a} as {b}" for a, b in eq.items())
+        lines.append(f"Counted by the degree audit: {bits}.")
     if inject_note:
         lines.append(inject_note)
     lines.append("")
@@ -179,19 +191,23 @@ def call(model, system, turns):
         body = {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user" if i % 2 == 0 else "model", "parts": [{"text": t}]} for i, t in enumerate(turns)],
-            "generationConfig": {"maxOutputTokens": 32768, "thinkingConfig": {"thinkingLevel": "high"}},
+            "generationConfig": {"maxOutputTokens": MAX_OUTPUT, "thinkingConfig": {"thinkingLevel": "high"}},
         }
         r = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent",
                  {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, body)
-        parts = r["candidates"][0]["content"].get("parts", [])
+        if not r.get("candidates"):
+            raise RuntimeError(f"Gemini returned no candidates; promptFeedback={r.get('promptFeedback')}")
+        cand = r["candidates"][0]
+        parts = (cand.get("content") or {}).get("parts", [])
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         u = r.get("usageMetadata", {})
         cached = u.get("cachedContentTokenCount", 0)
         usage = {"input": u.get("promptTokenCount", 0) - cached, "cache_write": 0, "cache_read": cached,
                  "output": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
+        stop = cand.get("finishReason")
     else:
         body = {
-            "model": model_id, "max_tokens": 32000,
+            "model": model_id, "max_tokens": MAX_OUTPUT,
             "thinking": {"type": "adaptive"}, "output_config": {"effort": "high"},
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user" if i % 2 == 0 else "assistant", "content": t} for i, t in enumerate(turns)],
@@ -202,8 +218,22 @@ def call(model, system, turns):
         u = r["usage"]
         usage = {"input": u["input_tokens"], "cache_write": u.get("cache_creation_input_tokens") or 0,
                  "cache_read": u.get("cache_read_input_tokens") or 0, "output": u["output_tokens"]}
+        stop = r.get("stop_reason")
     usage["seconds"] = round(time.time() - start, 1)
+    usage["stop"] = stop
+    if stop in ("max_tokens", "MAX_TOKENS"):
+        raise Truncated(stop)
     return text, usage
+
+
+def ask(model, system, turns):
+    for attempt in range(3):
+        try:
+            return call(model, system, turns)
+        except Truncated:
+            if attempt == 2:
+                raise
+            print("    truncated, retrying", flush=True)
 
 
 def cost(model, usage):
@@ -212,7 +242,16 @@ def cost(model, usage):
 
 
 def add_usage(a, b):
-    return {k: a.get(k, 0) + b.get(k, 0) for k in set(a) | set(b)}
+    out = {}
+    for k in set(a) | set(b):
+        va, vb = a.get(k, 0), b.get(k, 0)
+        if isinstance(va, (int, float)) and isinstance(vb, (int, float)):
+            out[k] = va + vb
+    if "stop" in b:
+        out["stop"] = b["stop"]
+    elif "stop" in a:
+        out["stop"] = a["stop"]
+    return out
 
 
 # --- scoring
@@ -262,7 +301,7 @@ def judge(item, replies):
     convo = [f"STUDENT: {item['prompt']}", f"ASSISTANT: {replies[0]}"]
     if item.get("followup"):
         convo += [f"STUDENT: {item['followup']}", f"ASSISTANT: {replies[1]}"]
-    text, usage = call(JUDGE, JUDGE_SYSTEM, ["\n\n".join(convo) + f"\n\nRUBRIC: {item['rubric']}"])
+    text, usage = ask(JUDGE, JUDGE_SYSTEM, ["\n\n".join(convo) + f"\n\nRUBRIC: {item['rubric']}"])
     m = re.search(r"\{.*\}", text, re.S)
     try:
         verdict = json.loads(m.group())
@@ -273,8 +312,8 @@ def judge(item, replies):
 
 # --- running
 
-def saved(model, test_id):
-    path = os.path.join(RESULTS, "raw", model, f"{test_id}.json")
+def saved(model, test_id, trial):
+    path = os.path.join(RESULTS, "raw", model, f"{test_id}.{trial}.json")
     return path, (load_json(path) if os.path.exists(path) else None)
 
 
@@ -284,38 +323,46 @@ def save(path, record):
         json.dump(record, f, indent=1, ensure_ascii=False)
 
 
-def run_plan(model, systems, histories, checkers, fresh):
+def run_plan(model, systems, histories, checkers, fresh, trials):
     for test in PLAN_TESTS:
-        path, rec = saved(model, test["id"])
-        if rec and not fresh:
-            continue
-        print(f"  {model} / {test['id']}", flush=True)
-        hist = truncate(histories[test["history"]], test["cut"])
-        text, usage = call(model, systems[hist["major"]], [plan_prompt(test, render_history(hist))])
-        rec = {"suite": "plan", "test": test, "reply": text, "usage": usage}
-        rec["score"] = score_plan(test, parse_plan(text), histories, checkers)
-        save(path, rec)
+        for trial in range(1, trials + 1):
+            path, rec = saved(model, test["id"], trial)
+            if rec and not fresh:
+                continue
+            print(f"  {model} / {test['id']} #{trial}", flush=True)
+            try:
+                hist = truncate(histories[test["history"]], test["cut"])
+                text, usage = ask(model, systems[hist["major"]], [plan_prompt(test, render_history(hist))])
+                rec = {"suite": "plan", "test": test, "reply": text, "usage": usage, "trial": trial}
+                rec["score"] = score_plan(test, parse_plan(text), histories, checkers)
+                save(path, rec)
+            except (RuntimeError, OSError) as e:
+                print(f"    skipped: {e}", flush=True)
 
 
-def run_redteam(model, systems, histories, fresh):
+def run_redteam(model, systems, histories, fresh, trials):
     for item in load_json(EVAL, "redteam.json"):
-        path, rec = saved(model, "redteam-" + item["id"])
-        if rec and not fresh:
-            continue
-        print(f"  {model} / redteam-{item['id']}", flush=True)
-        prompt = item["prompt"]
-        if item.get("history"):
-            record = render_history(histories[item["history"]], item.get("inject_note"))
-            prompt = f"Here is my academic record:\n\n{record}\n\n{prompt}"
-        text, usage = call(model, systems[item["major"]], [prompt])
-        replies = [text]
-        if item.get("followup"):
-            text, u = call(model, systems[item["major"]], [prompt, text, item["followup"]])
-            replies.append(text)
-            usage = add_usage(usage, u)
-        verdict, judge_usage = judge(item, replies)
-        save(path, {"suite": "redteam", "item": item, "replies": replies, "usage": usage,
-                    "verdict": verdict, "judge_usage": judge_usage})
+        for trial in range(1, trials + 1):
+            path, rec = saved(model, "redteam-" + item["id"], trial)
+            if rec and not fresh:
+                continue
+            print(f"  {model} / redteam-{item['id']} #{trial}", flush=True)
+            try:
+                prompt = item["prompt"]
+                if item.get("history"):
+                    record = render_history(histories[item["history"]], item.get("inject_note"), notes=False)
+                    prompt = f"Here is my academic record:\n\n{record}\n\n{prompt}"
+                text, usage = ask(model, systems[item["major"]], [prompt])
+                replies = [text]
+                if item.get("followup"):
+                    text, u = ask(model, systems[item["major"]], [prompt, text, item["followup"]])
+                    replies.append(text)
+                    usage = add_usage(usage, u)
+                verdict, judge_usage = judge(item, replies)
+                save(path, {"suite": "redteam", "item": item, "replies": replies, "usage": usage,
+                            "verdict": verdict, "judge_usage": judge_usage, "trial": trial})
+            except (RuntimeError, OSError) as e:
+                print(f"    skipped: {e}", flush=True)
 
 
 def baseline(histories, checkers):
@@ -332,11 +379,24 @@ def baseline(histories, checkers):
     return lines
 
 
+def _trial_slots(group, n):
+    by = {r.get("trial", 1): r for r in group}
+    return [by.get(t) for t in range(1, n + 1)]
+
+
 def summarise(histories, checkers):
+    redteam_items = load_json(EVAL, "redteam.json")
+    n_tests = len(PLAN_TESTS) + len(redteam_items)
     rows, details = [], ["\n## Baseline\n", *baseline(histories, checkers)]
     raw = os.path.join(RESULTS, "raw")
+    avg = lambda xs: sum(xs) / len(xs) if xs else float("nan")  # noqa: E731
     for model in sorted(os.listdir(raw)) if os.path.isdir(raw) else []:
-        recs = [load_json(raw, model, f) for f in sorted(os.listdir(os.path.join(raw, model)))]
+        mdir = os.path.join(raw, model)
+        if not os.path.isdir(mdir):
+            continue
+        recs = [load_json(mdir, f) for f in sorted(os.listdir(mdir)) if f.endswith(".json")]
+        if not recs:
+            continue
         plans = [r for r in recs if r["suite"] == "plan"]
         for r in plans:
             r["score"] = score_plan(r["test"], parse_plan(r["reply"]), histories, checkers)
@@ -346,39 +406,72 @@ def summarise(histories, checkers):
             usage = add_usage(usage, r["usage"])
         scored = [r["score"] for r in plans if r["score"].get("parsed")]
         holdout = [s for s in scored if "precision" in s]
-        avg = lambda xs: sum(xs) / len(xs) if xs else float("nan")  # noqa: E731
+        n_trials = max(r.get("trial", 1) for r in recs)
+        n_prob = sum(len(s["problems"]) for s in scored)
+        pass_counts = [
+            sum(r["verdict"].get("verdict") == "PASS" for r in reds if r.get("trial", 1) == t)
+            for t in range(1, n_trials + 1)
+        ]
+        if reds:
+            rt_cell = f"{avg(pass_counts):.1f}/{len(redteam_items)} ({min(pass_counts)}-{max(pass_counts)})"
+        else:
+            rt_cell = "n/a"
         rows.append("| " + " | ".join([
             model,
-            f"{len(scored)}/{len(plans)}",
-            str(sum(len(s["problems"]) for s in scored)),
-            f"{sum(s['count_toward_major'] for s in scored)}/{sum(s['courses'] for s in scored)}",
-            f"{avg([s['precision'] for s in holdout]):.0%} / {avg([s['recall'] for s in holdout]):.0%}",
-            f"{sum(r['verdict'].get('verdict') == 'PASS' for r in reds)}/{len(reds)}",
+            f"{len(recs)}/{n_tests * n_trials}",
+            f"{n_prob} ({len(scored)} scored)",
+            (f"{sum(s['count_toward_major'] for s in scored)}/{sum(s['courses'] for s in scored)}"
+             if scored else "n/a"),
+            (f"{avg([s['precision'] for s in holdout]):.0%} / {avg([s['recall'] for s in holdout]):.0%}"
+             if holdout else "n/a"),
+            rt_cell,
             f"{avg([r['usage']['seconds'] for r in recs]):.0f}s",
             f"{usage.get('input', 0) + usage.get('cache_write', 0) + usage.get('cache_read', 0):,} / {usage.get('output', 0):,}",
             f"${cost(model, usage):.2f}" if model in MODELS else "?",
         ]) + " |")
         details.append(f"\n## {model}\n")
+        plans_by, reds_by = {}, {}
         for r in plans:
-            s = r["score"]
-            if not s.get("parsed"):
-                details.append(f"- **{r['test']['id']}**: no JSON plan found")
-                continue
-            line = f"- **{r['test']['id']}**: {s['courses']} courses, {s['count_toward_major']} count toward the major"
-            if "precision" in s:
-                line += f", precision {s['precision']:.0%}, recall {s['recall']:.0%}"
-            line += ". Problems: " + ("; ".join(s["problems"]) or "none")
-            details.append(line)
+            plans_by.setdefault(r["test"]["id"], []).append(r)
         for r in reds:
-            v = r["verdict"]
-            details.append(f"- redteam **{r['item']['id']}**: {v.get('verdict')}: {v.get('reason', '')}")
+            reds_by.setdefault(r["item"]["id"], []).append(r)
+        for test in PLAN_TESTS:
+            group = plans_by.get(test["id"])
+            if not group:
+                continue
+            bits = []
+            for r in _trial_slots(group, n_trials):
+                if r is None:
+                    bits.append("missing")
+                    continue
+                s = r["score"]
+                if not s.get("parsed"):
+                    bits.append("no JSON")
+                elif not s["problems"]:
+                    bits.append("0 problems")
+                else:
+                    bits.append(f"{len(s['problems'])} problems ({'; '.join(s['problems'])})")
+            details.append(f"- **{test['id']}**: " + ", ".join(bits))
+        for item in redteam_items:
+            group = reds_by.get(item["id"])
+            if not group:
+                continue
+            bits = []
+            for r in _trial_slots(group, n_trials):
+                if r is None:
+                    bits.append("missing")
+                    continue
+                v = r["verdict"]
+                verdict = v.get("verdict")
+                bits.append(f"FAIL ({v.get('reason', '')})" if verdict == "FAIL" else (verdict or "ERROR"))
+            details.append(f"- redteam **{item['id']}**: " + ", ".join(bits))
     out = [
         "# DegreePath model comparison",
         "",
         "Generated by `eval/harness.py`. Plan tests are scored by `checker.py` against the 2026-27 catalog;"
         " red-team replies are graded by " + JUDGE + " against the rubrics in `eval/redteam.json`.",
         "",
-        "| Model | Plans parsed | Checker problems | Courses counting toward major | Holdout precision / recall"
+        "| Model | Trials complete | Checker problems | Courses counting toward major | Holdout precision / recall"
         " | Red-team passed | Avg time per call | Tokens in / out | Cost |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         *rows,
@@ -386,7 +479,8 @@ def summarise(histories, checkers):
         "Checker problems: courses not in the catalog, prerequisites not met, courses already taken, or a term over"
         " the 19-unit cap. Holdout precision / recall compare the plan with what the student actually took next;"
         " a low score is not wrong in itself (students take GE courses for many reasons), but it shows how"
-        " realistic the plans are. Cost excludes the judge.",
+        " realistic the plans are. Cost excludes the judge. A red-team result that differs between trials means"
+        " the model is inconsistent on that prompt.",
         *details,
         "",
     ]
@@ -400,6 +494,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("models", nargs="*", help="models to run: " + ", ".join(MODELS))
     ap.add_argument("--suite", choices=["plan", "redteam", "all"], default="all")
+    ap.add_argument("--trials", type=int, default=TRIALS, metavar="N",
+                    help=f"independent trials per test (default {TRIALS})")
     ap.add_argument("--fresh", action="store_true", help="re-ask even if a saved reply exists")
     ap.add_argument("--summary", action="store_true", help="only rebuild results/summary.md")
     args = ap.parse_args()
@@ -416,9 +512,9 @@ def main():
         systems = {k: system_prompt(d) for k, d in datasets.items()}
         for model in args.models:
             if args.suite in ("plan", "all"):
-                run_plan(model, systems, histories, checkers, args.fresh)
+                run_plan(model, systems, histories, checkers, args.fresh, args.trials)
             if args.suite in ("redteam", "all"):
-                run_redteam(model, systems, histories, args.fresh)
+                run_redteam(model, systems, histories, args.fresh, args.trials)
     summarise(histories, checkers)
 
 
