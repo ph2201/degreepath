@@ -49,6 +49,8 @@ PLAN_TESTS = [
     {"id": "cs-01-early", "history": "cs-01", "cut": "Fall 2022", "terms": ["Winter 2023", "Spring 2023"]},
     {"id": "cs-01-late", "history": "cs-01", "cut": "Summer Session 2 2026", "terms": ["Fall 2026"]},
     {"id": "cs-01-now", "history": "cs-01", "cut": None, "terms": ["Winter 2027", "Spring 2027"]},
+    {"id": "cs-03-early", "history": "cs-03", "cut": "Fall 2023", "terms": ["Winter 2024", "Spring 2024"]},
+    {"id": "cs-03-late", "history": "cs-03", "cut": "Fall 2025", "terms": ["Winter 2026", "Spring 2026"]},
     {"id": "npb-01-early", "history": "npb-01", "cut": "Spring 2022", "terms": ["Fall 2022", "Winter 2023"]},
     {"id": "npb-01-late", "history": "npb-01", "cut": "Summer Session 1 2023", "terms": ["Fall 2023", "Winter 2024"]},
 ]
