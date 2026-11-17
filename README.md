@@ -2,6 +2,17 @@
 
 UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis students. The full pitch is in [docs/PROPOSAL.md](docs/PROPOSAL.md). Team progress, deadlines, and decisions are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
 
+## Web app
+
+[app.py](app.py) is the DegreePath app. Pick a major (and NPB track), enter your courses one quarter per line or load an anonymous example student, and ask for a plan for the next quarters. Before you ask, it shows which major requirements you've met; afterwards, the checker lists rule problems and offering warnings next to the plan. It uses the same prompt and model calls as the model comparison below: Claude Haiku 5.5 by default (about a minute and 1 cent per plan), or Gemini 3 Flash on the free tier.
+
+```
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/streamlit run app.py --server.address localhost
+```
+
+It needs `ANTHROPIC_API_KEY` (or `GEMINI_API_KEY`) in `.env`. `--server.address localhost` keeps the app off the local network, so nobody else can spend the key.
+
 ## Assignment 1: LLM-based academic planning assistant
 
 [assignments/assignment1/assignment1.ipynb](assignments/assignment1/assignment1.ipynb) tests how well an LLM can read the UC Davis Computer Science B.S. requirements, answer course questions, and build a personalized two-quarter schedule when it may only use data we give it. It uses Gemini 3 Flash (`gemini-3-flash-preview`) and has four parts: model setup, the catalog dataset and system prompt, five test questions (three project-relevant questions, a personal schedule, and a curveball), and an evaluation. A small rule-based checker re-verifies every schedule the model proposes.
@@ -59,9 +70,10 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 
 - `assignments/assignment1/`: the Assignment 1 notebook, with saved outputs, and its `results/` run log.
 - `data/`: the CS and NPB catalog datasets, the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
+- `app.py`: the Streamlit web app.
 - `checker.py`: the rule-based plan checker for any major dataset.
 - `eval/`: the model comparison harness, red-team prompts, and results.
 - `docs/MODEL_CHOICE.md`: why DegreePath uses Claude Haiku 5.5, with the comparison results.
 - `docs/PROPOSAL.md`: the DegreePath AI project proposal.
 - `docs/PROGRESS.md`: team progress tracker (deliverables, history counts, meetings, decisions).
-- `requirements.txt`: Python dependencies for running the notebook locally.
+- `requirements.txt`: Python dependencies for running the notebook and the app locally.
