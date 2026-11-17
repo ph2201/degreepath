@@ -146,5 +146,38 @@ class TestCheckPlan(unittest.TestCase):
         self.assertIn(("Fall 2026", "MAT 128A", "prerequisites not met"), report.problems)
 
 
+def _offering_checker(offered):
+    course = {"code": "ECS 164", "title": "Human-Computer Interaction", "units": "4"}
+    if offered is not None:
+        course["offered"] = offered
+    return Checker({"courses": [course], "degree_requirements": {"requirements": []}})
+
+
+WINTERS_ONLY = ["Winter 2023", "Winter 2024", "Winter 2025", "Winter 2026"]
+
+
+class TestOfferingWarnings(unittest.TestCase):
+    def test_season_missing_from_recent_offerings_is_warned(self):
+        report = _offering_checker(WINTERS_ONLY).check_plan(_history(), {"Spring 2027": ["ECS 164"]})
+        self.assertIn(("Spring 2027", "ECS 164", "not offered in Spring recently"), report.warnings)
+        self.assertEqual(report.problems, [])
+
+    def test_recently_offered_season_is_not_warned(self):
+        report = _offering_checker(WINTERS_ONLY).check_plan(_history(), {"Winter 2027": ["ECS 164"]})
+        self.assertEqual(report.warnings, [])
+
+    def test_too_few_offerings_to_judge(self):
+        report = _offering_checker(["Winter 2025", "Winter 2026"]).check_plan(_history(), {"Spring 2027": ["ECS 164"]})
+        self.assertEqual(report.warnings, [])
+
+    def test_summer_sessions_are_not_judged(self):
+        report = _offering_checker(WINTERS_ONLY).check_plan(_history(), {"Summer Session 1 2027": ["ECS 164"]})
+        self.assertEqual(report.warnings, [])
+
+    def test_no_offering_data_is_not_warned(self):
+        report = _offering_checker(None).check_plan(_history(), {"Spring 2027": ["ECS 164"]})
+        self.assertEqual(report.warnings, [])
+
+
 if __name__ == "__main__":
     unittest.main()
