@@ -1,7 +1,8 @@
 """Build the UC Davis major datasets (2026-27 General Catalog) used by DegreePath.
 
 Course data is scraped from catalog.ucdavis.edu; degree requirements and policies are
-transcribed from the catalog pages listed in each major's sources.
+transcribed from the catalog pages listed in each major's sources. Each course's recent
+offering history (`offered`) comes from Cattlelog's course API.
 Run: python3 build_dataset.py [cs] [npb]   (no arguments builds every major)
 
 Each requirement has a human-readable `rule` and a machine-readable `check` that
@@ -20,6 +21,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.request
 from datetime import date
@@ -28,6 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, ".cache")
 BASE = "https://catalog.ucdavis.edu"
 COURSES_URL = f"{BASE}/courses-subject-code/<subject>/"
+CATTLELOG_URL = "https://api.daviscattlelog.com/api/courses"
+SEASON_ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
 
 UNIVERSITY_SOURCES = {
     "units": f"{BASE}/undergraduate-education/university-degree-requirements/unit-requirements-limitations/",
@@ -52,7 +56,11 @@ POL_PASS_TIMES = {"source": "pass_times", "title": "Registration unit maximums (
                           "Pass Two 19 units; Schedule Adjustment 28.5 units."}
 
 NOT_COVERED = (
-    "It does NOT contain: which quarters a course is offered, instructors, meeting times, seat or waitlist "
+    "A course's `offered` field lists up to the five most recent quarters it was taught, from the Cattlelog course "
+    "site (daviscattlelog.com), whose records start in Fall 2022 and skip Spring 2026 and Fall 2026. A season "
+    "missing from that list means the course has not been taught in that season recently, not that it never will "
+    "be; the official schedule for a quarter is the registrar's Class Search. "
+    "It does NOT contain: the official schedule of future quarters, instructors, meeting times, seat or waitlist "
     "availability, General Education (GE) requirement details, a student's official degree audit, or decisions "
     "on transfer-credit petitions or course substitutions."
 )
@@ -405,6 +413,26 @@ def fetch(url, name):
     return open(path, encoding="utf-8").read()
 
 
+def fetch_offerings():
+    """{code: recent quarters taught, oldest first} from Cattlelog, e.g. {"ECS 164": ["Winter 2023", ...]}."""
+    path = os.path.join(CACHE, "cattlelog_courses.json")
+    if not os.path.exists(path):
+        os.makedirs(CACHE, exist_ok=True)
+        # urllib has stalled on this API while curl finishes in under a second.
+        subprocess.run(["curl", "-sS", "--max-time", "120", "-A", "Mozilla/5.0", "-H", "Origin: https://daviscattlelog.com",
+                        "-o", path, CATTLELOG_URL], check=True)
+    with open(path) as f:
+        courses = json.load(f)
+    out = {}
+    for c in courses:
+        m = re.fullmatch(r"([A-Z]+)(\d+)([A-Z]*)", c.get("course_id") or "")
+        quarters = {t["quarter"].replace("_", " ") for t in c.get("timeline") or []}
+        if m and quarters:
+            out[f"{m.group(1)} {m.group(2).zfill(3)}{m.group(3)}"] = sorted(
+                quarters, key=lambda q: (int(q.split()[1]), SEASON_ORDER.get(q.split()[0], 9)))
+    return out
+
+
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
 
@@ -449,7 +477,9 @@ def build(key):
     catalog = {}
     for s in major["subjects"]:
         catalog.update(parse_courses(fetch(COURSES_URL.replace("<subject>", s), f"courses_{s}.html")))
-    courses = [c for code, c in catalog.items() if wanted(major, code)]
+    offerings = fetch_offerings()
+    courses = [c | ({"offered": offerings[code]} if code in offerings else {})
+               for code, c in catalog.items() if wanted(major, code)]
     referenced = set(major.get("referenced", ()))
     missing = sorted(referenced - set(catalog))
     dataset = {
@@ -486,10 +516,12 @@ def build_index():
     for s in subjects:
         catalog.update(parse_courses(fetch(COURSES_URL.replace("<subject>", s), f"courses_{s}.html")))
     keep = ("code", "title", "units", "prerequisites", "repeat_credit")
+    offerings = fetch_offerings()
     index = {
         "meta": {"title": "UC Davis 2026-2027 General Catalog course index", "retrieved": date.today().isoformat(),
-                 "source": COURSES_URL, "subjects": len(subjects)},
-        "courses": [{k: c[k] for k in keep if k in c} for _, c in sorted(catalog.items())],
+                 "source": COURSES_URL, "offered_source": CATTLELOG_URL, "subjects": len(subjects)},
+        "courses": [{k: c[k] for k in keep if k in c} | ({"offered": offerings[code]} if code in offerings else {})
+                    for code, c in sorted(catalog.items())],
     }
     out = os.path.join(HERE, "ucd_course_index_2026-27.json")
     with open(out, "w") as f:

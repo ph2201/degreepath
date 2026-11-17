@@ -2,7 +2,7 @@
  "meta": {
   "title": "UC Davis Computer Science, B.S. (College of Engineering) - academic requirements dataset",
   "catalog_year": "2026-2027",
-  "retrieved": "2026-11-11",
+  "retrieved": "2026-11-16",
   "sources": {
    "major": "https://catalog.ucdavis.edu/departments-programs-degrees/computer-science-engineering/computer-science-bs/",
    "units": "https://catalog.ucdavis.edu/undergraduate-education/university-degree-requirements/unit-requirements-limitations/",
@@ -12,7 +12,7 @@
    "pass_times": "https://catalog.ucdavis.edu/academic-information-policies-regulations/registration-course-load/registration-pass-times/",
    "courses": "https://catalog.ucdavis.edu/courses-subject-code/<subject>/"
   },
-  "coverage": "This dataset contains the 2026-27 catalog requirements for the CS B.S., selected university and College of Engineering policies, and catalog entries for ECS undergraduate courses plus the non-ECS courses that appear in the major requirements or their prerequisites. It does NOT contain: which quarters a course is offered, instructors, meeting times, seat or waitlist availability, General Education (GE) requirement details, a student's official degree audit, or decisions on transfer-credit petitions or course substitutions."
+  "coverage": "This dataset contains the 2026-27 catalog requirements for the CS B.S., selected university and College of Engineering policies, and catalog entries for ECS undergraduate courses plus the non-ECS courses that appear in the major requirements or their prerequisites. A course's `offered` field lists up to the five most recent quarters it was taught, from the Cattlelog course site (daviscattlelog.com), whose records start in Fall 2022 and skip Spring 2026 and Fall 2026. A season missing from that list means the course has not been taught in that season recently, not that it never will be; the official schedule for a quarter is the registrar's Class Search. It does NOT contain: the official schedule of future quarters, instructors, meeting times, seat or waitlist availability, General Education (GE) requirement details, a student's official degree audit, or decisions on transfer-credit petitions or course substitutions."
  },
  "degree_requirements": {
   "degree": "Computer Science, Bachelor of Science",
@@ -387,7 +387,14 @@
    "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "ECN 122",
@@ -396,7 +403,14 @@
    "description": "Introduction to game theory. Explanation of the behavior of rational individuals with interacting and often conflicting interests. Non-cooperative and cooperative theory. Applications to economics, political science and other fields.",
    "prerequisites": "(MAT 016A C- or better, MAT 016B C- or better, MAT 016C C- or better) or (MAT 017A C- or better, MAT 017B C- or better) or (MAT 019A C- or better, MAT 019B C- or better, MAT 019C C- or better) or (MAT 021A C- or better, MAT 021B C- or better); or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "ECS 011",
@@ -406,7 +420,10 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "No credit for students that have taken ECS 111, ECS 170, ECS 171, EEC 174AY, EEC 174BY, EEC 179, or BIM 155.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 012",
@@ -417,7 +434,11 @@
    "credit_limitations": "Two units of credit for students that have taken ECS 010, ECS 030, ECS 032A, ECS 032AV, ECS 036A, or ENG 006..",
    "cross_listing": "CDM 012.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH) or Science & Engineering (SE); Visual Literacy (VL)."
+   "general_education": "Arts & Humanities (AH) or Science & Engineering (SE); Visual Literacy (VL).",
+   "offered": [
+    "Fall 2023",
+    "Winter 2027"
+   ]
   },
   {
    "code": "ECS 017",
@@ -428,7 +449,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed course ECS 020 or MAT108.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 020",
@@ -439,7 +466,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, Computer Engineering, and Cognitive Science Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 032A",
@@ -450,7 +484,14 @@
    "enrollment_restrictions": "Open to undergraduate students only.",
    "credit_limitations": "No credit to students who have completed ECS 032B, ECS 032C, ECS 036A, ECS 036B, ECS 036C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 032AV",
@@ -461,7 +502,10 @@
    "enrollment_restrictions": "Open to undergraduate students only.",
    "credit_limitations": "No credit to students who have completed ECS 032B, ECS 032C, ECS 036A, ECS 036B, ECS 036C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 032B",
@@ -472,7 +516,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "No credit to students who have completed ECS 036B, ECS 036C, ECS 040 or ECS 060.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 032BV",
@@ -495,7 +546,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "No credit to students who have completed ECS 036B, ECS 036C, ECS 040 or ECS 060.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 034",
@@ -506,7 +563,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "No credit to students who have completed ECS 036B, ECS 036C, ECS 040 or ECS 060.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2022",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 036A",
@@ -518,7 +581,14 @@
    "enrollment_restrictions": "Pass One restricted to Computer Science, Computer Science & Engineering, and Computer Engineering majors only; Pass Two restricted to Computer Science, Computer Science & Engineering, Computer Engineering, Cognitive Science, Applied Physics, Statistics, and Psychology majors only.",
    "credit_limitations": "Only 2 units of credit to students who have completed ECS 032A or ECS 032AV; no credit to students who have completed ECS 032B, ECS 032C, ECS 034, ECS 040 or ECS 060.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 036B",
@@ -530,7 +600,14 @@
    "enrollment_restrictions": "Pass One restricted to Computer Science, Computer Science & Engineering, Computer Engineering majors only; Pass Two restricted to Computer Science, Computer Science & Engineering, Computer Engineering, Cognitive Science, and Applied Physics majors only.",
    "credit_limitations": "No credit to students who have completed ECS 032B, ECS 032C, ECS 034, ECS 040 or ECS 060.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 036C",
@@ -542,7 +619,14 @@
    "enrollment_restrictions": "Pass One open to Computer Science, Computer Science & Engineering, and Computer Engineering majors only. Pass Two open to Computer Science, Computer Science & Engineering, Computer Engineering, Cognitive Science, and Applied Physics majors only.",
    "credit_limitations": "No credit to students who have completed ECS 032B, ECS 032C, ECS 034, ECS 040 or ECS 060.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 050",
@@ -554,7 +638,14 @@
    "enrollment_restrictions": "Pass One restricted to Computer Science and Computer Science & Engineering majors only.",
    "credit_limitations": "1 unit of credit if student has taken EEC 070.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 088",
@@ -565,7 +656,11 @@
    "enrollment_restrictions": "Pass One restricted to Computer Science and Computer Science Engineering majors only.",
    "credit_limitations": "Not open for credit to students who have taken ECS 188.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE) or Social Sciences (SS)."
+   "general_education": "Science & Engineering (SE) or Social Sciences (SS).",
+   "offered": [
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 089A",
@@ -697,7 +792,10 @@
    "learning_activities": "Lecture, Laboratory.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024"
+   ]
   },
   {
    "code": "ECS 092",
@@ -715,7 +813,14 @@
    "units": "1-5",
    "description": "Directed group study.",
    "learning_activities": "Variable.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Winter 2024",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 098F",
@@ -724,7 +829,14 @@
    "description": "Student facilitated course intended primarily for lower division students.",
    "prerequisites": "Consent of instructor.",
    "learning_activities": "Variable 1-4 hour(s).",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 099",
@@ -745,7 +857,11 @@
    "enrollment_restrictions": "Pass One restricted to Data Science majors; Pass Two restricted to undergraduates.",
    "credit_limitations": "No credit if student has taken ECS 171; not intended for Computer Science and Computer Science Engineering Majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 113",
@@ -769,7 +885,10 @@
    "enrollment_restrictions": "Not intended for Computer Science or Computer Science & Engineering majors.",
    "credit_limitations": "No credit for students who have completed any of ECS 152A, ECS 152B, ECS 152C, EEC 173A, or EEC 173B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering"
+   "general_education": "Science & Engineering",
+   "offered": [
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 116",
@@ -781,7 +900,11 @@
    "enrollment_restrictions": "Not intended for Computer Science or Computer Science & Engineering majors.",
    "credit_limitations": "Not open for credit for students who have completed ECS 165A or ECS 165B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 117",
@@ -792,7 +915,11 @@
    "learning_activities": "Lecture 3 hour(s); Discussion 1 hour(s).",
    "credit_limitations": "No credit if ECS 122A has been taken.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025"
+   ]
   },
   {
    "code": "ECS 119",
@@ -803,7 +930,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Data Science majors; Pass Two restricted to undergraduate students.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 120",
@@ -814,7 +945,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Computer Science and Computer Science Engineering majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 122A",
@@ -825,7 +963,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, and Computer Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 122B",
@@ -836,7 +981,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, and Computer Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 124",
@@ -847,7 +999,11 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, and Biotechnology majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2025"
+   ]
   },
   {
    "code": "ECS 127",
@@ -858,7 +1014,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025"
+   ]
   },
   {
    "code": "ECS 129",
@@ -869,7 +1029,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, and Biotechnology majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 130",
@@ -880,7 +1044,12 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 132",
@@ -891,7 +1060,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 140A",
@@ -902,7 +1078,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Open to Computer Science and Computer Science Engineering majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 140B",
@@ -924,7 +1107,10 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025"
+   ]
   },
   {
    "code": "ECS 145",
@@ -946,7 +1132,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science Engineering and Computer Engineering majors only; Pass Two open to Computer Science majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 152A",
@@ -959,7 +1152,14 @@
    "credit_limitations": "Only 2 units of credit for students who have taken ECS 157.",
    "cross_listing": "EEC 173A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 152B",
@@ -993,7 +1193,12 @@
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "credit_limitations": "Not open for credit to students who have completed ECS 155.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024"
+   ]
   },
   {
    "code": "ECS 153A",
@@ -1039,7 +1244,14 @@
    "enrollment_restrictions": "Pass One and Pass Two open to Computer Science and Computer Science Engineering majors only.",
    "credit_limitations": "Only 1 unit of credit allowed for students who have taken EEC 170.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 154B",
@@ -1051,7 +1263,14 @@
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "credit_limitations": "Not open for credit to students who have taken ECS 201A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 158",
@@ -1062,7 +1281,12 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 160",
@@ -1073,7 +1297,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 161",
@@ -1084,7 +1315,10 @@
    "learning_activities": "Lecture 2 hour(s), Laboratory 2 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "ECS 162",
@@ -1095,7 +1329,11 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Visual Literacy (VL).",
+   "offered": [
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 163",
@@ -1106,7 +1344,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Visual Literacy (VL).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 164",
@@ -1116,7 +1358,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to computer science and computer science & engineering students only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 165A",
@@ -1127,7 +1375,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 165B",
@@ -1160,7 +1414,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science & Engineering Majors only; Pass Two open to undergraduate students only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 171",
@@ -1171,7 +1432,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science & Engineering Majors only; Pass Two open to undergraduate students only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 172",
@@ -1204,7 +1472,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science and Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 175",
@@ -1215,7 +1489,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 177",
@@ -1237,7 +1517,10 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Visual Literacy (VL).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "ECS 179",
@@ -1247,7 +1530,12 @@
    "prerequisites": "ECS 032B or ECS 036C; extensive programming experience recommended.",
    "learning_activities": "Lecture 2 hour(s), Lecture/Discussion 2 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Computer Science and Computer Science & Engineering majors; Pass Two restricted to undergraduates.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 180",
@@ -1269,7 +1557,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science Engineering Majors only; Pass Two open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Social Sciences (SS); Writing Experience (WE)."
+   "general_education": "Social Sciences (SS); Writing Experience (WE).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 189A",
@@ -1280,7 +1575,13 @@
    "learning_activities": "Lecture, Laboratory, Lecture/Lab.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Spring 2023",
+    "Winter 2024",
+    "Fall 2024"
+   ]
   },
   {
    "code": "ECS 189B",
@@ -1302,7 +1603,11 @@
    "learning_activities": "Lecture, Laboratory, Lecture/Lab.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 189D",
@@ -1313,7 +1618,10 @@
    "learning_activities": "Lecture, Laboratory, Lecture/Lab.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 189E",
@@ -1324,7 +1632,10 @@
    "learning_activities": "Lecture, Laboratory, Lecture/Lab.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024"
+   ]
   },
   {
    "code": "ECS 189F",
@@ -1335,7 +1646,11 @@
    "learning_activities": "Lecture, Laboratory, Lecture/Lab.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Fall 2024"
+   ]
   },
   {
    "code": "ECS 189G",
@@ -1347,7 +1662,14 @@
    "enrollment_restrictions": "Open to undergraduate students only.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Winter 2024",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "ECS 189H",
@@ -1358,7 +1680,11 @@
    "learning_activities": "Lecture, Laboratory, Lecture/Lab.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 189I",
@@ -1402,7 +1728,13 @@
    "learning_activities": "Lecture, Laboratory, Lecture/Lab.",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025"
+   ]
   },
   {
    "code": "ECS 189M",
@@ -1452,7 +1784,10 @@
    "learning_activities": "Lecture 2 hour(s), Lecture/Discussion 2 hour(s).",
    "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 192",
@@ -1462,7 +1797,14 @@
    "prerequisites": "Completion of a minimum of 84 units; project approval prior to period of internship.",
    "learning_activities": "Internship.",
    "repeat_credit": "May be repeated.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 193A",
@@ -1473,7 +1815,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Computer Science Engineering majors; Pass Two restricted to Computer Science Engineering and Computer Science majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "ECS 193B",
@@ -1484,7 +1833,12 @@
    "learning_activities": "Lecture/Discussion 3 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Computer Science Engineering majors; Pass Two restricted to Computer Science Engineering and Computer Science majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ECS 197T",
@@ -1494,7 +1848,14 @@
    "prerequisites": "Consent of instructor.",
    "learning_activities": "Discussion 1 hour(s), Discussion/Laboratory 3-6 hour(s).",
    "enrollment_restrictions": "Restricted to upper division standing.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "ECS 198",
@@ -1512,7 +1873,12 @@
    "description": "Student facilitated course intended primarily for upper division students.",
    "prerequisites": "Consent of instructor.",
    "learning_activities": "Variable 1-4 hour(s).",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Fall 2023",
+    "Winter 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ECS 199",
@@ -1520,7 +1886,10 @@
    "units": "1-5",
    "description": "Special study for advanced undergraduates.",
    "learning_activities": "Variable.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "ECS 199FA",
@@ -1549,7 +1918,14 @@
    "enrollment_restrictions": "Restricted to the following majors: Electrical Engineering, Computer Engineering, Computer Science & Engineering, Electrical Engineering/Materials Science, Biomedical Engineering, Applied Physics, graduate students in the Electrical & Computer Engineering major.",
    "credit_limitations": "Students who have completed ENG 100 may receive 3.5 units of credit.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "EEC 161",
@@ -1559,7 +1935,14 @@
    "prerequisites": "(ENG 006 or MAT 022AL); MAT 021D; MAT 022A.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "EEC 170",
@@ -1569,7 +1952,14 @@
    "prerequisites": "(ECS 036B or ECS 030 or ECS 034 or EEC 007); (EEC 018 or EEC 180A).",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "EEC 171",
@@ -1589,7 +1979,14 @@
    "prerequisites": "(EEC 170 or ECS 154A); EEC 100.",
    "learning_activities": "Lecture 2 hour(s), Laboratory 6 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "LIN 001",
@@ -1598,7 +1995,14 @@
    "description": "Introduction to the study of language; its nature, diversity, and structure.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH) or Social Sciences (SS)."
+   "general_education": "Arts & Humanities (AH) or Social Sciences (SS).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "LIN 001Y",
@@ -1608,7 +2012,14 @@
    "learning_activities": "Web Virtual Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Students may not take both LIN 001 and LIN 001Y for credit.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH) or Social Sciences (SS)."
+   "general_education": "Arts & Humanities (AH) or Social Sciences (SS).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "LIN 127",
@@ -1618,7 +2029,12 @@
    "prerequisites": "LIN 001, LIN 005, LIN 006, or ANT 004 recommended.",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH) or Social Sciences (SS); Quantitative Literacy (QL)."
+   "general_education": "Arts & Humanities (AH) or Social Sciences (SS); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "LIN 177",
@@ -1630,7 +2046,14 @@
    "enrollment_restrictions": "Pass One open to Linguistics and Cognitive Science majors only.",
    "credit_limitations": "Not open for credit to students who have taken LIN 007.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 021A",
@@ -1641,7 +2064,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C; only 2 units of credit to students who have completed MAT 016A or MAT 017A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 021B",
@@ -1652,7 +2082,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 2 units of credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 021C",
@@ -1662,7 +2099,14 @@
    "prerequisites": "MAT 016C C- or better or MAT 017C C- or better or MAT 017B B or better or MAT 019C C- or better or MAT 021B C- or better or MAT 021BH C- or better.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 021D",
@@ -1672,7 +2116,14 @@
    "prerequisites": "(MAT 021C C- or better or MAT 021CH C- or better) or MAT 017C B or better.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 022A",
@@ -1683,7 +2134,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MAT 067.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 022AL",
@@ -1693,7 +2151,14 @@
    "prerequisites": "MAT 016C or MAT 017C or MAT 021C or MAT 021CH.",
    "learning_activities": "Laboratory 3 hour(s).",
    "grade_mode": "Pass/No Pass only.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "MAT 022B",
@@ -1703,7 +2168,14 @@
    "prerequisites": "(MAT 022A C- or better or MAT 027A C- or better or BIS 027A C- or better or MAT 067 C- or better).",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 027A",
@@ -1715,7 +2187,14 @@
    "credit_limitations": "Only 1 unit of credit for students who have completed MAT 022A.",
    "cross_listing": "BIS 027A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 067",
@@ -1726,7 +2205,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 1 unit of credit to students who have completed MAT 022A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 107",
@@ -1738,7 +2221,12 @@
    "credit_limitations": "Only 2 units of credit for students who have completed MAT 135A or STA 131A.",
    "cross_listing": "BIS 107.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 108",
@@ -1748,7 +2236,14 @@
    "prerequisites": "MAT 021B.",
    "learning_activities": "Lecture 3 hour(s), Discussionn 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 108V",
@@ -1768,7 +2263,13 @@
    "prerequisites": "MAT 127A or MAT 067 or MAT 108 or MAT 108V or MAT 114 or MAT 115A or MAT 141 or MAT 145; 8 units of upper division Mathematics.",
    "learning_activities": "Lecture 3 hour(s), Term Paper/Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "MAT 114",
@@ -1779,7 +2280,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 115A",
@@ -1790,7 +2295,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "MAT 115B",
@@ -1800,7 +2311,12 @@
    "prerequisites": "MAT 115A; (MAT 022A or MAT 027A or MAT 067 or BIS 027A).",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2025",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 116",
@@ -1810,7 +2326,10 @@
    "prerequisites": "MAT 021D; (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B).",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "MAT 118A",
@@ -1821,7 +2340,13 @@
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "MAT 118B",
@@ -1851,7 +2376,14 @@
    "prerequisites": "MAT 021D; (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B).",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 119B",
@@ -1861,7 +2393,11 @@
    "prerequisites": "MAT 119A.",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 124",
@@ -1871,7 +2407,10 @@
    "prerequisites": "(MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B).",
    "learning_activities": "Lecture 3 hour(s), Project.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "MAT 127A",
@@ -1880,7 +2419,14 @@
    "description": "Real numbers, sequences, series, and continuous functions.",
    "prerequisites": "(MAT 021C or MAT 021CH); (MAT 067 or MAT 022A or MAT 027A or BIS 027A); (MAT 108 or MAT 108V).",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 127B",
@@ -1889,7 +2435,14 @@
    "description": "Derivatives, integrals, sequences of functions, and power series.",
    "prerequisites": "MAT 127A.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 127C",
@@ -1898,7 +2451,14 @@
    "description": "Metric spaces and multi-variable calculus.",
    "prerequisites": "MAT 127B.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 128A",
@@ -1908,7 +2468,14 @@
    "prerequisites": "MAT 021C; (ECS 032A or ECS 032AV or ENG 006); programming in languages such as MATLAB or Python will be used.",
    "learning_activities": "Lecture 3 hour(s), Project.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 128B",
@@ -1918,7 +2485,14 @@
    "prerequisites": "(ECS 032A or ECS 032AV or ENG 006); (MAT 022A or MAT 027A or MAT 067 or BIS 027A); methods of programming in languages such as MATLAB or Python for numerical analysis will be used.",
    "learning_activities": "Lecture 3 hour(s), Project.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 128C",
@@ -1928,7 +2502,14 @@
    "prerequisites": "(ECS 032A or ECS 032AV or ENG 006); (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B); methods of programming in languages such as MATLAB or Python for numerical analysis will be used.",
    "learning_activities": "Lecture 3 hour(s), Project.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "MAT 129",
@@ -1938,7 +2519,11 @@
    "prerequisites": "MAT 021D; MAT 127A; (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B):",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2023",
+    "Fall 2025"
+   ]
   },
   {
    "code": "MAT 133",
@@ -1948,7 +2533,12 @@
    "prerequisites": "(MAT 067 or MAT 022A or MAT 027A or BIS 027A); MAT 108; MAT 135A",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 135A",
@@ -1960,7 +2550,14 @@
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "credit_limitations": "Not open for credit to students who have completed former MAT 131.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 135B",
@@ -1971,7 +2568,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 141",
@@ -1981,7 +2585,14 @@
    "prerequisites": "MAT 021B; (MAT 022A or MAT 027A or MAT 067 or BIS 027A).",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Spring 2023",
+    "Winter 2024",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 145",
@@ -1992,7 +2603,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 146",
@@ -2004,7 +2622,11 @@
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "credit_limitations": "Not open for credit to students who have completed former MAT 149A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 147",
@@ -2014,7 +2636,13 @@
    "prerequisites": "MAT 127A.",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "MAT 148",
@@ -2025,7 +2653,11 @@
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed former MAT 149B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2024",
+    "Winter 2026"
+   ]
   },
   {
    "code": "MAT 150A",
@@ -2036,7 +2668,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 150B",
@@ -2047,7 +2686,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 150C",
@@ -2058,7 +2704,12 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 165",
@@ -2068,7 +2719,10 @@
    "prerequisites": "(MAT 127A or MAT 108 or MAT 108V or MAT 114 or MAT 115A or MAT 145); (MAT 022A or MAT 027A or MAT 067 or BIS 027A).",
    "learning_activities": "Lecture 3 hour(s), Project.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024"
+   ]
   },
   {
    "code": "MAT 167",
@@ -2078,7 +2732,14 @@
    "prerequisites": "MAT 022A or MAT 027A or BIS 027A or MAT 067.",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 167V",
@@ -2099,7 +2760,14 @@
    "prerequisites": "MAT 021C; (((MAT 022A or MAT 027A or BIS 027A), (MAT 108 or MAT 108V)) or MAT 067).",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 168V",
@@ -2121,7 +2789,12 @@
    "learning_activities": "Lecture 3 hour(s), Project.",
    "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research and Statistics Majors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MAT 180",
@@ -2132,7 +2805,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "repeat_credit": "May be repeated when topic differs.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 185A",
@@ -2142,7 +2822,14 @@
    "prerequisites": "(MAT 067 or (MAT 022A or MAT 027A or BIS 027A, MAT 108)), MAT 127B.",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 185B",
@@ -2152,7 +2839,10 @@
    "prerequisites": "MAT 185A.",
    "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "MAT 189",
@@ -2162,7 +2852,12 @@
    "prerequisites": "(((MAT 022A, MAT 027A or BIS 027A,) (MAT 108 or MAT 108V)) or MAT 067)); MAT 127A.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Oral Skills (OL); Quantitative Literacy (QL); Writing Experience (WE)."
+   "general_education": "Science & Engineering (SE); Oral Skills (OL); Quantitative Literacy (QL); Writing Experience (WE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "PHY 009A",
@@ -2173,7 +2868,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 2 units of credit for students who have completed PHY 001A or PHY 007B; not open for credit to students who have completed PHY 009HA.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PHY 009B",
@@ -2184,7 +2886,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 2 units of credit for students who have completed PHY 007A; not open for credit to students who have completed PHY 009HB, PHY 009HC, or ENG 105.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PHY 009C",
@@ -2195,7 +2904,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 3 units of credit for students who have completed PHY 007C; not open for credit to students who have completed PHY 009HD.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PHY 009D",
@@ -2205,7 +2921,14 @@
    "prerequisites": "PHY 009B C- or better; PHY 009C C- or better; (MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better); (MAT 022B (can be concurrent) or MAT 027B (can be concurrent))",
    "learning_activities": "Lecture 3 hour(s), Discussion 1.50 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "PHY 009HA",
@@ -2216,7 +2939,13 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
    "credit_limitations": "Only 2 units of credit for students who have completed PHY 007B; not open for credit to students who have completed PHY 009A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "PSC 001",
@@ -2225,7 +2954,14 @@
    "description": "Introduction to empirical approaches. Focus on perception, cognition, personality and social psychology, and biological aspects of behavior.",
    "learning_activities": "Lecture 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Social Sciences (SS)."
+   "general_education": "Social Sciences (SS).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PSC 100",
@@ -2234,7 +2970,14 @@
    "description": "Introduction to human information processing, mental representation and transformation, imagery, attention, memory, language processing, concept formation, problem solving, and computer simulation.",
    "prerequisites": "(PSC 001 or PSC 001Y or PSC 001V); (PSC 041 or PSC 041V).",
    "learning_activities": "Lecture 4 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "PSC 101",
@@ -2245,7 +2988,14 @@
    "learning_activities": "Lecture 4 hour(s).",
    "enrollment_restrictions": "Pass One open to majors.",
    "credit_limitations": "Only 2 units of credit for those students who have completed NPB 100.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "PSC 120",
@@ -2256,7 +3006,14 @@
    "learning_activities": "Lecture/Lab 4 hour(s).",
    "enrollment_restrictions": "Limited to 24 students.",
    "grade_mode": "Letter.",
-   "general_education": "Quantitative Literacy (QL)."
+   "general_education": "Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 013",
@@ -2267,7 +3024,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit for students who have completed STA 013V/Y, or higher.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 032",
@@ -2278,7 +3042,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
    "credit_limitations": "Only 2 units of credit allowed to students who have taken STA 013; not open for credit to students who have taken STA 100.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 035A",
@@ -2289,7 +3060,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have taken STA 032 or STA 100; only 2 units of credit for students who have taken STA 013.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 035B",
@@ -2300,7 +3078,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
    "enrollment_restrictions": "During winter quarter, Pass One restricted to Data Science majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 100",
@@ -2311,7 +3096,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
    "credit_limitations": "Only 2 units credit allowed to students who have taken STA 013, STA 032 or 103; not open for credit to students who have taken STA 102.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 106",
@@ -2322,7 +3114,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Statistics & Data Science majors and Statistics & Biostatistics graduate students.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 108",
@@ -2333,7 +3132,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Statistics & Data Science majors and Statistics & Biostatistics graduate students.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 131A",
@@ -2344,7 +3150,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MAT 135A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 131B",
@@ -2354,7 +3167,14 @@
    "prerequisites": "STA 131A C- or better or MAT 135A C- or better; consent of instructor.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 131C",
@@ -2364,7 +3184,12 @@
    "prerequisites": "STA 131B C- or better.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "STA 141A",
@@ -2375,7 +3200,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Statistics & Data Science majors and Statistics & Biostatistics graduate students.",
    "credit_limitations": "Not open for credit to students who have taken STA 141 or STA 242.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 141B",
@@ -2385,7 +3217,14 @@
    "prerequisites": "STA 141A C- or better.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One and Pass Two restricted to Statistics majors and graduate students in Statistics and Biostatistics. Open to all students during Open Registration.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 141C",
@@ -2395,7 +3234,14 @@
    "prerequisites": "STA 141B C- or better or (STA 141A C- or better, (ECS 010 C- or better or ECS 032A C- or better or ECS 032AV C- or better)).",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One and Pass Two restricted to Statistics majors and graduate students in Statistics and Biostatistics; open to all students during Open registration.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 142A",
@@ -2406,7 +3252,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Statistics majors.",
    "credit_limitations": "Only 2 units of credit for students who have previously taken ECS 171.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 142B",
@@ -2416,7 +3269,12 @@
    "prerequisites": "STA 141A C- or better; (STA 130A C- or better or STA 131A C- or better or MAT 135A C- or better); (MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better; STA 131A or MAT 135A preferred; MAT 167 recommended.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to Statistics majors.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "STS 115",
@@ -2425,7 +3283,14 @@
    "description": "Data science and the communication of data insights through critical storytelling. Attention to the historical and social contexts of data analysis, emphasizing narrative, visualization, and exploration. Introduction to the R computing environment for data analysis.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Discussion/Laboratory 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Oral Skills (OL)."
+   "general_education": "Oral Skills (OL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001",
@@ -2436,7 +3301,14 @@
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "credit_limitations": "Not open for credit to students who have taken UWP 001Y or UWP 001V.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001A",
@@ -2446,7 +3318,14 @@
    "prerequisites": "Has not yet completed the Entry Level Writing Requirement (ELWR) required and concurrent enrollment in (UWP 001 (can be concurrent) or UWP 001V (can be concurrent) or UWP 001Y (can be concurrent));",
    "learning_activities": "Discussion/Laboratory 2 hour(s).",
    "enrollment_restrictions": "Concurrent enrollment in a lower division writing course required, preferably UWP 001; if necessary, based upon demand and academic advisor approval, students may concurrently enroll in an equivalent course instead; e.g., ENL 003 or NAS 005.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001V",
@@ -2457,7 +3336,14 @@
    "learning_activities": "Web Virtual Lecture 2 hour(s), Web Electronic Discussion 2 hour(s).",
    "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001Y.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001Y",
@@ -2468,7 +3354,14 @@
    "learning_activities": "Lecture/Discussion 2 hour(s), Web Electronic Discussion 2 hour(s).",
    "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001V.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 101",
@@ -2478,7 +3371,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 101V",
@@ -2488,7 +3388,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better; upper division standing.",
    "learning_activities": "Extensive Writing, Web Electronic Discussion 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 101Y",
@@ -2498,7 +3405,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102A",
@@ -2510,7 +3424,11 @@
    "enrollment_restrictions": "Open to majors or to students concurrently enrolled in an upper division course in a specific academic discipline or interdisciplinary field.",
    "repeat_credit": "May be repeated 1 time(s) when taken in conjunction with a different subject-matter course.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2023",
+    "Spring 2023"
+   ]
   },
   {
    "code": "UWP 102B",
@@ -2522,7 +3440,14 @@
    "enrollment_restrictions": "Open to majors in a biological science or to students concurrently enrolled in an upper division biological science course.",
    "credit_limitations": "Not open for credit to students who have completed ENL 102B.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102C",
@@ -2533,7 +3458,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to majors in history or to students concurrently enrolled in an upper division course accepted for the history major.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2023",
+    "Fall 2023",
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2026"
+   ]
   },
   {
    "code": "UWP 102D",
@@ -2544,7 +3476,10 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to majors in international relations or to students concurrently enrolled in an upper division course accepted for the major.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Spring 2023"
+   ]
   },
   {
    "code": "UWP 102E",
@@ -2555,7 +3490,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to upper division students in the College of Engineering and to students enrolled in an upper division engineering or computer science course for the major.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102F",
@@ -2566,7 +3508,10 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to majors in food science and technology and to students concurrently enrolled in an upper division course in food science and technology.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "UWP 102G",
@@ -2578,7 +3523,14 @@
    "enrollment_restrictions": "Open to students with upper division coursework with an environmental focus.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "UWP 102H",
@@ -2590,7 +3542,14 @@
    "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Human Development or Psychology.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102I",
@@ -2614,7 +3573,14 @@
    "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Art History, Art Studio, Design, Music, or Theater & Dance.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102K",
@@ -2626,7 +3592,14 @@
    "enrollment_restrictions": "Open to majors and minors in Sociology or to students concurrently enrolled in an upper division Sociology course.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Winter 2023",
+    "Spring 2023",
+    "Winter 2024",
+    "Spring 2024"
+   ]
   },
   {
    "code": "UWP 102L",
@@ -2638,7 +3611,13 @@
    "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Film Studies, Technocultural Studies, English, American Studies, or any other upper division course that includes the analysis and understanding of film as a medium.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "UWP 102M",
@@ -2670,7 +3649,14 @@
    "prerequisites": "UWP 001 C- or better; or UWP 001V C- or better; or UWP 001Y C- or better; or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or NAS 005V C- or better; or COM 001 C- or better; or COM 002 C- or better; or COM 003 C- or better; or COM 004 C- or better; upper-division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Writing Experience (WE)."
+   "general_education": "Writing Experience (WE).",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "UWP 104A",
@@ -2681,7 +3667,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104AY or UWP 104AV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104AV",
@@ -2692,7 +3685,14 @@
    "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104A or 104AY.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104AY",
@@ -2703,7 +3703,14 @@
    "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104A or UWP 104AV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104B",
@@ -2713,7 +3720,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104C",
@@ -2723,7 +3737,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104D",
@@ -2733,7 +3754,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104E",
@@ -2743,7 +3771,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing or enrollment in a graduate science curriculum.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104F",
@@ -2754,7 +3789,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104FY or UWP 104FV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104FV",
@@ -2765,7 +3807,14 @@
    "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FY.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104FY",
@@ -2776,7 +3825,14 @@
    "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104I",
@@ -2788,7 +3844,13 @@
    "enrollment_restrictions": "Open to students concurrently enrolled in an internship and to Contemporary Leadership minors.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "UWP 104J",
@@ -2798,7 +3860,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104T",
@@ -2809,7 +3878,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104A prior to fall 2012.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   }
  ]
 }

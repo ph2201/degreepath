@@ -30,13 +30,13 @@ To run it locally instead: `pip install -r requirements.txt jupyter`, put `GEMIN
 - `policies`: `POL-1` to `POL-8`. These cover the 180-unit minimum, College of Engineering rules, catalog rights, composition, senior residence, full-time load, registration unit caps, and internship and special study limits.
 - `courses`: 227 courses, covering every undergraduate ECS course, every elective-eligible course outside ECS, the UWP writing courses, and key prerequisites. Each has `code`, `title`, `units`, `description`, `prerequisites`, `enrollment_restrictions`, `credit_limitations`, `grade_mode`, `general_education`, and `learning_activities` where the catalog lists them.
 
-It does not include which quarters courses are offered, instructors, seats or waitlists, GE requirement details, degree audits, or petition decisions on transfer credit.
+Each course also has `offered`: up to the five most recent quarters it was taught, from the [Cattlelog](https://daviscattlelog.com) course API (records start in Fall 2022 and skip Spring and Fall 2026). It does not include the official schedule of future quarters, instructors, seats or waitlists, GE requirement details, degree audits, or petition decisions on transfer credit.
 
 [data/ucd_npb_bs_2026-27.json](data/ucd_npb_bs_2026-27.json) has the same shape for the Neurobiology, Physiology, & Behavior B.S. (College of Biological Sciences). Its 191 courses cover every undergraduate NPB course and every course named in the requirements, the four track lists, and the college English composition list. Eight courses in the requirements are discontinued and have no entry.
 
-`python3 data/build_dataset.py [cs] [npb] [index]` rebuilds them from catalog.ucdavis.edu using only the standard library. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` (the script's docstring lists the forms) next to the human-readable `rule`. `index` writes [data/ucd_course_index_2026-27.json](data/ucd_course_index_2026-27.json), every course in the catalog (code, title, units, prerequisites), so the checker can tell real GE courses from invented ones.
+`python3 data/build_dataset.py [cs] [npb] [index]` rebuilds them from catalog.ucdavis.edu and Cattlelog using only the standard library and `curl`. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` (the script's docstring lists the forms) next to the human-readable `rule`. `index` writes [data/ucd_course_index_2026-27.json](data/ucd_course_index_2026-27.json), every course in the catalog (code, title, units, prerequisites), so the checker can tell real GE courses from invented ones.
 
-[checker.py](checker.py) checks a plan against any of these datasets: prerequisites, unit caps, and which requirements are still missing. `python3 checker.py data/ucd_npb_bs_2026-27.json data/histories/<file>.json` prints a quick audit.
+[checker.py](checker.py) checks a plan against any of these datasets: prerequisites, unit caps, and which requirements are still missing. It also warns when a course is placed in a Fall, Winter or Spring quarter that its recent offering history skips (with at least 3 recorded quarters to go on). `python3 checker.py data/ucd_npb_bs_2026-27.json data/histories/<file>.json` prints a quick audit.
 
 ## Model comparison
 

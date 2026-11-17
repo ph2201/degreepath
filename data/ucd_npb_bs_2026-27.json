@@ -2,7 +2,7 @@
  "meta": {
   "title": "UC Davis Neurobiology, Physiology, & Behavior, B.S. (College of Biological Sciences) - academic requirements dataset",
   "catalog_year": "2026-2027",
-  "retrieved": "2026-11-11",
+  "retrieved": "2026-11-16",
   "sources": {
    "major": "https://catalog.ucdavis.edu/departments-programs-degrees/neurobiology-physiology-behavior/neurobiology-bs/",
    "units": "https://catalog.ucdavis.edu/undergraduate-education/university-degree-requirements/unit-requirements-limitations/",
@@ -12,7 +12,7 @@
    "pass_times": "https://catalog.ucdavis.edu/academic-information-policies-regulations/registration-course-load/registration-pass-times/",
    "courses": "https://catalog.ucdavis.edu/courses-subject-code/<subject>/"
   },
-  "coverage": "This dataset contains the 2026-27 catalog requirements for the Neurobiology, Physiology, & Behavior (NPB) B.S., selected university and College of Biological Sciences policies, and catalog entries for undergraduate NPB courses plus every course named in the major requirements, track lists, and the college English composition list. Courses marked discontinued in the catalog are listed in the requirements but may have no course entry. It does NOT contain: which quarters a course is offered, instructors, meeting times, seat or waitlist availability, General Education (GE) requirement details, a student's official degree audit, or decisions on transfer-credit petitions or course substitutions."
+  "coverage": "This dataset contains the 2026-27 catalog requirements for the Neurobiology, Physiology, & Behavior (NPB) B.S., selected university and College of Biological Sciences policies, and catalog entries for undergraduate NPB courses plus every course named in the major requirements, track lists, and the college English composition list. Courses marked discontinued in the catalog are listed in the requirements but may have no course entry. A course's `offered` field lists up to the five most recent quarters it was taught, from the Cattlelog course site (daviscattlelog.com), whose records start in Fall 2022 and skip Spring 2026 and Fall 2026. A season missing from that list means the course has not been taught in that season recently, not that it never will be; the official schedule for a quarter is the registrar's Class Search. It does NOT contain: the official schedule of future quarters, instructors, meeting times, seat or waitlist availability, General Education (GE) requirement details, a student's official degree audit, or decisions on transfer-credit petitions or course substitutions."
  },
  "degree_requirements": {
   "degree": "Neurobiology, Physiology, & Behavior, Bachelor of Science",
@@ -1110,7 +1110,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Pass One open to Animal Science majors only.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "ANS 123",
@@ -1120,7 +1127,12 @@
    "prerequisites": "(ABI 103 or BIS 103); (ANS 100 or NPB 101 or NPB 101V).",
    "learning_activities": "Lecture 3 hour(s), Lecture/Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Visual Literacy (VL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ANT 151",
@@ -1130,7 +1142,10 @@
    "prerequisites": "ANT 001 or BIS 002B or BIS 002C or EVE 010 recommended.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Writing Experience (WE)."
+   "general_education": "Science & Engineering (SE); Writing Experience (WE).",
+   "offered": [
+    "Spring 2025"
+   ]
   },
   {
    "code": "BIO 001",
@@ -1140,7 +1155,12 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "No credit to students who have taken BIS 002B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL); Visual Literacy (VL).",
+   "offered": [
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIO 001L",
@@ -1151,7 +1171,12 @@
    "learning_activities": "Laboratory 2.5 hour(s).",
    "credit_limitations": "No credit to students who have taken BIS 002B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIO 002",
@@ -1162,7 +1187,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have taken BIS 002A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIO 002L",
@@ -1172,7 +1201,11 @@
    "prerequisites": "(BIO 001L C- or better or BIS 002B C- or better); BIO 002 (can be concurrent).",
    "learning_activities": "Laboratory 2.5 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIO 003",
@@ -1183,7 +1216,10 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 3 units of credit for students who have taken BIS 002D.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIS 027A",
@@ -1195,7 +1231,10 @@
    "credit_limitations": "Only 1 unit of credit for students who have completed MAT 022A.",
    "cross_listing": "MAT 027A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIS 027B",
@@ -1217,7 +1256,14 @@
    "prerequisites": "(BIS 002A C- or better or BIO 002 C- or better); (BIS 002B C- or better or BIO 001 C- or better); (CHE 008A or CHE 118A or CHE 128A); (STA 013 or STA 013V or STA 013Y or STA 100 or STA 102 or STA 130A); STA 100 preferred.",
    "learning_activities": "Lecture 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIS 101V",
@@ -1238,7 +1284,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Only 1 unit of credit for students who have completed ABI 102; only 1.5 units of credit for students who have completed BIS 105.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIS 102V",
@@ -1260,7 +1313,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "1.5 units of credit for students who have completed BIS 105; 1 unit of credit if students who have completed ABI 103.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIS 104",
@@ -1270,7 +1330,14 @@
    "prerequisites": "(BIS 101 or BIS 101V); (BIS 102 or BIS 102V or BIS 105 or ABI 102 C- or better).",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "BIS 105",
@@ -1281,7 +1348,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "1.5 units of credit for students who have completed BIS 102 or BIS 103; no credit for students who have completed both BIS 102 and BIS 103; 1 unit of credit for students who have completed ABI 102 or ABI 103; no credit for students who have completed both ABI 102 and ABI 103.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHA 103",
@@ -1293,7 +1367,11 @@
    "enrollment_restrictions": "Open to upper division students.",
    "cross_listing": "NEU 103.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "CHE 002A",
@@ -1304,7 +1382,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
    "credit_limitations": "Only 3 units of credit for students who have completed CHE 004A; not open for credit for students who have completed CHE 002AH or CHE 004B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 002B",
@@ -1315,7 +1400,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
    "credit_limitations": "Only three units of credit for students who have completed CHE 004A; not open for credit for students who have completed CHE 002BH or CHE 004B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 002C",
@@ -1326,7 +1418,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
    "credit_limitations": "Not open for credit to students who have taken CHE 002CH.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "CHE 004A",
@@ -1337,7 +1436,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
    "credit_limitations": "Only 3 units of credit for students who have completed CHE 002A; not open for credit for students who have completed CHE 002AH or 002B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 004B",
@@ -1348,7 +1454,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
    "credit_limitations": "Only three units of credit for students who have completed CHE 002A; not open for credit for students who have completed CHE 002B or 002BH.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 004C",
@@ -1359,7 +1472,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 4 hour(s).",
    "credit_limitations": "Not open for credit for students who have completed CHE 002C or 002CH.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "CHE 008A",
@@ -1370,7 +1490,14 @@
    "learning_activities": "Lecture 2 hour(s).",
    "credit_limitations": "No credit to students who have completed CHE 118A or 128A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "CHE 008B",
@@ -1381,7 +1508,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
    "credit_limitations": "Varying credit hours according to courses taken previously and corresponding expected workload for this course; full credit to students who complete CHE 118A or 128A; 3 units credit to students who have completed CHE 128A and CHE 129A (students who have completed CHE 129A are exempt from the laboratory portion of CHE 008B); 2 units credit to students who have completed CHE 128B; 1 unit credit to students who have completed CHE 118B or CHE 128B and CHE 129A (students who have completed CHE 118B are exempt from the laboratory portion of CHE 008B).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 118A",
@@ -1392,7 +1526,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1.50 hour(s).",
    "credit_limitations": "Only 2 units credit for students who have completed CHE 008A; not open for credit to students who have completed CHE 008B or CHE 128A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 118B",
@@ -1403,7 +1544,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
    "credit_limitations": "Only 1 unit of credit to students who completed CHE 128B.; not open for credit to students who have completed 8 or more units of CHE 128 and CHE 129.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 118C",
@@ -1415,7 +1563,14 @@
    "enrollment_restrictions": "Open to students changing from the CHE 128 course sequence only if they have completed prior organic laboratory work (at least course CHE 129A).",
    "credit_limitations": "Not open for credit to students who have completed CHE 128C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "CHE 128A",
@@ -1426,7 +1581,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Only 2 units credit allowed for students who have completed CHE 008A; not open for credit to students who have completed CHE 008B or 118A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 128B",
@@ -1437,7 +1599,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Full credit to students who completed CHE 008B or CHE 118A; not open for credit to students who have completed CHE 118B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "CHE 128C",
@@ -1448,7 +1617,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Full credit to students who completed CHE 118B; Not open for credit to students who have completed CHE 118C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "CHE 129A",
@@ -1459,7 +1635,14 @@
    "learning_activities": "Lecture 1 hour(s), Laboratory 3 hour(s).",
    "credit_limitations": "Full credit to students who completed CHE 008B; not open for credit to students who have completed CHE 118B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "CHE 129B",
@@ -1470,7 +1653,14 @@
    "learning_activities": "Laboratory 6 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed CHE 118C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "COM 001",
@@ -1480,7 +1670,14 @@
    "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "COM 002",
@@ -1490,7 +1687,14 @@
    "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "COM 003",
@@ -1500,7 +1704,14 @@
    "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "COM 004",
@@ -1510,7 +1721,14 @@
    "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "ENL 003",
@@ -1520,7 +1738,14 @@
    "prerequisites": "Completion of Entry Level Writing Requirement (ELWR); or concurrent enrollment in ENL 003A.",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "ENT 104",
@@ -1529,7 +1754,12 @@
    "description": "Basic principles and mechanisms of insect behavior and ecology. An evolutionary approach to understanding behavioral ecology of insects.",
    "prerequisites": "Introductory biology or zoology.",
    "learning_activities": "Lecture 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "ENT 153",
@@ -1539,7 +1769,14 @@
    "prerequisites": "BIS 002A; BIS 002B; or consent of instructor; upper division standing in one of the biological sciences.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL); Writing Experience (WE)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL); Writing Experience (WE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "EVE 100",
@@ -1549,7 +1786,14 @@
    "prerequisites": "(MAT 016A or MAT 017A or MAT 019A or MAT 021A); (MAT 016B or MAT 017B or MAT 019B or MAT 021B); ((BIS 002A, BIS 002B, BIS 002C) or (BIO 001, BIO 002, BIO 003)); STA 100 recommended.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "EVE 100V",
@@ -1569,7 +1813,11 @@
    "prerequisites": "BIS 002B or BIO 001.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL).",
+   "offered": [
+    "Fall 2023",
+    "Fall 2025"
+   ]
   },
   {
    "code": "EVE 147",
@@ -1589,7 +1837,14 @@
    "prerequisites": "NPB 101 or NPB 101V or NPB 110C; or consent of instructor.",
    "learning_activities": "Lecture 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "EXB 106",
@@ -1601,7 +1856,14 @@
    "enrollment_restrictions": "Upper division students only; Pass One open to upper division Exercise Biology or Anthropology majors only; Pass Two open to Seniors in any major; open enrollment at the start of the quarter for upper division students in any major.",
    "cross_listing": "CHA 101.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "EXB 106L",
@@ -1613,7 +1875,14 @@
    "enrollment_restrictions": "Upper division students only; Pass One open to upper division Exercise Biology or Anthropology majors only; Pass Two open to Seniors in any major; open enrollment at the start of the quarter for upper division students in any major; mandatory attendance on first day of lab.",
    "cross_listing": "CHA 101L.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "EXB 110",
@@ -1623,7 +1892,12 @@
    "prerequisites": "EXB 101 or NPB 101 or NPB 101V or NPB 110C.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "EXB 112",
@@ -1643,7 +1917,10 @@
    "prerequisites": "NPB 101 or NPB 101V or NPB 110C; or consent of instructor.",
    "learning_activities": "Lecture 2 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2025"
+   ]
   },
   {
    "code": "EXB 124",
@@ -1653,7 +1930,11 @@
    "prerequisites": "EXB 101; or consent of instructor; BIS 101, BIS 102, and BIS 103 recommended.",
    "learning_activities": "Lecture 3 hour(s), Practice 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "EXB 125",
@@ -1663,7 +1944,10 @@
    "prerequisites": "EXB 101.",
    "learning_activities": "Lecture 2 hour(s), Discussion/Laboratory 2 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024"
+   ]
   },
   {
    "code": "HPH 157",
@@ -1685,7 +1969,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 021A, MAT 021B, or MAT 021C; only 2 units of credit to students who have completed MAT 016A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 017B",
@@ -1696,7 +1987,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MAT 016C, MAT 021B, or MAT 021C; only 2 units of credit for students who have completed MAT 016B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 017C",
@@ -1707,7 +2005,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MAT 021C; only 2 units of credit to students who have completed MAT 016C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 021A",
@@ -1718,7 +2023,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C; only 2 units of credit to students who have completed MAT 016A or MAT 017A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 021B",
@@ -1729,7 +2041,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 2 units of credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MAT 021C",
@@ -1739,7 +2058,14 @@
    "prerequisites": "MAT 016C C- or better or MAT 017C C- or better or MAT 017B B or better or MAT 019C C- or better or MAT 021B C- or better or MAT 021BH C- or better.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MCB 120",
@@ -1750,7 +2076,14 @@
    "learning_activities": "Lecture 2 hour(s), Discussion/Laboratory 1 hour(s).",
    "enrollment_restrictions": "Pass One restricted to upper division Biochemistry & Molecular Biology majors; Spring quarter Pass One restricted to senior Biochemistry & Molecular Biology majors; concurrent enrollment in MCB 120L required; on-time attendance for first lecture is mandatory.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MCB 150",
@@ -1760,7 +2093,14 @@
    "prerequisites": "BIS 101 or BIS 101V.",
    "learning_activities": "Lecture 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "MMG 102",
@@ -1771,7 +2111,10 @@
    "learning_activities": "Lecture/Discussion 3 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed MIC 101, MIC 102, or MIC 104.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2027"
+   ]
   },
   {
    "code": "MMI 188A",
@@ -1781,7 +2124,12 @@
    "prerequisites": "Undergraduate level introductory Biology course.",
    "learning_activities": "Lecture 3 hour(s).",
    "enrollment_restrictions": "Student cannot enroll in this course if already taken MMI 188 or MMI 188B.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "MMI 188B",
@@ -1790,7 +2138,13 @@
    "description": "Understand the human immune system, the nomenclature and functional significance of the tissues, cells, proteins and genes, as well as the normal regulatory mechanisms and pathologic outcomes related to the immune response.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "enrollment_restrictions": "Not open to students who have taken MMI 188 or MMI 188A.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NAS 005",
@@ -1800,7 +2154,14 @@
    "prerequisites": "NAS 005A (can be concurrent) or UWP 001A (can be concurrent); or completion of Entry Level Writing Requirement (ELWR).",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Domestic Diversity (DD); Oral Skills (OL); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Domestic Diversity (DD); Oral Skills (OL); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 010",
@@ -1810,7 +2171,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed NPB 101.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Winter 2024",
+    "Fall 2024",
+    "Fall 2025",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 011",
@@ -1820,7 +2188,12 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Not open for credit to students who have taken EXB 010 or an upper division EXB or NPB course.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2022",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "NPB 012",
@@ -1830,7 +2203,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Not open for credit for students who have completed NPB 100, NPB 101, NPB 112, or PSC 121.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2023",
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 013",
@@ -1847,7 +2227,14 @@
    "description": "Introduction to perceptual processing in the human nervous system; illusions.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 015",
@@ -1857,7 +2244,11 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed NPB 015V.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "NPB 016",
@@ -1877,7 +2268,13 @@
    "description": "Interface of biology and technology. Mind-controlled prosthetic limbs, artificial organs, and implantable devices. Emphasis on basic physiological functions and how they can be replaced by devices. Suitable for majors and non-majors.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024"
+   ]
   },
   {
    "code": "NPB 018",
@@ -1886,7 +2283,11 @@
    "description": "Broad survey of the many ways one can use the biological sciences to better the lives of others and break down barriers that have restricted social mobility.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE) or Social Sciences (SS); Domestic Diversity (DD); Scientific Literacy (SL)."
+   "general_education": "Science & Engineering (SE) or Social Sciences (SS); Domestic Diversity (DD); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024"
+   ]
   },
   {
    "code": "NPB 068",
@@ -1895,7 +2296,11 @@
    "description": "Broad examination of addictive substances and their use/abuse. Topics include historical perspective, physiological effects, etiology, neurobiology of addiction and the impact of drugs on contemporary society. Intended for non-science majors.",
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Not open for credit to students having completed NPB 168.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2022",
+    "Spring 2023"
+   ]
   },
   {
    "code": "NPB 090C",
@@ -1964,7 +2369,14 @@
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed NPB 110B, NPB 112, NPB 160, NPB 161 or NPB 162, or NSC 221 or NSC 222.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 100L",
@@ -1975,7 +2387,14 @@
    "learning_activities": "Lecture 1 hour(s), Laboratory 3 hour(s), Extensive Writing/Discussion.",
    "enrollment_restrictions": "Pass One restricted to Seniors.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 101",
@@ -1986,7 +2405,14 @@
    "learning_activities": "Lecture 5 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed NPB 110C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 101D",
@@ -1995,7 +2421,14 @@
    "description": "Discussion and problem solving related to fundamental principles of systemic physiology as presented in NPB 101.",
    "prerequisites": "NPB 101 (can be concurrent) or NPB 101V (can be concurrent); consent of instructor.",
    "learning_activities": "Discussion 1.50 hour(s).",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Winter 2024",
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 101L",
@@ -2005,7 +2438,14 @@
    "prerequisites": "ANS 100 or NPB 101 or NPB 101V or NPB 110C.",
    "learning_activities": "Laboratory 3 hour(s), Discussion 2 hour(s), Term Paper.",
    "enrollment_restrictions": "Pass One restricted to seniors in BBIS, ACNU, BHUB, ANSC, and BNPB.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 101V",
@@ -2027,7 +2467,14 @@
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "Not open for credit to students who have completed NPB 155. (Former NPB 155.)",
    "grade_mode": "Letter.",
-   "general_education": "Scientific Literacy (SL)."
+   "general_education": "Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 102Q",
@@ -2067,7 +2514,14 @@
    "prerequisites": "BIS 102 or BIS 102V or BIS 105.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Scientific Literacy (SL)."
+   "general_education": "Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 108Y",
@@ -2097,7 +2551,14 @@
    "enrollment_restrictions": "Pass One restricted to majors in Neurobiology, Physiology and Behavior.",
    "credit_limitations": "Credit limited to 3 units for students who have taken BIS 104.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 110B",
@@ -2109,7 +2570,14 @@
    "enrollment_restrictions": "Open to declared NPB majors only.",
    "credit_limitations": "Credit limited to 2 units for students who have taken NPB 100.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 110C",
@@ -2121,7 +2589,14 @@
    "enrollment_restrictions": "Open to declared NPB majors only.",
    "credit_limitations": "Only 2 units for students who have taken NPB 101.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 113",
@@ -2130,7 +2605,13 @@
    "description": "Intense and advanced presentation of concepts in cardiovascular, respiratory, and renal physiology including discussion of acid-base balance.",
    "prerequisites": "(NPB 110C or NPB 101 or NPB 101V); CHE 008B, PHY 007B and PHY 007C recommended.",
    "learning_activities": "Lecture 4 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 114",
@@ -2139,7 +2620,13 @@
    "description": "Gastrointestinal anatomy and physiology. Digestion, secretion, absorption, motility, comparative physiology and pathology. Strong emphasis on neural and hormonal regulation and on cellular mechanisms of secretion and absorption.",
    "prerequisites": "(NPB 110C or NPB 101 or NPB 101V); BIS 105 or BIS 103 recommended, BIS 105 preferred.",
    "learning_activities": "Lecture 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 116",
@@ -2148,7 +2635,10 @@
    "description": "Adaptive and maladaptive physiological responses to acute and chronic stress in mammals, with emphasis on humans. Role of endocrine and autonomic nervous system in stress response. Prenatal and postnatal effects of stress on cognitive and affective development. Wellness interventions.",
    "prerequisites": "BIS 002A C- or better; or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2023"
+   ]
   },
   {
    "code": "NPB 117",
@@ -2157,7 +2647,11 @@
    "description": "Physiology of the various systems of birds with emphasis on digestion, respiration, excretion, and endocrine systems.",
    "prerequisites": "((BIS 002A, BIS 002B) or BIO 001 or BIO 002); CHE 002B. NPB 101 or NPB 110C strongly recommended.",
    "learning_activities": "Lecture 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2022",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 118",
@@ -2166,7 +2660,10 @@
    "description": "Comparative biomechanics, exploring how animals and other organisms interact with their physical environment. Animal locomotion, form and function of morphological traits, mechanical properties of biological materials, and rules for fluid flow and structural design. Biomechanical concepts through hands-on exercises, quantitative problem sets, and readings from the scientific literature.",
    "prerequisites": "(MAT 012 or MAT 016A or MAT 017A or MAT 019A or MAT 021A or MAT 021AH or MAT 021M); (PHY 001A or PHY 007A or PHY 009A); (BIS 002A or BIS 002B or BIS 002C or BIS 010); or consent of instructor.",
    "learning_activities": "Lecture/Discussion 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "NPB 119",
@@ -2186,7 +2683,12 @@
    "prerequisites": "NPB 101 or NPB 101V or NPB 110C or ANS 100.",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Quantitative Literacy (QL); Scientific Literacy (SL)."
+   "general_education": "Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025"
+   ]
   },
   {
    "code": "NPB 121L",
@@ -2195,7 +2697,10 @@
    "description": "Experiments on the reproductive systems of domestic animals including male and female gametes.",
    "prerequisites": "NPB 121 (can be concurrent).",
    "learning_activities": "Laboratory 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2023"
+   ]
   },
   {
    "code": "NPB 123",
@@ -2205,7 +2710,13 @@
    "prerequisites": "(BIS 001A, BIS 001B) or (BIS 002A, BIS 002B).",
    "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
    "cross_listing": "APC 100.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 124",
@@ -2215,7 +2726,11 @@
    "prerequisites": "NPB 101 or NPB 101V or NPB 100 or NPB 110B or PSC 121.",
    "learning_activities": "Lecture 3 hour(s).",
    "cross_listing": "PSC 124.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2023",
+    "Winter 2025"
+   ]
   },
   {
    "code": "NPB 124L",
@@ -2226,7 +2741,10 @@
    "learning_activities": "Laboratory 6 hour(s).",
    "enrollment_restrictions": "Pass One restricted to PSC and NPB majors; must be concurrently enrolled in NPB 124.",
    "cross_listing": "PSC 124L.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2023"
+   ]
   },
   {
    "code": "NPB 128",
@@ -2245,7 +2763,13 @@
    "prerequisites": "(ANS 100 or NPB 101 or NPB 101V or NPB 110C).",
    "learning_activities": "Lecture 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Visual Literacy (VL)."
+   "general_education": "Visual Literacy (VL).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 132",
@@ -2275,7 +2799,10 @@
    "prerequisites": "NPB 101 C- or better or NPB 101V C- or better or NPB 110C C- or better; or consent of instructor.",
    "learning_activities": "Lecture 2 hour(s), Lecture/Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "NPB 136",
@@ -2285,7 +2812,11 @@
    "prerequisites": "MAT 017C C or better or MAT 021B C or better; or consent of Instructor; some background in neuroscience, cognitive science or programming (any one of the three) is recommended.",
    "learning_activities": "Lecture 2 hour(s), Discussion/Laboratory 2 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Winter 2026"
+   ]
   },
   {
    "code": "NPB 139",
@@ -2295,7 +2826,11 @@
    "prerequisites": "NPB 100; (NPB 101 or NPB 101V); NPB 102 (can be concurrent).",
    "learning_activities": "Lecture 2 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024"
+   ]
   },
   {
    "code": "NPB 140",
@@ -2316,7 +2851,14 @@
    "prerequisites": "NPB 100 C- or better; or NPB 110B C- or better; or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 150",
@@ -2336,7 +2878,14 @@
    "prerequisites": "(NPB 101 or NPB 101V or NPB 110C); (NPB 102 or PSC 101).",
    "learning_activities": "Lecture 3 hour(s).",
    "cross_listing": "PSC 123.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 154",
@@ -2346,7 +2895,14 @@
    "prerequisites": "NPB 110C or NPB 101 or NPB 101V.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Scientific Literacy (SL); Visual Literacy (VL)."
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL); Visual Literacy (VL).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 157",
@@ -2376,7 +2932,14 @@
    "description": "Relationship between brain and behavior. Identification and analysis of the relevant neural circuits involved. Examples of systems to be considered are birdsong, locomotion, echolocation.",
    "prerequisites": "NPB 100 or NPB 101 or NPB 101V or NPB 110B.",
    "learning_activities": "Lecture 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2023",
+    "Winter 2024",
+    "Spring 2024",
+    "Winter 2025",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 163",
@@ -2386,7 +2949,12 @@
    "prerequisites": "NPB 100 or NPB 110B; or equivalent basic neuroscience training with consent of instructor.",
    "learning_activities": "Lecture 3 hour(s), Lecture/Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "NPB 165",
@@ -2396,7 +2964,11 @@
    "prerequisites": "NPB 110B or NPB 100 or NPB 101 or NPB 101V; or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Scientific Literacy (SL)."
+   "general_education": "Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
   },
   {
    "code": "NPB 166",
@@ -2425,7 +2997,14 @@
    "prerequisites": "NPB 100 or NPB 110B or NPB 110C or NPB 101 or NPB 101V; or equivalents.",
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Scientific Literacy (SL); Visual Literacy (VL)."
+   "general_education": "Scientific Literacy (SL); Visual Literacy (VL).",
+   "offered": [
+    "Fall 2022",
+    "Winter 2023",
+    "Spring 2023",
+    "Winter 2024",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 169",
@@ -2445,7 +3024,12 @@
    "prerequisites": "(BIS 002A or BIO 002); (NPB 012 (can be concurrent) or NPB 100 (can be concurrent) or NPB 110B (can be concurrent)); or consent of instructor; completion of PMI 126 or MMI 188 recommended.",
    "learning_activities": "Lecture 3 hour(s), Lecture/Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Scientific Literacy (SL)."
+   "general_education": "Scientific Literacy (SL).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2025"
+   ]
   },
   {
    "code": "NPB 173",
@@ -2454,7 +3038,12 @@
    "description": "Examination of brain disorders from a basic science perspective to gain insights into the mechanisms of their action. Genetic, molecular, cellular, circuit, and environmental basis of a variety of brain disorders. How insights about underlying mechanisms may lead to the development of improved therapies.",
    "prerequisites": "NPB 110B or NPB 100; or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "NPB 180C",
@@ -2474,7 +3063,11 @@
    "prerequisites": "NPB 199 (can be concurrent); and consent of instructor; upper division standing in Neurobiology, Physiology, and Behavior or related biological science; NPB 199 required concurrently.",
    "learning_activities": "Discussion 1 hour(s).",
    "repeat_credit": "May be repeated.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Fall 2025",
+    "Winter 2027"
+   ]
   },
   {
    "code": "NPB 192",
@@ -2484,7 +3077,14 @@
    "prerequisites": "Consent of instructor; completion of 84 units.",
    "learning_activities": "Internship 3-36 hour(s).",
    "repeat_credit": "May be repeated.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "NPB 194HA",
@@ -2521,7 +3121,11 @@
    "prerequisites": "Consent of instructor; upper division standing.",
    "learning_activities": "Discussion 2-6 hour(s).",
    "repeat_credit": "May be repeated.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Fall 2023",
+    "Winter 2025"
+   ]
   },
   {
    "code": "NPB 198",
@@ -2538,7 +3142,13 @@
    "description": "Special study for advanced undergraduates.",
    "prerequisites": "Consent of instructor.",
    "learning_activities": "Variable.",
-   "grade_mode": "Pass/No Pass only."
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Spring 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "PHY 007A",
@@ -2549,7 +3159,14 @@
    "learning_activities": "Lecture 1.50 hour(s), Discussion/Laboratory 5 hour(s).",
    "credit_limitations": "Only 2 units of credit allowed to students who have completed PHY 001B or PHY 009B.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PHY 007B",
@@ -2560,7 +3177,14 @@
    "learning_activities": "Lecture 1.50 hour(s), Discussion/Laboratory 5 hour(s).",
    "credit_limitations": "Only 2 units of credit allowed to students who have completed PHY 001A or PHY 009A.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PHY 007C",
@@ -2571,7 +3195,14 @@
    "learning_activities": "Lecture 1.50 hour(s), Discussion/Laboratory 5 hour(s).",
    "credit_limitations": "Only 2 units of credit allowed to students who have completed PHY 009C or PHY 005C.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "PHY 009A",
@@ -2582,7 +3213,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 2 units of credit for students who have completed PHY 001A or PHY 007B; not open for credit to students who have completed PHY 009HA.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PHY 009B",
@@ -2593,7 +3231,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 2 units of credit for students who have completed PHY 007A; not open for credit to students who have completed PHY 009HB, PHY 009HC, or ENG 105.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PHY 009C",
@@ -2604,7 +3249,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 2.50 hour(s), Discussion 1 hour(s).",
    "credit_limitations": "Only 3 units of credit for students who have completed PHY 007C; not open for credit to students who have completed PHY 009HD.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PMI 126",
@@ -2614,7 +3266,14 @@
    "prerequisites": "BIS 102 or BIS 102V or BIS 105 or ABI 102; or equivalent, or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s).",
    "cross_listing": "APC 126.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PSC 130",
@@ -2623,7 +3282,14 @@
    "description": "Consideration of major theories of human learning and memory with critical examination of relevant experimental data.",
    "prerequisites": "(PSC 001 or PSC 001Y or PSC 001V); (PSC 041 or PSC 041V); (PSC 012Y or STA 013 or STA 013V or STA 013Y or STA 100); or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PSC 135",
@@ -2632,7 +3298,14 @@
    "description": "Neuroscientific foundations of higher mental processes including attention, memory, language, higher-level perceptual and motor processes, and consciousness. Emphasis on the neural mechanisms which form the substrates of human cognition and the relationship of mind to brain. May be taught abroad.",
    "prerequisites": "(PSC 001 or PSC 001Y or PSC 001V); (PSC 041 or PSC 041V); or consent of instructor; PSC 101 or PSC 121 recommended.",
    "learning_activities": "Lecture 4 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "PSC 137",
@@ -2641,7 +3314,14 @@
    "description": "Overview of the neural basis of learning and memory focusing on modern behavioral neuroscience research with animals. Topics include consolidation, neural plasticity, cellular competition for memory storage, and the role of neurogenesis in learning.",
    "prerequisites": "(PSC 001 or PSC 001Y or PSC 001V); (PSC 041 or PSC 041V); PSC 101.",
    "learning_activities": "Lecture 4 hour(s).",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "STA 100",
@@ -2652,7 +3332,14 @@
    "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
    "credit_limitations": "Only 2 units credit allowed to students who have taken STA 013, STA 032 or 103; not open for credit to students who have taken STA 102.",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001",
@@ -2663,7 +3350,14 @@
    "learning_activities": "Lecture/Discussion 4 hour(s).",
    "credit_limitations": "Not open for credit to students who have taken UWP 001Y or UWP 001V.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001A",
@@ -2673,7 +3367,14 @@
    "prerequisites": "Has not yet completed the Entry Level Writing Requirement (ELWR) required and concurrent enrollment in (UWP 001 (can be concurrent) or UWP 001V (can be concurrent) or UWP 001Y (can be concurrent));",
    "learning_activities": "Discussion/Laboratory 2 hour(s).",
    "enrollment_restrictions": "Concurrent enrollment in a lower division writing course required, preferably UWP 001; if necessary, based upon demand and academic advisor approval, students may concurrently enroll in an equivalent course instead; e.g., ENL 003 or NAS 005.",
-   "grade_mode": "Letter."
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001V",
@@ -2684,7 +3385,14 @@
    "learning_activities": "Web Virtual Lecture 2 hour(s), Web Electronic Discussion 2 hour(s).",
    "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001Y.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 001Y",
@@ -2695,7 +3403,14 @@
    "learning_activities": "Lecture/Discussion 2 hour(s), Web Electronic Discussion 2 hour(s).",
    "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001V.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 048",
@@ -2707,7 +3422,14 @@
    "enrollment_restrictions": "Restricted to completion of UWP 001, or equivalent, with C- (P) or better.",
    "credit_limitations": "Not open for credit to students who have taken UWP 018.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "UWP 049",
@@ -2719,7 +3441,13 @@
    "enrollment_restrictions": "Restricted to completion of UWP 1, or equivalent, with C- (P) or better.",
    "credit_limitations": "Not open for credit to students who have taken UWP 019.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Spring 2023",
+    "Fall 2023",
+    "Winter 2024",
+    "Winter 2025"
+   ]
   },
   {
    "code": "UWP 101",
@@ -2729,7 +3457,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 101V",
@@ -2739,7 +3474,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better; upper division standing.",
    "learning_activities": "Extensive Writing, Web Electronic Discussion 3 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 101Y",
@@ -2749,7 +3491,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102A",
@@ -2761,7 +3510,11 @@
    "enrollment_restrictions": "Open to majors or to students concurrently enrolled in an upper division course in a specific academic discipline or interdisciplinary field.",
    "repeat_credit": "May be repeated 1 time(s) when taken in conjunction with a different subject-matter course.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2023",
+    "Spring 2023"
+   ]
   },
   {
    "code": "UWP 102B",
@@ -2773,7 +3526,14 @@
    "enrollment_restrictions": "Open to majors in a biological science or to students concurrently enrolled in an upper division biological science course.",
    "credit_limitations": "Not open for credit to students who have completed ENL 102B.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102C",
@@ -2784,7 +3544,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to majors in history or to students concurrently enrolled in an upper division course accepted for the history major.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2023",
+    "Fall 2023",
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2026"
+   ]
   },
   {
    "code": "UWP 102D",
@@ -2795,7 +3562,10 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to majors in international relations or to students concurrently enrolled in an upper division course accepted for the major.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Spring 2023"
+   ]
   },
   {
    "code": "UWP 102E",
@@ -2806,7 +3576,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to upper division students in the College of Engineering and to students enrolled in an upper division engineering or computer science course for the major.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102F",
@@ -2817,7 +3594,10 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "enrollment_restrictions": "Open to majors in food science and technology and to students concurrently enrolled in an upper division course in food science and technology.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Spring 2024"
+   ]
   },
   {
    "code": "UWP 102G",
@@ -2829,7 +3609,14 @@
    "enrollment_restrictions": "Open to students with upper division coursework with an environmental focus.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "UWP 102H",
@@ -2841,7 +3628,14 @@
    "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Human Development or Psychology.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102I",
@@ -2865,7 +3659,14 @@
    "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Art History, Art Studio, Design, Music, or Theater & Dance.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 102K",
@@ -2877,7 +3678,14 @@
    "enrollment_restrictions": "Open to majors and minors in Sociology or to students concurrently enrolled in an upper division Sociology course.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Winter 2023",
+    "Spring 2023",
+    "Winter 2024",
+    "Spring 2024"
+   ]
   },
   {
    "code": "UWP 102L",
@@ -2889,7 +3697,13 @@
    "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Film Studies, Technocultural Studies, English, American Studies, or any other upper division course that includes the analysis and understanding of film as a medium.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
   },
   {
    "code": "UWP 102M",
@@ -2921,7 +3735,14 @@
    "prerequisites": "UWP 001 C- or better; or UWP 001V C- or better; or UWP 001Y C- or better; or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or NAS 005V C- or better; or COM 001 C- or better; or COM 002 C- or better; or COM 003 C- or better; or COM 004 C- or better; upper-division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Writing Experience (WE)."
+   "general_education": "Writing Experience (WE).",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026"
+   ]
   },
   {
    "code": "UWP 104A",
@@ -2932,7 +3753,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104AY or UWP 104AV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104AV",
@@ -2943,7 +3771,14 @@
    "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104A or 104AY.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104AY",
@@ -2954,7 +3789,14 @@
    "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104A or UWP 104AV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104B",
@@ -2964,7 +3806,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104C",
@@ -2974,7 +3823,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104D",
@@ -2984,7 +3840,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104E",
@@ -2994,7 +3857,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing or enrollment in a graduate science curriculum.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104F",
@@ -3005,7 +3875,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104FY or UWP 104FV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104FV",
@@ -3016,7 +3893,14 @@
    "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FY.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104FY",
@@ -3027,7 +3911,14 @@
    "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FV.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104I",
@@ -3039,7 +3930,13 @@
    "enrollment_restrictions": "Open to students concurrently enrolled in an internship and to Contemporary Leadership minors.",
    "credit_limitations": "Not open for credit to students who have completed UWP 102A.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
   },
   {
    "code": "UWP 104J",
@@ -3049,7 +3946,14 @@
    "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better; and upper division standing.",
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "UWP 104T",
@@ -3060,7 +3964,14 @@
    "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
    "credit_limitations": "Not open for credit to students who have taken UWP 104A prior to fall 2012.",
    "grade_mode": "Letter.",
-   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "WFC 130",
@@ -3070,7 +3981,14 @@
    "prerequisites": "(BIO 001 or BIS 002B); EVE 101 or ESP 100 recommended; or consent of instructor.",
    "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
   },
   {
    "code": "WFC 141",
@@ -3080,7 +3998,11 @@
    "prerequisites": "(EVE 101 (can be concurrent) or ESP 100 (can be concurrent)); ((BIS 002A or BIO 002);(BIS 002B or BIO 001); (BIS 002C or BIO 003)); or equivalent course.",
    "learning_activities": "Lecture 3 hour(s), Film Viewing 1 hour(s).",
    "grade_mode": "Letter.",
-   "general_education": "Science & Engineering (SE)."
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Spring 2025"
+   ]
   }
  ]
 }
