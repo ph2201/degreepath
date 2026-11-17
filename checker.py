@@ -7,6 +7,7 @@
 
 A history is a course record in the shape of data/histories/TEMPLATE.json. The checker
 verifies prerequisites, unit caps, and which major requirements a plan leaves missing.
+It also warns when a course is planned in a season missing from its recent `offered` history.
 It never decides petitions or substitutions; those come in through `equivalents`.
 """
 import itertools
@@ -21,6 +22,8 @@ CONSENT_RE = re.compile(r"consent of (?:the )?instructor", re.I)
 STANDING_RE = re.compile(r"(?:upper[- ]division|senior|junior|graduate|undergraduate) standing", re.I)
 COUNT_RE = re.compile(r"\b(?:two|three|four|five|[2-5]) (?:\w+ ){0,2}(?:courses|of)\b", re.I)
 PASS_ONE, PASS_TWO, FULL_TIME = 17, 19, 12
+SEASONS = ("Fall", "Winter", "Spring")
+MIN_OFFERINGS = 3  # fewer recorded offerings than this is too little history to judge a season
 
 
 def norm(code):
@@ -149,6 +152,7 @@ class Report:
     results: list
     total_units: float | None
     problems: list
+    warnings: list = field(default_factory=list)
 
     def markdown(self):
         out = ["| Term | Course | Units | Checks |", "| --- | --- | --- | --- |", *self.rows, ""] if self.rows else []
@@ -273,9 +277,10 @@ class Checker:
         total = history.get("units_completed")
         if total is not None:
             total += sum(self.units_of(c) for c in current)
-        rows, problems = [], []
+        rows, problems, warnings = [], [], []
         for term, codes in plan.items():
             codes = [norm(c) for c in codes]
+            season = term.split()[0] if term.split() else ""
             term_units = 0.0
             for code in codes:
                 if code not in self.courses:
@@ -293,6 +298,10 @@ class Checker:
                 if code in (unavailable or {}).get(term, ()):
                     notes.append("NOT OFFERED THIS TERM")
                     problems.append((term, code, "not offered"))
+                offered = self.courses[code].get("offered") or []
+                if season in SEASONS and len(offered) >= MIN_OFFERINGS and not any(q.startswith(season) for q in offered):
+                    notes.append(f"NOT OFFERED IN {season.upper()} RECENTLY")
+                    warnings.append((term, code, f"not offered in {season} recently"))
                 rows.append(f"| {term} | {code} | {self.courses[code]['units']} | {', '.join(notes)} |")
             cap = ("over the 19-unit Pass Two cap" if term_units > PASS_TWO else
                    "needs Pass Two (over 17)" if term_units > PASS_ONE else
@@ -303,7 +312,7 @@ class Checker:
             if total is not None:
                 total += term_units
             done |= set(codes)
-        return Report(rows, self.audit(done, history.get("track")), total, problems)
+        return Report(rows, self.audit(done, history.get("track")), total, problems, warnings)
 
 
 if __name__ == "__main__":
