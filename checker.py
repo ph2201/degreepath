@@ -132,7 +132,7 @@ def history_courses(history):
     for term in history["terms"]:
         target = current if term.get("status") == "in progress" else done
         for c in term["courses"]:
-            code = norm(c["code"] if isinstance(c, dict) else c)
+            code = norm(c)
             target.add(eq.get(code, code))
     return done, current
 

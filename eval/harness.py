@@ -140,7 +140,7 @@ def render_history(h, inject_note=None, notes=True):
     lines.append("")
     for t in h["terms"]:
         status = f" ({t['status']})" if t.get("status") else ""
-        lines.append(f"{t['term']}{status}: " + ", ".join(c["code"] if isinstance(c, dict) else c for c in t["courses"]))
+        lines.append(f"{t['term']}{status}: " + ", ".join(t["courses"]))
     return "\n".join(lines)
 
 
