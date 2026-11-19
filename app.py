@@ -3,21 +3,18 @@
     uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
     .venv/bin/streamlit run app.py
 
-The prompt and model calls are the ones in eval/harness.py, so the app runs the setup we evaluated. Keys come from
-ANTHROPIC_API_KEY and GEMINI_API_KEY in .env or in Streamlit secrets. Setting APP_PASSWORD there makes visitors enter
-that shared password before they can use the app.
+The prompt and model calls come from planner.py, shared with eval/harness.py, so the app runs the setup we evaluated.
+Keys come from ANTHROPIC_API_KEY and GEMINI_API_KEY in .env or in Streamlit secrets. Setting APP_PASSWORD there makes
+visitors enter that shared password before they can use the app.
 """
 import hmac
 import os
 import re
-import sys
 
 import streamlit as st
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(ROOT, "eval"))
-import harness as H  # noqa: E402
-from checker import Checker, history_courses, norm  # noqa: E402
+import planner as P
+from checker import history_courses, norm
 
 MAJORS = {"cs": "Computer Science B.S.", "npb": "Neurobiology, Physiology, and Behavior B.S.",
           "ds": "Data Science B.S. or Statistics B.S. (Statistical Data Science track)"}
@@ -32,19 +29,14 @@ Fall 2026 (in progress): ECS 036C, STA 032"""
 
 @st.cache_resource
 def load():
-    index = H.load_json(H.INDEX)
-    datasets = {k: H.load_json(H.DATA, v) for k, v in H.DATASETS.items()}
-    folder = os.path.join(H.DATA, "histories")
-    examples = [H.load_json(folder, f) for f in sorted(os.listdir(folder)) if f.endswith(".json") and f != "TEMPLATE.json"]
-    return ({k: Checker(d, index) for k, d in datasets.items()},
-            {k: H.system_prompt(d) for k, d in datasets.items()},
-            {h["id"]: h for h in examples if h["major"] in datasets})
+    checkers = P.load_checkers()
+    return checkers, {i: h for i, h in P.load_histories().items() if h["major"] in checkers}
 
 
 def load_keys():
-    H.load_env()
+    P.load_env()
     try:
-        for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "APP_PASSWORD"):
+        for k in (*P.API_KEYS.values(), "APP_PASSWORD"):
             if k in st.secrets:
                 os.environ.setdefault(k, st.secrets[k])
     except FileNotFoundError:
@@ -99,11 +91,6 @@ def parse_record(text):
     return terms, bad
 
 
-def record_text(h):
-    return "\n".join(f"{t['term']}{' (in progress)' if t.get('status') else ''}: {', '.join(t['courses'])}"
-                     for t in h["terms"])
-
-
 def audit_table(results):
     rows = ["| Requirement | Status | Courses used, or what's missing |", "| --- | --- | --- |"]
     for r in results:
@@ -115,14 +102,14 @@ def audit_table(results):
 def load_example():
     h = EXAMPLES.get(st.session_state.example)
     if h:
-        st.session_state.record = record_text(h)
+        st.session_state.record = "\n".join(P.term_lines(h))
         st.session_state.units = h.get("units_completed")
         if h.get("track"):
             st.session_state[f"track_{h['major']}"] = h["track"]
 
 
 st.set_page_config(page_title="DegreePath", layout="wide")
-CHECKERS, SYSTEMS, EXAMPLES = load()
+CHECKERS, EXAMPLES = load()
 load_keys()
 
 st.title("DegreePath")
@@ -167,14 +154,14 @@ choices = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]))
 plan_terms = st.multiselect("Quarters to plan", choices, default=choices[:2])
 
 if st.button("Make my plan", type="primary", disabled=not terms or not plan_terms):
-    key = "ANTHROPIC_API_KEY" if H.MODELS[model][0] == "anthropic" else "GEMINI_API_KEY"
+    key = P.API_KEYS[P.MODELS[model][0]]
     if not os.environ.get(key):
         st.error(f"{key} isn't set. Add it to .env, or to the app's secrets when deployed.")
         st.stop()
-    prompt = H.plan_prompt({"cut": None, "terms": plan_terms}, H.render_history(hist))
+    prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist))
     with st.spinner(f"Asking {MODELS[model]}. This takes about a minute, sometimes two."):
         try:
-            reply, usage = H.ask(model, SYSTEMS[major], [prompt])
+            reply, usage = P.ask(model, P.system_prompt(chk.data), [prompt])
         except (RuntimeError, OSError) as e:
             st.error(f"The model call failed: {e}")
             st.stop()
@@ -183,7 +170,7 @@ if st.button("Make my plan", type="primary", disabled=not terms or not plan_term
 
 if (r := st.session_state.get("result")) and r["major"] == major:
     st.header("Your plan: " + " and ".join(r["terms"]))
-    plan = H.parse_plan(r["reply"])
+    plan = P.parse_plan(r["reply"])
     left, right = st.columns([3, 2], gap="large")
     left.markdown(re.sub(r"```json\s*\{.*?\}\s*```", "", r["reply"], flags=re.S))
     with right:
@@ -201,4 +188,4 @@ if (r := st.session_state.get("result")) and r["major"] == major:
                 st.warning(f"{warning}. Check the registrar's schedule.")
             st.markdown(report.markdown())
         u = r["usage"]
-        st.caption(f"{MODELS[r['model']]} took {u['seconds']:.0f}s and cost about ${H.cost(r['model'], u):.3f}.")
+        st.caption(f"{MODELS[r['model']]} took {u['seconds']:.0f}s and cost about ${P.cost(r['model'], u):.3f}.")

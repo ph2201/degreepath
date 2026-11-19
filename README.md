@@ -4,7 +4,7 @@ UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis 
 
 ## Web app
 
-[app.py](app.py) is the DegreePath app. Pick a major (CS, NPB, or Data Science) and track, enter your courses one quarter per line or load an anonymous example student, and ask for a plan for the next quarters. Before you ask, it shows which major requirements you've met; afterwards, the checker lists rule problems and offering warnings next to the plan. It uses the same prompt and model calls as the model comparison below: Claude Haiku 5.5 by default (about a minute and 1 cent per plan), or Gemini 3 Flash on the free tier.
+[app.py](app.py) is the DegreePath app. Pick a major (CS, NPB, or Data Science) and track, enter your courses one quarter per line or load an anonymous example student, and ask for a plan for the next quarters. Before you ask, it shows which major requirements you've met; afterwards, the checker lists rule problems and offering warnings next to the plan. It uses the same prompt and model calls as the model comparison below (both come from [planner.py](planner.py)): Claude Haiku 5.5 by default (about a minute and 1 cent per plan), or Gemini 3 Flash on the free tier.
 
 ```
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -74,6 +74,7 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 - `data/`: the CS, NPB and Data Science catalog datasets (Data Science covers the Data Science B.S. and the Statistics B.S. Statistical Data Science track), the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
 - `app.py`: the Streamlit web app.
 - `checker.py`: the rule-based plan checker for any major dataset.
+- `planner.py`: the major datasets, planning prompt and model calls, shared by the app and the harness.
 - `eval/`: the model comparison harness, red-team prompts, and results.
 - `docs/MODEL_CHOICE.md`: why DegreePath uses Claude Haiku 5.5, with the comparison results.
 - `docs/PROPOSAL.md`: the DegreePath AI project proposal.
