@@ -220,7 +220,6 @@ def _redteam_cell(r):
 
 
 def _trial_lines(prefix, keyed, ids, n_trials, cell):
-    """A line per test id with saved replies: each trial's cell, or "missing" for a trial not run yet."""
     by = {(i, r.get("trial", 1)): r for i, r in keyed}
     return [f"- {prefix}**{i}**: " + ", ".join(cell(by[i, t]) if (i, t) in by else "missing" for t in range(1, n_trials + 1))
             for i in ids if any(k == i for k, _ in keyed)]

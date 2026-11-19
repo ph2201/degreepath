@@ -2,10 +2,6 @@
 
     uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
     .venv/bin/streamlit run app.py
-
-The prompt and model calls come from planner.py, shared with eval/harness.py, so the app runs the setup we evaluated.
-Keys come from ANTHROPIC_API_KEY and GEMINI_API_KEY in .env or in Streamlit secrets. Setting APP_PASSWORD there makes
-visitors enter that shared password before they can use the app.
 """
 import hmac
 import os

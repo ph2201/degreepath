@@ -293,7 +293,6 @@ class Checker:
 
     @staticmethod
     def _on_track(check, track):
-        """The check that applies on `track`; None when `by_track` maps the track to null (no such requirement)."""
         if isinstance(check, dict) and track in check.get("by_track", {}):
             return check["by_track"][track]
         return check

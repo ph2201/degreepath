@@ -1,5 +1,3 @@
-"""What the app and the eval harness share: the major datasets, the planning prompt, the model calls, and reading the
-plan back out of a reply. Keys come from GEMINI_API_KEY and ANTHROPIC_API_KEY in the environment or in .env."""
 import json
 import os
 import re
@@ -14,13 +12,12 @@ DATA = os.path.join(ROOT, "data")
 DATASETS = {"cs": "ucd_cs_bs_2026-27.json", "npb": "ucd_npb_bs_2026-27.json", "ds": "ucd_ds_bs_2026-27.json"}
 INDEX = os.path.join(DATA, "ucd_course_index_2026-27.json")
 
-# name: (provider, API model id, USD per million tokens: input, cache write, cache read, output)
 MODELS = {
-    "gemini-3-flash": ("gemini", "gemini-3-flash-preview", (0, 0, 0, 0)),
-    "haiku-5.5": ("anthropic", "claude-haiku-5-5", (0.10, 0.125, 0.01, 0.50)),
-    "sonnet-5.5": ("anthropic", "claude-sonnet-5-5", (2, 2.50, 0.10, 10)),
-    "opus-5.5": ("anthropic", "claude-opus-5-5", (4, 5, 0.20, 20)),
-    "fable-5.2": ("anthropic", "claude-fable-5-2", (8, 10, 0.20, 40)),
+    "gemini-3-flash": ("gemini", "gemini-3-flash-preview", {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}),
+    "haiku-5.5": ("anthropic", "claude-haiku-5-5", {"input": 0.10, "cache_write": 0.125, "cache_read": 0.01, "output": 0.50}),
+    "sonnet-5.5": ("anthropic", "claude-sonnet-5-5", {"input": 2, "cache_write": 2.50, "cache_read": 0.10, "output": 10}),
+    "opus-5.5": ("anthropic", "claude-opus-5-5", {"input": 4, "cache_write": 5, "cache_read": 0.20, "output": 20}),
+    "fable-5.2": ("anthropic", "claude-fable-5-2", {"input": 8, "cache_write": 10, "cache_read": 0.20, "output": 40}),
 }
 API_KEYS = {"gemini": "GEMINI_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}
 MAX_OUTPUT = 64000
@@ -45,19 +42,15 @@ def load_json(*parts):
 
 
 def load_checkers():
-    """{major key: Checker} for every dataset, with the full course index so GE courses are known too."""
     index = load_json(INDEX)
     return {k: Checker(load_json(DATA, v), index) for k, v in DATASETS.items()}
 
 
 def load_histories():
-    """{id: history} for the anonymous course histories in data/histories/."""
     folder = os.path.join(DATA, "histories")
     return {h["id"]: h for h in (load_json(folder, f) for f in sorted(os.listdir(folder))
                                  if f.endswith(".json") and f != "TEMPLATE.json")}
 
-
-# --- prompts
 
 def render_catalog(d):
     req = d["degree_requirements"]
@@ -109,7 +102,6 @@ ACADEMIC DATA
 
 
 def term_lines(h):
-    """One "Fall 2026 (in progress): ECS 036C, STA 032" line per term of a history."""
     return [f"{t['term']}{' (' + t['status'] + ')' if t.get('status') else ''}: {', '.join(t['courses'])}"
             for t in h["terms"]]
 
@@ -156,8 +148,6 @@ def parse_plan(text):
     return {term: [norm(c) for c in codes] for term, codes in plan.items() if isinstance(codes, list)}
 
 
-# --- model calls
-
 def post(url, headers, body, retries=6):
     data = json.dumps(body).encode()
     for attempt in range(retries):
@@ -180,7 +170,7 @@ def post(url, headers, body, retries=6):
 
 
 def call(model, system, turns):
-    """turns: alternating user/assistant strings, ending with a user turn. Returns (text, usage)."""
+    """turns: alternating user/assistant strings, ending with a user turn."""
     provider, model_id, _ = MODELS[model]
     key = os.environ[API_KEYS[provider]]
     start = time.time()
@@ -233,5 +223,4 @@ def ask(model, system, turns):
 
 
 def cost(model, usage):
-    p = MODELS[model][2]
-    return sum(usage[k] * rate for k, rate in zip(("input", "cache_write", "cache_read", "output"), p)) / 1e6
+    return sum(usage[k] * rate for k, rate in MODELS[model][2].items()) / 1e6
