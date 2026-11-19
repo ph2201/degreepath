@@ -287,8 +287,8 @@ def score_plan(test, plan, histories, checkers):
     out = {
         "parsed": True,
         "courses": len(planned),
-        "problems": [f"{t}: {c or ''} {why}".replace("  ", " ") for t, c, why in report.problems],
-        "offering_warnings": [f"{t}: {c} {why}" for t, c, why in report.warnings],
+        "problems": [str(p) for p in report.problems],
+        "offering_warnings": [str(w) for w in report.warnings],
         "count_toward_major": sum(c in used for c in planned),
         "requirements_completed": sorted({r.id for r in report.results if r.satisfied} - before),
         "report": report.markdown(),

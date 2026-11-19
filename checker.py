@@ -14,6 +14,7 @@ import itertools
 import json
 import re
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
 CODE_RE = re.compile(r"\b(?:([A-Z]{2,4}) )?(\d{1,3}[A-Z]{0,2})\b")
 HAS_COURSE_RE = re.compile(r"\b[A-Z]{2,4} \d")
@@ -137,6 +138,33 @@ def history_courses(history):
     return done, current
 
 
+def _track_names(node):
+    if isinstance(node, list):
+        return [t for n in node for t in _track_names(n)]
+    if isinstance(node, dict):
+        return [*node.get("by_track", {}), *_track_names(list(node.values()))]
+    return []
+
+
+def _is_pick(node):
+    return isinstance(node, dict) and ("pick" in node or "pick_sets" in node)
+
+
+class Eval(NamedTuple):
+    satisfied: bool
+    used: list
+    missing: str
+
+
+class Issue(NamedTuple):
+    term: str
+    code: str | None
+    why: str
+
+    def __str__(self):
+        return f"{self.term}: {self.code} {self.why}" if self.code else f"{self.term}: {self.why}"
+
+
 @dataclass
 class Result:
     id: str
@@ -170,6 +198,7 @@ class Checker:
         self.courses = {c["code"]: c for c in (index or {}).get("courses", [])}
         self.courses.update({c["code"]: c for c in dataset["courses"]})
         self.requirements = dataset["degree_requirements"]["requirements"]
+        self.tracks = list(dict.fromkeys(_track_names([r["check"] for r in self.requirements])))
 
     @classmethod
     def load(cls, path, index_path=None):
@@ -185,33 +214,30 @@ class Checker:
         m = re.match(r"[\d.]+", self.courses[code]["units"]) if code in self.courses else None
         return float(m.group()) if m else 0.0
 
-    # --- requirement evaluation. Each _eval returns (satisfied, courses used, what is missing).
-
     def _eval(self, node, done, used, track):
         if isinstance(node, str):
             code = norm(node)
-            return (True, [code], "") if code in done else (False, [], code)
+            return Eval(True, [code], "") if code in done else Eval(False, [], code)
         if "all" in node:
             parts = [self._eval(n, done, used, track) for n in node["all"]]
-            return (all(p[0] for p in parts), [c for p in parts for c in p[1]],
-                    ", ".join(p[2] for p in parts if not p[0]))
+            return Eval(all(p.satisfied for p in parts), [c for p in parts for c in p.used],
+                        ", ".join(p.missing for p in parts if not p.satisfied))
         if "any" in node:
             parts = [self._eval(n, done, used, track) for n in node["any"]]
-            best = next((p for p in parts if p[0]), None)
-            if best:
+            if best := next((p for p in parts if p.satisfied), None):
                 return best
             if len(parts) > 5:
-                return False, [], f"one of {len(parts)} listed options ({parts[0][2]}, {parts[1][2]}, ...)"
-            return False, [], "one of: " + " | ".join(p[2] for p in parts)
+                return Eval(False, [], f"one of {len(parts)} listed options ({parts[0].missing}, {parts[1].missing}, ...)")
+            return Eval(False, [], "one of: " + " | ".join(p.missing for p in parts))
         if "choose" in node:
             parts = [self._eval(n, done, used, track) for n in node["of"]]
-            ok = [p for p in parts if p[0]][: node["choose"]]
+            ok = [p for p in parts if p.satisfied][: node["choose"]]
             short = node["choose"] - len(ok)
-            return (short <= 0, [c for p in ok for c in p[1]],
-                    f"{short} more of the listed options" if short > 0 else "")
+            return Eval(short <= 0, [c for p in ok for c in p.used],
+                        f"{short} more of the listed options" if short > 0 else "")
         if "by_track" in node:
             if track not in node["by_track"]:
-                return False, [], f"track unknown (one of: {', '.join(node['by_track'])})"
+                return Eval(False, [], f"track unknown (one of: {', '.join(node['by_track'])})")
             return self._eval(node["by_track"][track], done, used, track)
         if "pick" in node:
             return self._pick([{"n": node["pick"], "from": node["from"], "exclude": node.get("exclude", [])}],
@@ -240,7 +266,7 @@ class Checker:
             have = sum(any_match(c, m["from"]) for c in chosen)
             if have < m["n"]:
                 missing.append(f"{m['n'] - have} more {m['label']}")
-        return not missing, chosen, "; ".join(missing)
+        return Eval(not missing, chosen, "; ".join(missing))
 
     @staticmethod
     def _assignments(pools, sizes, taken=frozenset()):
@@ -256,24 +282,21 @@ class Checker:
 
     def audit(self, done, track=None):
         """Evaluate every requirement on the student's track. Fixed requirements claim courses before elective picks."""
-        reqs = [r for r in self.requirements if not self._off_track(r["check"], track)]
+        checks = [(r, self._on_track(r["check"], track)) for r in self.requirements]
+        checks = [(r, check) for r, check in checks if check is not None]
         used, results = set(), {}
-        for r in sorted(reqs, key=lambda r: self._is_pick(r["check"], track)):
-            ok, codes, missing = self._eval(r["check"], done, used, track)
-            used |= set(codes)
-            results[r["id"]] = Result(r["id"], r["name"], ok, codes, missing)
-        return [results[r["id"]] for r in reqs]
+        for r, check in sorted(checks, key=lambda rc: _is_pick(rc[1])):
+            outcome = self._eval(check, done, used, track)
+            used |= set(outcome.used)
+            results[r["id"]] = Result(r["id"], r["name"], *outcome)
+        return [results[r["id"]] for r, _ in checks]
 
     @staticmethod
-    def _off_track(node, track):
-        """A track mapped to null in `by_track` has no such requirement."""
-        return isinstance(node, dict) and track in node.get("by_track", {}) and node["by_track"][track] is None
-
-    @staticmethod
-    def _is_pick(node, track):
-        if isinstance(node, dict) and "by_track" in node:
-            node = node["by_track"].get(track, {})
-        return isinstance(node, dict) and ("pick" in node or "pick_sets" in node)
+    def _on_track(check, track):
+        """The check that applies on `track`; None when `by_track` maps the track to null (no such requirement)."""
+        if isinstance(check, dict) and track in check.get("by_track", {}):
+            return check["by_track"][track]
+        return check
 
     def check_plan(self, history, plan, unavailable=None):
         """Check a {term: [codes]} plan that starts after everything in `history` (in-progress courses included)."""
@@ -290,29 +313,29 @@ class Checker:
             for code in codes:
                 if code not in self.courses:
                     rows.append(f"| {term} | {code} | ? | NOT IN CATALOG |")
-                    problems.append((term, code, "not in catalog"))
+                    problems.append(Issue(term, code, "not in catalog"))
                     continue
                 term_units += self.units_of(code)
                 met = prereq_met(self.courses[code].get("prerequisites", ""), done, codes)
                 notes = [{True: "prereqs met", False: "PREREQS NOT MET", None: "check prereqs by hand"}[met]]
                 if met is False:
-                    problems.append((term, code, "prerequisites not met"))
+                    problems.append(Issue(term, code, "prerequisites not met"))
                 if code in done and not self.courses[code].get("repeat_credit"):
                     notes.append("ALREADY TAKEN")
-                    problems.append((term, code, "already taken"))
+                    problems.append(Issue(term, code, "already taken"))
                 if code in (unavailable or {}).get(term, ()):
                     notes.append("NOT OFFERED THIS TERM")
-                    problems.append((term, code, "not offered"))
+                    problems.append(Issue(term, code, "not offered"))
                 offered = self.courses[code].get("offered") or []
                 if season in SEASONS and len(offered) >= MIN_OFFERINGS and not any(q.startswith(season) for q in offered):
                     notes.append(f"NOT OFFERED IN {season.upper()} RECENTLY")
-                    warnings.append((term, code, f"not offered in {season} recently"))
+                    warnings.append(Issue(term, code, f"not offered in {season} recently"))
                 rows.append(f"| {term} | {code} | {self.courses[code]['units']} | {', '.join(notes)} |")
             cap = ("over the 19-unit Pass Two cap" if term_units > PASS_TWO else
                    "needs Pass Two (over 17)" if term_units > PASS_ONE else
                    "below full-time (12)" if term_units < FULL_TIME else "ok")
             if term_units > PASS_TWO:
-                problems.append((term, None, "over unit cap"))
+                problems.append(Issue(term, None, "over unit cap"))
             rows.append(f"| **{term} total** | | **{term_units:g}** | {cap} |")
             if total is not None:
                 total += term_units

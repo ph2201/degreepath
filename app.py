@@ -38,7 +38,6 @@ def load():
     examples = [H.load_json(folder, f) for f in sorted(os.listdir(folder)) if f.endswith(".json") and f != "TEMPLATE.json"]
     return ({k: Checker(d, index) for k, d in datasets.items()},
             {k: H.system_prompt(d) for k, d in datasets.items()},
-            {k: tracks(d) for k, d in datasets.items()},
             {h["id"]: h for h in examples if h["major"] in datasets})
 
 
@@ -64,22 +63,6 @@ def require_password():
     if entered:
         st.error("That's not the password.")
     st.stop()
-
-
-def tracks(dataset):
-    found = []
-
-    def walk(node):
-        if isinstance(node, dict):
-            found.extend(k for k in node.get("by_track", {}) if k not in found)
-            for v in node.values():
-                walk(v)
-        elif isinstance(node, list):
-            for v in node:
-                walk(v)
-
-    walk([r["check"] for r in dataset["degree_requirements"]["requirements"]])
-    return found
 
 
 def quarter(label):
@@ -139,7 +122,7 @@ def load_example():
 
 
 st.set_page_config(page_title="DegreePath", layout="wide")
-CHECKERS, SYSTEMS, TRACKS, EXAMPLES = load()
+CHECKERS, SYSTEMS, EXAMPLES = load()
 load_keys()
 
 st.title("DegreePath")
@@ -149,7 +132,8 @@ require_password()
 
 with st.sidebar:
     major = st.selectbox("Major", list(MAJORS), format_func=MAJORS.get)
-    track = st.selectbox("Track", TRACKS[major], key=f"track_{major}") if TRACKS[major] else None
+    chk = CHECKERS[major]
+    track = st.selectbox("Track", chk.tracks, key=f"track_{major}") if chk.tracks else None
     model = st.selectbox("Model", list(MODELS), format_func=MODELS.get)
     st.selectbox("Or start from an example student", [""] + [i for i, h in EXAMPLES.items() if h["major"] == major],
                  key="example", on_change=load_example, help="Anonymous course histories collected for testing.")
@@ -163,7 +147,6 @@ notes = right.text_input("Anything the planner should know (optional)",
                          placeholder="e.g. studying abroad in Spring 2027; want to graduate by Spring 2028")
 
 terms, bad = parse_record(st.session_state.get("record", ""))
-chk = CHECKERS[major]
 if bad:
     st.warning("Couldn't read these lines (each needs a quarter, a colon, then the courses): " + "; ".join(bad))
 first = next((t["term"] for t in terms if quarter(t["term"])), "")
@@ -209,13 +192,13 @@ if (r := st.session_state.get("result")) and r["major"] == major:
             st.warning("The reply had no plan in the expected format, so it couldn't be checked.")
         else:
             report = CHECKERS[r["major"]].check_plan(r["hist"], plan)
-            for term, code, why in report.problems:
-                st.error(f"{term}: {code or ''} {why}".replace("  ", " "))
+            for problem in report.problems:
+                st.error(str(problem))
             if not report.problems:
                 st.success("No rule problems: every course is in the catalog, prerequisites are met, nothing is"
                            " repeated, and no quarter is over the 19-unit cap.")
-            for term, code, why in report.warnings:
-                st.warning(f"{term}: {code} {why}. Check the registrar's schedule.")
+            for warning in report.warnings:
+                st.warning(f"{warning}. Check the registrar's schedule.")
             st.markdown(report.markdown())
         u = r["usage"]
         st.caption(f"{MODELS[r['model']]} took {u['seconds']:.0f}s and cost about ${H.cost(r['model'], u):.3f}.")
