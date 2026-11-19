@@ -255,14 +255,19 @@ class Checker:
                 yield [list(group)] + rest
 
     def audit(self, done, track=None):
-        """Evaluate every requirement. Fixed requirements claim courses before elective picks."""
+        """Evaluate every requirement on the student's track. Fixed requirements claim courses before elective picks."""
+        reqs = [r for r in self.requirements if not self._off_track(r["check"], track)]
         used, results = set(), {}
-        ordered = sorted(self.requirements, key=lambda r: self._is_pick(r["check"], track))
-        for r in ordered:
+        for r in sorted(reqs, key=lambda r: self._is_pick(r["check"], track)):
             ok, codes, missing = self._eval(r["check"], done, used, track)
             used |= set(codes)
             results[r["id"]] = Result(r["id"], r["name"], ok, codes, missing)
-        return [results[r["id"]] for r in self.requirements]
+        return [results[r["id"]] for r in reqs]
+
+    @staticmethod
+    def _off_track(node, track):
+        """A track mapped to null in `by_track` has no such requirement."""
+        return isinstance(node, dict) and track in node.get("by_track", {}) and node["by_track"][track] is None
 
     @staticmethod
     def _is_pick(node, track):
