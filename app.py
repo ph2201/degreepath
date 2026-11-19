@@ -4,8 +4,10 @@
     .venv/bin/streamlit run app.py
 
 The prompt and model calls are the ones in eval/harness.py, so the app runs the setup we evaluated. Keys come from
-ANTHROPIC_API_KEY and GEMINI_API_KEY in .env or in Streamlit secrets.
+ANTHROPIC_API_KEY and GEMINI_API_KEY in .env or in Streamlit secrets. Setting APP_PASSWORD there makes visitors enter
+that shared password before they can use the app.
 """
+import hmac
 import os
 import re
 import sys
@@ -42,11 +44,25 @@ def load():
 def load_keys():
     H.load_env()
     try:
-        for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY"):
+        for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "APP_PASSWORD"):
             if k in st.secrets:
                 os.environ.setdefault(k, st.secrets[k])
     except FileNotFoundError:
         pass
+
+
+def require_password():
+    """Stop the page until the visitor enters APP_PASSWORD, if one is set."""
+    password = os.environ.get("APP_PASSWORD")
+    if not password or st.session_state.get("unlocked"):
+        return
+    entered = st.text_input("Password", type="password", help="Ask the DegreePath team for it.")
+    if entered and hmac.compare_digest(entered.encode(), password.encode()):
+        st.session_state.unlocked = True
+        st.rerun()
+    if entered:
+        st.error("That's not the password.")
+    st.stop()
 
 
 def tracks(dataset):
@@ -128,6 +144,7 @@ load_keys()
 st.title("DegreePath")
 st.caption("Plans your next UC Davis quarters from the 2026-27 catalog, then checks the plan against the catalog's rules."
            " A planning aid, not an official degree audit: confirm your plan with an advisor.")
+require_password()
 
 with st.sidebar:
     major = st.selectbox("Major", list(MAJORS), format_func=MAJORS.get)

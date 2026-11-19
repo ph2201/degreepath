@@ -13,6 +13,8 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 It needs `ANTHROPIC_API_KEY` (or `GEMINI_API_KEY`) in `.env`. `--server.address localhost` keeps the app off the local network, so nobody else can spend the key.
 
+The deployed copy runs on Streamlit Community Cloud from this repo. Its keys live in the app's Secrets settings (the same names as in `.env`, written as TOML), never in the repo. The Secrets also set `APP_PASSWORD`, a shared password visitors enter before they can use the app; ask Philip for it. Ryan's Anthropic key has a spend limit.
+
 ## Assignment 1: LLM-based academic planning assistant
 
 [assignments/assignment1/assignment1.ipynb](assignments/assignment1/assignment1.ipynb) tests how well an LLM can read the UC Davis Computer Science B.S. requirements, answer course questions, and build a personalized two-quarter schedule when it may only use data we give it. It uses Gemini 3 Flash (`gemini-3-flash-preview`) and has four parts: model setup, the catalog dataset and system prompt, five test questions (three project-relevant questions, a personal schedule, and a curveball), and an evaluation. A small rule-based checker re-verifies every schedule the model proposes.
