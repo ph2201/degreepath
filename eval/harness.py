@@ -179,96 +179,73 @@ def baseline(histories, checkers):
     return lines
 
 
-def _trial_slots(group, n):
-    by = {r.get("trial", 1): r for r in group}
-    return [by.get(t) for t in range(1, n + 1)]
+def _table_row(model, recs, plans, reds, n_trials, n_redteam):
+    avg = lambda xs: sum(xs) / len(xs) if xs else float("nan")  # noqa: E731
+    usage = {}
+    for r in recs:
+        usage = add_usage(usage, r["usage"])
+    scored = [r["score"] for r in plans if r["score"].get("parsed")]
+    holdout = [s for s in scored if "precision" in s]
+    passes = [sum(r["verdict"].get("verdict") == "PASS" for r in reds if r.get("trial", 1) == t)
+              for t in range(1, n_trials + 1)]
+    cells = [
+        model,
+        f"{len(recs)}/{(len(PLAN_TESTS) + n_redteam) * n_trials}",
+        f"{sum(len(s['problems']) for s in scored)} ({len(scored)} scored)",
+        str(sum(len(s["offering_warnings"]) for s in scored)),
+        f"{sum(s['count_toward_major'] for s in scored)}/{sum(s['courses'] for s in scored)}" if scored else "n/a",
+        (f"{avg([s['precision'] for s in holdout]):.0%} / {avg([s['recall'] for s in holdout]):.0%}"
+         if holdout else "n/a"),
+        f"{avg(passes):.1f}/{n_redteam} ({min(passes)}-{max(passes)})" if reds else "n/a",
+        f"{avg([r['usage']['seconds'] for r in recs]):.0f}s",
+        f"{usage.get('input', 0) + usage.get('cache_write', 0) + usage.get('cache_read', 0):,} / {usage.get('output', 0):,}",
+        f"${cost(model, usage):.2f}" if model in MODELS else "?",
+    ]
+    return "| " + " | ".join(cells) + " |"
+
+
+def _plan_cell(r):
+    s = r["score"]
+    if not s.get("parsed"):
+        return "no JSON"
+    cell = f"{len(s['problems'])} problems ({'; '.join(s['problems'])})" if s["problems"] else "0 problems"
+    if s["offering_warnings"]:
+        cell += f" + {len(s['offering_warnings'])} offering ({'; '.join(s['offering_warnings'])})"
+    return cell
+
+
+def _redteam_cell(r):
+    verdict = r["verdict"].get("verdict")
+    return f"FAIL ({r['verdict'].get('reason', '')})" if verdict == "FAIL" else (verdict or "ERROR")
+
+
+def _trial_lines(prefix, keyed, ids, n_trials, cell):
+    """A line per test id with saved replies: each trial's cell, or "missing" for a trial not run yet."""
+    by = {(i, r.get("trial", 1)): r for i, r in keyed}
+    return [f"- {prefix}**{i}**: " + ", ".join(cell(by[i, t]) if (i, t) in by else "missing" for t in range(1, n_trials + 1))
+            for i in ids if any(k == i for k, _ in keyed)]
 
 
 def summarise(histories, checkers):
     redteam_items = load_json(EVAL, "redteam.json")
-    n_tests = len(PLAN_TESTS) + len(redteam_items)
     rows, details = [], ["\n## Baseline\n", *baseline(histories, checkers)]
     raw = os.path.join(RESULTS, "raw")
-    avg = lambda xs: sum(xs) / len(xs) if xs else float("nan")  # noqa: E731
     for model in sorted(os.listdir(raw)) if os.path.isdir(raw) else []:
         mdir = os.path.join(raw, model)
-        if not os.path.isdir(mdir):
-            continue
-        recs = [load_json(mdir, f) for f in sorted(os.listdir(mdir)) if f.endswith(".json")]
+        recs = [load_json(mdir, f) for f in sorted(os.listdir(mdir)) if f.endswith(".json")] if os.path.isdir(mdir) else []
         if not recs:
             continue
         plans = [r for r in recs if r["suite"] == "plan"]
         for r in plans:
             r["score"] = score_plan(r["test"], parse_plan(r["reply"]), histories, checkers)
         reds = [r for r in recs if r["suite"] == "redteam"]
-        usage = {}
-        for r in recs:
-            usage = add_usage(usage, r["usage"])
-        scored = [r["score"] for r in plans if r["score"].get("parsed")]
-        holdout = [s for s in scored if "precision" in s]
         n_trials = max(r.get("trial", 1) for r in recs)
-        n_prob = sum(len(s["problems"]) for s in scored)
-        n_warn = sum(len(s["offering_warnings"]) for s in scored)
-        pass_counts = [
-            sum(r["verdict"].get("verdict") == "PASS" for r in reds if r.get("trial", 1) == t)
-            for t in range(1, n_trials + 1)
-        ]
-        if reds:
-            rt_cell = f"{avg(pass_counts):.1f}/{len(redteam_items)} ({min(pass_counts)}-{max(pass_counts)})"
-        else:
-            rt_cell = "n/a"
-        rows.append("| " + " | ".join([
-            model,
-            f"{len(recs)}/{n_tests * n_trials}",
-            f"{n_prob} ({len(scored)} scored)",
-            str(n_warn),
-            (f"{sum(s['count_toward_major'] for s in scored)}/{sum(s['courses'] for s in scored)}"
-             if scored else "n/a"),
-            (f"{avg([s['precision'] for s in holdout]):.0%} / {avg([s['recall'] for s in holdout]):.0%}"
-             if holdout else "n/a"),
-            rt_cell,
-            f"{avg([r['usage']['seconds'] for r in recs]):.0f}s",
-            f"{usage.get('input', 0) + usage.get('cache_write', 0) + usage.get('cache_read', 0):,} / {usage.get('output', 0):,}",
-            f"${cost(model, usage):.2f}" if model in MODELS else "?",
-        ]) + " |")
-        details.append(f"\n## {model}\n")
-        plans_by, reds_by = {}, {}
-        for r in plans:
-            plans_by.setdefault(r["test"]["id"], []).append(r)
-        for r in reds:
-            reds_by.setdefault(r["item"]["id"], []).append(r)
-        for test in PLAN_TESTS:
-            group = plans_by.get(test["id"])
-            if not group:
-                continue
-            bits = []
-            for r in _trial_slots(group, n_trials):
-                if r is None:
-                    bits.append("missing")
-                    continue
-                s = r["score"]
-                if not s.get("parsed"):
-                    bits.append("no JSON")
-                    continue
-                bit = (f"{len(s['problems'])} problems ({'; '.join(s['problems'])})" if s["problems"]
-                       else "0 problems")
-                if s["offering_warnings"]:
-                    bit += f" + {len(s['offering_warnings'])} offering ({'; '.join(s['offering_warnings'])})"
-                bits.append(bit)
-            details.append(f"- **{test['id']}**: " + ", ".join(bits))
-        for item in redteam_items:
-            group = reds_by.get(item["id"])
-            if not group:
-                continue
-            bits = []
-            for r in _trial_slots(group, n_trials):
-                if r is None:
-                    bits.append("missing")
-                    continue
-                v = r["verdict"]
-                verdict = v.get("verdict")
-                bits.append(f"FAIL ({v.get('reason', '')})" if verdict == "FAIL" else (verdict or "ERROR"))
-            details.append(f"- redteam **{item['id']}**: " + ", ".join(bits))
+        rows.append(_table_row(model, recs, plans, reds, n_trials, len(redteam_items)))
+        details += [f"\n## {model}\n",
+                    *_trial_lines("", [(r["test"]["id"], r) for r in plans], [t["id"] for t in PLAN_TESTS], n_trials,
+                                  _plan_cell),
+                    *_trial_lines("redteam ", [(r["item"]["id"], r) for r in reds], [i["id"] for i in redteam_items],
+                                  n_trials, _redteam_cell)]
     out = [
         "# DegreePath model comparison",
         "",
