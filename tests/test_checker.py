@@ -1,4 +1,4 @@
-"""Tests for checker.prereq_met and Checker.check_plan.
+"""Tests for checker.prereq_met, Checker.check_plan, and the Data Science dataset's requirement audit.
 
 Expected values come from reading the 2026-27 catalog strings, not from running the parser.
 """
@@ -177,6 +177,48 @@ class TestOfferingWarnings(unittest.TestCase):
     def test_no_offering_data_is_not_warned(self):
         report = _offering_checker(None).check_plan(_history(), {"Spring 2027": ["ECS 164"]})
         self.assertEqual(report.warnings, [])
+
+
+DS_TRACK = "Data Science B.S."
+STA_TRACK = "Statistics B.S. (Statistical Data Science track)"
+DS_COMPLETE = {"MAT 021A", "MAT 021B", "MAT 021C", "MAT 022A", "ECS 017", "ECS 032A", "ECS 032B", "STA 035A",
+               "STA 035B", "STA 035C", "STS 101", "STA 108", "STA 141A", "STA 131A", "ECS 116", "ECS 117", "ECS 119",
+               "STA 142A", "MAT 167", "MAT 168", "STA 104", "STA 137", "STA 141B", "UWP 001", "UWP 102B"}
+STA_COMPLETE = {"MAT 021A", "MAT 021B", "MAT 021C", "MAT 021D", "MAT 022A", "ECS 032A", "STA 032", "STA 106",
+                "STA 108", "STA 131A", "STA 131B", "STA 135", "STA 141A", "STA 141B", "STA 141C", "STA 160",
+                "STA 142A", "MAT 167", "STA 137", "STA 142B", "UWP 001", "UWP 102B"}
+
+
+class TestDataScienceAudit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.chk = Checker.load(ROOT / "data/ucd_ds_bs_2026-27.json", ROOT / "data/ucd_course_index_2026-27.json")
+
+    def missing(self, done, track):
+        return {r.id for r in self.chk.audit(done, track) if not r.satisfied}
+
+    def test_complete_data_science_record(self):
+        self.assertEqual(self.missing(DS_COMPLETE, DS_TRACK), set())
+
+    def test_complete_statistics_record(self):
+        self.assertEqual(self.missing(STA_COMPLETE, STA_TRACK), set())
+
+    def test_domain_emphasis_must_be_one_discipline(self):
+        done = DS_COMPLETE - {"STA 137", "STA 141B"} | {"MAT 128A", "ECS 170"}
+        self.assertEqual(self.missing(done, DS_TRACK), {"REQ-11"})
+
+    def test_core_course_does_not_count_toward_domain_emphasis(self):
+        done = DS_COMPLETE - {"STA 104", "STA 137", "STA 141B"} | {"MAT 128A", "MAT 135B"}
+        self.assertEqual(self.missing(done, DS_TRACK), {"REQ-11"})
+
+    def test_machine_learning_course_is_not_also_an_advanced_elective(self):
+        self.assertEqual(self.missing(STA_COMPLETE - {"STA 142B"}, STA_TRACK), {"REQ-12"})
+
+    def test_other_tracks_requirements_are_left_out(self):
+        listed = lambda track: {r.id for r in self.chk.audit(set(), track)}  # noqa: E731
+        self.assertTrue({"REQ-2", "REQ-12"}.isdisjoint(listed(DS_TRACK)))
+        self.assertTrue({"REQ-6", "REQ-8", "REQ-11"}.isdisjoint(listed(STA_TRACK)))
+        self.assertIn("REQ-11", listed(DS_TRACK))
 
 
 if __name__ == "__main__":

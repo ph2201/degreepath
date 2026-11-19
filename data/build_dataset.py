@@ -3,7 +3,7 @@
 Course data is scraped from catalog.ucdavis.edu; degree requirements and policies are
 transcribed from the catalog pages listed in each major's sources. Each course's recent
 offering history (`offered`) comes from Cattlelog's course API.
-Run: python3 build_dataset.py [cs] [npb]   (no arguments builds every major)
+Run: python3 build_dataset.py [cs] [npb] [ds] [index]   (no arguments builds everything)
 
 Each requirement has a human-readable `rule` and a machine-readable `check` that
 checker.py evaluates. A check is one of:
@@ -15,7 +15,8 @@ checker.py evaluates. A check is one of:
                                      n distinct courses matching the patterns ("MAT 100-189" is a range),
                                      none already used by another requirement
   {"pick_sets": [{"n", "from"}, ...], "min": [...]}   several picks that share one `min` constraint
-  {"by_track": {"Track name": check, ...}}            depends on the student's track
+  {"by_track": {"Track name": check, ...}}            depends on the student's track; null means the
+                                                      requirement doesn't apply to that track
 """
 import html
 import json
@@ -394,7 +395,200 @@ NPB = {
     "policies": NPB_POLICIES,
 }
 
-MAJORS = {"cs": CS, "npb": NPB}
+# ---------------------------------------------------------------- Data Science, B.S. and Statistics, B.S. (Statistical Data Science track)
+
+DS_TRACK = "Data Science B.S."
+STA_TRACK = "Statistics B.S. (Statistical Data Science track)"
+NOT_ON_TRACK = None
+
+
+def ds_only(check):
+    return {"by_track": {DS_TRACK: check, STA_TRACK: NOT_ON_TRACK}}
+
+
+def sta_only(check):
+    return {"by_track": {DS_TRACK: NOT_ON_TRACK, STA_TRACK: check}}
+
+
+DS_DOMAIN = {
+    "Statistics": ["STA 104", "STA 131B", "STA 131C", "STA 135", "STA 137", "STA 138", "STA 141B", "STA 141C",
+                   "STA 142A", "STA 142B", "STA 144", "STA 145", "STA 160"],
+    "Mathematics": ["MAT 118A", "MAT 118B", "MAT 118C", "MAT 119A", "MAT 119B", "MAT 127A", "MAT 127B", "MAT 127C",
+                    "MAT 128A", "MAT 128B", "MAT 128C", "MAT 129", "MAT 133", "MAT 135B", "MAT 165", "MAT 167",
+                    "MAT 170"],
+    "Computer Science": ["ECS 113", "ECS 115", "ECS 120", "ECS 124", "ECS 129", "ECS 130", "ECS 140A", "ECS 140B",
+                         "ECS 145", "ECS 152A", "ECS 152B", "ECS 152C", "ECS 161", "ECS 162", "ECS 163", "ECS 170",
+                         "ECS 172", "ECS 173", "ECS 174"],
+    "Electrical Engineering": ["EEC 112", "EEC 132A", "EEC 132B", "EEC 132C", "EEC 135", "EEC 150", "EEC 151",
+                               "EEC 152", "EEC 160", "EEC 161", "EEC 165", "EEC 170", "EEC 171", "EEC 173A",
+                               "EEC 173B", "EEC 174AY", "EEC 174BY", "EEC 180", "EEC 181A", "EEC 181B"],
+    "Civil Engineering": ["ECI 114", "ECI 119", "ECI 131", "ECI 153", "ECI 165"],
+    "Biomedical Engineering": ["BIM 108", "BIM 117", "BIM 125", "BIM 142", "BIM 144", "BIM 154", "BIM 171"],
+    "Applied Biological Systems Technology": ["ABT 150", "ABT 181N", "ABT 182"],
+}
+STA_ELECTIVES = ["STA 104", "STA 137", "STA 138", "STA 142A", "STA 142B", "STA 144", "STA 145", "MAT 128A", "MAT 170",
+                 "ECS 119", "ECS 122A", "ECS 117", "ECS 158", "ECS 163", "ECS 165A", "ECS 116"]
+LS_LOWER_COMPOSITION = ["UWP 001", "UWP 001V", "UWP 001Y", "ENL 003", "COM 001", "COM 002", "COM 003", "COM 004",
+                        "NAS 005"]
+
+DS_REQUIREMENTS = [
+    {"id": "REQ-1", "section": "Preparatory Subject Matter", "name": "Calculus",
+     "rule": "Complete all (the Statistics track also needs MAT 021D, see REQ-2)",
+     "courses": ["MAT 021A", "MAT 021B", "MAT 021C"], "units": "12",
+     "check": series("MAT 021A", "MAT 021B", "MAT 021C")},
+    {"id": "REQ-2", "section": "Preparatory Subject Matter", "name": "Vector Analysis (Statistics track only)",
+     "rule": "Statistics track: complete MAT 021D. Not required for the Data Science B.S.",
+     "courses": ["MAT 021D"], "units": "0-4", "check": sta_only("MAT 021D")},
+    {"id": "REQ-3", "section": "Preparatory Subject Matter", "name": "Linear Algebra",
+     "rule": "Choose one", "courses": ["MAT 022A", "MAT 067", "MAT 027A", "BIS 027A"], "units": "4",
+     "check": {"any": ["MAT 022A", "MAT 067", "MAT 027A", "BIS 027A"]}},
+    {"id": "REQ-4", "section": "Preparatory Subject Matter", "name": "Computer Science",
+     "rule": ("Data Science B.S.: ECS 017 (preferred) or ECS 020; ECS 032A (preferred) or ECS 036A; ECS 032B "
+              "(preferred) or ECS 036C. ECS 020, ECS 036A and ECS 036C are not usually available to Data Science "
+              "majors, who should plan to take ECS 017, ECS 032A and ECS 032B. Statistics track: ECS 032A, ECS 032AV "
+              "or ECS 036A; more Python, e.g. ECS 032B, is strongly recommended"),
+     "courses": ["ECS 017", "ECS 020", "ECS 032A", "ECS 032AV", "ECS 036A", "ECS 032B", "ECS 036C"], "units": "4-12",
+     "check": {"by_track": {
+         DS_TRACK: {"all": [{"any": ["ECS 017", "ECS 020"]}, {"any": ["ECS 032A", "ECS 036A"]},
+                            {"any": ["ECS 032B", "ECS 036C"]}]},
+         STA_TRACK: {"any": ["ECS 032A", "ECS 032AV", "ECS 036A"]}}}},
+    {"id": "REQ-5", "section": "Preparatory Subject Matter", "name": "Lower Division Statistics",
+     "rule": ("Data Science B.S.: STA 035A, STA 035B and STA 035C. Statistics track: choose one of STA 013 (or "
+              "STA 013V or STA 013Y; not recommended), STA 032, STA 035A and STA 035B, or STA 100"),
+     "courses": ["STA 035A", "STA 035B", "STA 035C", "STA 013", "STA 013V", "STA 013Y", "STA 032", "STA 100"],
+     "units": "4-12",
+     "check": {"by_track": {
+         DS_TRACK: series("STA 035A", "STA 035B", "STA 035C"),
+         STA_TRACK: {"any": ["STA 013", "STA 013V", "STA 013Y", "STA 032", series("STA 035A", "STA 035B"),
+                             "STA 100"]}}}},
+    {"id": "REQ-6", "section": "Depth Subject Matter", "name": "Data & Society (Data Science B.S. only)",
+     "rule": "Data Science B.S.: STS 101 or STS 101V. Not required for the Statistics track",
+     "courses": ["STS 101", "STS 101V"], "units": "0-4", "check": ds_only({"any": ["STS 101", "STS 101V"]})},
+    {"id": "REQ-7", "section": "Depth Subject Matter", "name": "Statistics Core",
+     "rule": ("Data Science B.S.: STA 108, STA 141A, and MAT 135A or STA 131A. Statistics track: STA 106, STA 108, "
+              "STA 131A or STA 130A, STA 131B or STA 130B, STA 135, STA 141A, STA 141B, STA 141C and STA 160"),
+     "courses": ["STA 106", "STA 108", "STA 130A", "STA 130B", "STA 131A", "STA 131B", "STA 135", "STA 141A",
+                 "STA 141B", "STA 141C", "STA 160", "MAT 135A"], "units": "12-36",
+     "check": {"by_track": {
+         DS_TRACK: {"all": ["STA 108", "STA 141A", {"any": ["MAT 135A", "STA 131A"]}]},
+         STA_TRACK: {"all": ["STA 106", "STA 108", {"any": ["STA 131A", "STA 130A"]},
+                             {"any": ["STA 131B", "STA 130B"]}, "STA 135", "STA 141A", "STA 141B", "STA 141C",
+                             "STA 160"]}}}},
+    {"id": "REQ-8", "section": "Depth Subject Matter", "name": "Computer Science Core (Data Science B.S. only)",
+     "rule": "Data Science B.S.: complete ECS 116, ECS 117 and ECS 119. Not required for the Statistics track",
+     "courses": ["ECS 116", "ECS 117", "ECS 119"], "units": "0-12",
+     "check": ds_only(series("ECS 116", "ECS 117", "ECS 119"))},
+    {"id": "REQ-9", "section": "Depth Subject Matter", "name": "Machine Learning",
+     "rule": ("Choose one. Data Science B.S.: ECS 111, MAT 170, STA 142A or STA 142B. Statistics track: STA 142A, "
+              "STA 142B, ECS 111 or ECS 171"),
+     "courses": ["ECS 111", "ECS 171", "MAT 170", "STA 142A", "STA 142B"], "units": "4",
+     "check": {"by_track": {DS_TRACK: {"any": ["ECS 111", "MAT 170", "STA 142A", "STA 142B"]},
+                            STA_TRACK: {"any": ["STA 142A", "STA 142B", "ECS 111", "ECS 171"]}}}},
+    {"id": "REQ-10", "section": "Depth Subject Matter", "name": "Mathematics",
+     "rule": ("Data Science B.S.: MAT 167, MAT 167V or ECS 130, and MAT 168 or MAT 168V. Statistics track: choose "
+              "one of MAT 167, MAT 167V, MAT 168 or MAT 168V"),
+     "courses": ["MAT 167", "MAT 167V", "ECS 130", "MAT 168", "MAT 168V"], "units": "4-8",
+     "check": {"by_track": {
+         DS_TRACK: {"all": [{"any": ["MAT 167", "MAT 167V", "ECS 130"]}, {"any": ["MAT 168", "MAT 168V"]}]},
+         STA_TRACK: {"any": ["MAT 167", "MAT 167V", "MAT 168", "MAT 168V"]}}}},
+    {"id": "REQ-11", "section": "Depth Subject Matter", "name": "Domain Emphasis (Data Science B.S. only)",
+     "rule": ("Data Science B.S.: three courses from ONE discipline on the department's pre-approved list. A course "
+              "used for a core requirement cannot count. Other courses need the Data Science Faculty Advisor's "
+              "approval. Many non-STA courses have Pass One registration restrictions and prerequisites beyond the "
+              "major. Not required for the Statistics track"),
+     "courses": [f"{d}: {', '.join(cs)}" for d, cs in DS_DOMAIN.items()], "units": "0-12",
+     "check": ds_only({"any": [{"pick_sets": [{"n": 3, "from": cs, "label": f"{d} domain elective"}]}
+                               for d, cs in DS_DOMAIN.items()]})},
+    {"id": "REQ-12", "section": "Depth Subject Matter", "name": "Advanced Electives (Statistics track only)",
+     "rule": ("Statistics track: choose two. ECS 122A or ECS 117 counts as one choice, as does ECS 165A or ECS 116. "
+              "With advisor approval, one of STA 194HA, STA 194HB or STA 199 (taken for four units) may be used. A "
+              "course used for a core requirement cannot count. Not required for the Data Science B.S."),
+     "courses": STA_ELECTIVES, "units": "0-8", "check": sta_only({"pick": 2, "from": STA_ELECTIVES})},
+    {"id": "REQ-13", "section": "College requirement", "name": "English Composition (College of Letters & Science)",
+     "rule": ("Two courses with C- (or P) or better: one of UWP 001 (or 001V, 001Y), ENL 003, COM 001-004 or NAS 005; "
+              "and, after completing 84 units, one of UWP 101, the UWP 102 series or the UWP 104 series, or four "
+              "units of approved upper division Writing Experience courses. Either course can be replaced by passing "
+              "the matching exam"),
+     "courses": LS_LOWER_COMPOSITION + UWP_UPPER, "units": "8",
+     "check": {"all": [{"any": LS_LOWER_COMPOSITION}, {"any": UWP_UPPER}]}},
+]
+
+DS_POLICIES = [
+    POL_UNITS,
+    {"source": "letters_science", "title": "Unit requirements (College of Letters & Science)",
+     "text": "A minimum of 180 units is required for the bachelor's degree. 64 units must be earned in upper division "
+             "courses. You are expected to fulfill all degree requirements within the 180- to 225-unit range. A hold "
+             "is placed on a student's record at 200 total units, requiring an academic plan that shows the degree "
+             "can be completed within the 225-unit cap."},
+    {"source": "letters_science", "title": "Passed/Not Passed limit (College of Letters & Science)",
+     "text": "Excluding courses graded P/NP only, the units graded P that may be accepted towards a degree in the "
+             "College of Letters & Science are limited to one fourth of the units completed in residence at UC "
+             "Davis. The Academic Senate limits all courses graded P to one third of the units completed at UC Davis."},
+    {"source": "letters_science", "title": "Nonstandard course limits (College of Letters & Science)",
+     "text": "Internship courses (092, 192): 12 units maximum. Nonstandard courses (092, 097T, 097TC, 099, 192, 194H, "
+             "197T, 197TC, 199 and similar): 30 units maximum or one sixth of the units taken at UC Davis, whichever "
+             "is smaller. Special study courses (099, 194H, 199): 5 units maximum in any one quarter. Tutoring "
+             "courses (097T, 097TC, 197T, 197TC): 10 units maximum. No more than 6 internship units count toward "
+             "major requirements, and 097T, 097TC, 197T and 197TC courses do not count toward the major."},
+    {"source": "letters_science", "title": "College residence (College of Letters & Science)",
+     "text": "While registered in the College of Letters & Science, a minimum of 27 upper division units, including "
+             "18 upper division units in the major, must be completed on the Davis campus."},
+    POL_RESIDENCE,
+    {"source": "letters_science", "title": "Scholarship (College of Letters & Science and the major)",
+     "text": "Minimum 2.000 GPA for all courses counted toward the major and for all upper division courses used to "
+             "satisfy major requirements; only UC Davis grades count. Courses graded D or F may be repeated; "
+             "repeating a course more than once needs approval from the Dean's office."},
+    POL_FULL_TIME,
+    POL_PASS_TIMES,
+]
+
+DS = {
+    "out": "ucd_ds_bs_2026-27.json",
+    "title": ("UC Davis Data Science, B.S. and Statistics, B.S. (Statistical Data Science track) (College of Letters "
+              "& Science) - academic requirements dataset"),
+    "sources": {
+        "major": f"{BASE}/departments-programs-degrees/statistics/data-science-bs/",
+        "statistics_major": f"{BASE}/departments-programs-degrees/statistics/statistics-bs/",
+        "domain_emphasis": "https://statistics.ucdavis.edu/undergrad/data-science/bs-foundations-track/electives",
+        "units": UNIVERSITY_SOURCES["units"],
+        "residence": UNIVERSITY_SOURCES["residence"],
+        "letters_science": f"{BASE}/undergraduate-education/college-degree-requirements/letters-science/",
+        "course_load": UNIVERSITY_SOURCES["course_load"],
+        "pass_times": UNIVERSITY_SOURCES["pass_times"],
+        "courses": COURSES_URL,
+    },
+    "coverage": (
+        "This dataset combines two closely related degrees as tracks: the Data Science B.S. and the Statistics B.S. "
+        "Statistical Data Science track. It contains their 2026-27 catalog requirements, the Data Science domain "
+        "emphasis list from the Department of Statistics website, selected university and College of Letters & "
+        "Science policies, and catalog entries for undergraduate STA courses plus every course named in the "
+        "requirements and the college English composition list. " + NOT_COVERED
+    ),
+    "subjects": ["sta", "mat", "ecs", "sts", "bis", "uwp", "com", "enl", "nas", "abt", "bim", "eci", "eec"],
+    "extra_courses": {},
+    "referenced": sorted({c for r in DS_REQUIREMENTS for c in r["courses"] if ":" not in c}
+                         | {c for cs in DS_DOMAIN.values() for c in cs}),
+    "whole_subjects": {"STA": (0, 199)},
+    "uwp_numbers": (1, 101, 102, 104),
+    "degree": "Data Science, Bachelor of Science, or Statistics, Bachelor of Science (Statistical Data Science track)",
+    "college": "College of Letters & Science",
+    "minimum_major_units": "92 for the Data Science B.S.; 80 for the Statistics B.S. Statistical Data Science track",
+    "notes": [
+        "The major requirements are in addition to meeting University Degree Requirements & College "
+        "Degree Requirements, unless otherwise noted.",
+        f"Students follow one of two tracks: \"{DS_TRACK}\" or \"{STA_TRACK}\". The track decides most "
+        "requirements; requirements marked as one track only don't apply to the other.",
+        "Data Science B.S. subtotals: Preparatory Subject Matter 40 units; Depth Subject Matter 52 units; Total 92 "
+        "units. Statistics track subtotals: Preparatory 28-32 units; Depth 52 units; Total 80-84 units.",
+        "Major GPA: minimum 2.000 in UC Davis courses used in the major, and in upper division UC Davis courses used "
+        "in the major.",
+        "College of Letters & Science Area (breadth) requirements are not covered.",
+    ],
+    "requirements": DS_REQUIREMENTS,
+    "policies": DS_POLICIES,
+}
+
+MAJORS = {"cs": CS, "npb": NPB, "ds": DS}
 
 FIELDS = {
     "Learning Activities": "learning_activities", "Enrollment Restriction(s)": "enrollment_restrictions",

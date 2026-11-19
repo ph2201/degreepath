@@ -1,0 +1,3607 @@
+{
+ "meta": {
+  "title": "UC Davis Data Science, B.S. and Statistics, B.S. (Statistical Data Science track) (College of Letters & Science) - academic requirements dataset",
+  "catalog_year": "2026-2027",
+  "retrieved": "2026-11-18",
+  "sources": {
+   "major": "https://catalog.ucdavis.edu/departments-programs-degrees/statistics/data-science-bs/",
+   "statistics_major": "https://catalog.ucdavis.edu/departments-programs-degrees/statistics/statistics-bs/",
+   "domain_emphasis": "https://statistics.ucdavis.edu/undergrad/data-science/bs-foundations-track/electives",
+   "units": "https://catalog.ucdavis.edu/undergraduate-education/university-degree-requirements/unit-requirements-limitations/",
+   "residence": "https://catalog.ucdavis.edu/undergraduate-education/university-degree-requirements/senior-residence-requirements/",
+   "letters_science": "https://catalog.ucdavis.edu/undergraduate-education/college-degree-requirements/letters-science/",
+   "course_load": "https://catalog.ucdavis.edu/academic-information-policies-regulations/registration-course-load/",
+   "pass_times": "https://catalog.ucdavis.edu/academic-information-policies-regulations/registration-course-load/registration-pass-times/",
+   "courses": "https://catalog.ucdavis.edu/courses-subject-code/<subject>/"
+  },
+  "coverage": "This dataset combines two closely related degrees as tracks: the Data Science B.S. and the Statistics B.S. Statistical Data Science track. It contains their 2026-27 catalog requirements, the Data Science domain emphasis list from the Department of Statistics website, selected university and College of Letters & Science policies, and catalog entries for undergraduate STA courses plus every course named in the requirements and the college English composition list. A course's `offered` field lists up to the five most recent quarters it was taught, from the Cattlelog course site (daviscattlelog.com), whose records start in Fall 2022 and skip Spring 2026 and Fall 2026. A season missing from that list means the course has not been taught in that season recently, not that it never will be; the official schedule for a quarter is the registrar's Class Search. It does NOT contain: the official schedule of future quarters, instructors, meeting times, seat or waitlist availability, General Education (GE) requirement details, a student's official degree audit, or decisions on transfer-credit petitions or course substitutions."
+ },
+ "degree_requirements": {
+  "degree": "Data Science, Bachelor of Science, or Statistics, Bachelor of Science (Statistical Data Science track)",
+  "college": "College of Letters & Science",
+  "minimum_major_units": "92 for the Data Science B.S.; 80 for the Statistics B.S. Statistical Data Science track",
+  "notes": [
+   "The major requirements are in addition to meeting University Degree Requirements & College Degree Requirements, unless otherwise noted.",
+   "Students follow one of two tracks: \"Data Science B.S.\" or \"Statistics B.S. (Statistical Data Science track)\". The track decides most requirements; requirements marked as one track only don't apply to the other.",
+   "Data Science B.S. subtotals: Preparatory Subject Matter 40 units; Depth Subject Matter 52 units; Total 92 units. Statistics track subtotals: Preparatory 28-32 units; Depth 52 units; Total 80-84 units.",
+   "Major GPA: minimum 2.000 in UC Davis courses used in the major, and in upper division UC Davis courses used in the major.",
+   "College of Letters & Science Area (breadth) requirements are not covered."
+  ],
+  "requirements": [
+   {
+    "id": "REQ-1",
+    "section": "Preparatory Subject Matter",
+    "name": "Calculus",
+    "rule": "Complete all (the Statistics track also needs MAT 021D, see REQ-2)",
+    "courses": [
+     "MAT 021A",
+     "MAT 021B",
+     "MAT 021C"
+    ],
+    "units": "12",
+    "check": {
+     "all": [
+      "MAT 021A",
+      "MAT 021B",
+      "MAT 021C"
+     ]
+    }
+   },
+   {
+    "id": "REQ-2",
+    "section": "Preparatory Subject Matter",
+    "name": "Vector Analysis (Statistics track only)",
+    "rule": "Statistics track: complete MAT 021D. Not required for the Data Science B.S.",
+    "courses": [
+     "MAT 021D"
+    ],
+    "units": "0-4",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": null,
+      "Statistics B.S. (Statistical Data Science track)": "MAT 021D"
+     }
+    }
+   },
+   {
+    "id": "REQ-3",
+    "section": "Preparatory Subject Matter",
+    "name": "Linear Algebra",
+    "rule": "Choose one",
+    "courses": [
+     "MAT 022A",
+     "MAT 067",
+     "MAT 027A",
+     "BIS 027A"
+    ],
+    "units": "4",
+    "check": {
+     "any": [
+      "MAT 022A",
+      "MAT 067",
+      "MAT 027A",
+      "BIS 027A"
+     ]
+    }
+   },
+   {
+    "id": "REQ-4",
+    "section": "Preparatory Subject Matter",
+    "name": "Computer Science",
+    "rule": "Data Science B.S.: ECS 017 (preferred) or ECS 020; ECS 032A (preferred) or ECS 036A; ECS 032B (preferred) or ECS 036C. ECS 020, ECS 036A and ECS 036C are not usually available to Data Science majors, who should plan to take ECS 017, ECS 032A and ECS 032B. Statistics track: ECS 032A, ECS 032AV or ECS 036A; more Python, e.g. ECS 032B, is strongly recommended",
+    "courses": [
+     "ECS 017",
+     "ECS 020",
+     "ECS 032A",
+     "ECS 032AV",
+     "ECS 036A",
+     "ECS 032B",
+     "ECS 036C"
+    ],
+    "units": "4-12",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "all": [
+        {
+         "any": [
+          "ECS 017",
+          "ECS 020"
+         ]
+        },
+        {
+         "any": [
+          "ECS 032A",
+          "ECS 036A"
+         ]
+        },
+        {
+         "any": [
+          "ECS 032B",
+          "ECS 036C"
+         ]
+        }
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": {
+       "any": [
+        "ECS 032A",
+        "ECS 032AV",
+        "ECS 036A"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-5",
+    "section": "Preparatory Subject Matter",
+    "name": "Lower Division Statistics",
+    "rule": "Data Science B.S.: STA 035A, STA 035B and STA 035C. Statistics track: choose one of STA 013 (or STA 013V or STA 013Y; not recommended), STA 032, STA 035A and STA 035B, or STA 100",
+    "courses": [
+     "STA 035A",
+     "STA 035B",
+     "STA 035C",
+     "STA 013",
+     "STA 013V",
+     "STA 013Y",
+     "STA 032",
+     "STA 100"
+    ],
+    "units": "4-12",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "all": [
+        "STA 035A",
+        "STA 035B",
+        "STA 035C"
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": {
+       "any": [
+        "STA 013",
+        "STA 013V",
+        "STA 013Y",
+        "STA 032",
+        {
+         "all": [
+          "STA 035A",
+          "STA 035B"
+         ]
+        },
+        "STA 100"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-6",
+    "section": "Depth Subject Matter",
+    "name": "Data & Society (Data Science B.S. only)",
+    "rule": "Data Science B.S.: STS 101 or STS 101V. Not required for the Statistics track",
+    "courses": [
+     "STS 101",
+     "STS 101V"
+    ],
+    "units": "0-4",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "any": [
+        "STS 101",
+        "STS 101V"
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": null
+     }
+    }
+   },
+   {
+    "id": "REQ-7",
+    "section": "Depth Subject Matter",
+    "name": "Statistics Core",
+    "rule": "Data Science B.S.: STA 108, STA 141A, and MAT 135A or STA 131A. Statistics track: STA 106, STA 108, STA 131A or STA 130A, STA 131B or STA 130B, STA 135, STA 141A, STA 141B, STA 141C and STA 160",
+    "courses": [
+     "STA 106",
+     "STA 108",
+     "STA 130A",
+     "STA 130B",
+     "STA 131A",
+     "STA 131B",
+     "STA 135",
+     "STA 141A",
+     "STA 141B",
+     "STA 141C",
+     "STA 160",
+     "MAT 135A"
+    ],
+    "units": "12-36",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "all": [
+        "STA 108",
+        "STA 141A",
+        {
+         "any": [
+          "MAT 135A",
+          "STA 131A"
+         ]
+        }
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": {
+       "all": [
+        "STA 106",
+        "STA 108",
+        {
+         "any": [
+          "STA 131A",
+          "STA 130A"
+         ]
+        },
+        {
+         "any": [
+          "STA 131B",
+          "STA 130B"
+         ]
+        },
+        "STA 135",
+        "STA 141A",
+        "STA 141B",
+        "STA 141C",
+        "STA 160"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-8",
+    "section": "Depth Subject Matter",
+    "name": "Computer Science Core (Data Science B.S. only)",
+    "rule": "Data Science B.S.: complete ECS 116, ECS 117 and ECS 119. Not required for the Statistics track",
+    "courses": [
+     "ECS 116",
+     "ECS 117",
+     "ECS 119"
+    ],
+    "units": "0-12",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "all": [
+        "ECS 116",
+        "ECS 117",
+        "ECS 119"
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": null
+     }
+    }
+   },
+   {
+    "id": "REQ-9",
+    "section": "Depth Subject Matter",
+    "name": "Machine Learning",
+    "rule": "Choose one. Data Science B.S.: ECS 111, MAT 170, STA 142A or STA 142B. Statistics track: STA 142A, STA 142B, ECS 111 or ECS 171",
+    "courses": [
+     "ECS 111",
+     "ECS 171",
+     "MAT 170",
+     "STA 142A",
+     "STA 142B"
+    ],
+    "units": "4",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "any": [
+        "ECS 111",
+        "MAT 170",
+        "STA 142A",
+        "STA 142B"
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": {
+       "any": [
+        "STA 142A",
+        "STA 142B",
+        "ECS 111",
+        "ECS 171"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-10",
+    "section": "Depth Subject Matter",
+    "name": "Mathematics",
+    "rule": "Data Science B.S.: MAT 167, MAT 167V or ECS 130, and MAT 168 or MAT 168V. Statistics track: choose one of MAT 167, MAT 167V, MAT 168 or MAT 168V",
+    "courses": [
+     "MAT 167",
+     "MAT 167V",
+     "ECS 130",
+     "MAT 168",
+     "MAT 168V"
+    ],
+    "units": "4-8",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "all": [
+        {
+         "any": [
+          "MAT 167",
+          "MAT 167V",
+          "ECS 130"
+         ]
+        },
+        {
+         "any": [
+          "MAT 168",
+          "MAT 168V"
+         ]
+        }
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": {
+       "any": [
+        "MAT 167",
+        "MAT 167V",
+        "MAT 168",
+        "MAT 168V"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-11",
+    "section": "Depth Subject Matter",
+    "name": "Domain Emphasis (Data Science B.S. only)",
+    "rule": "Data Science B.S.: three courses from ONE discipline on the department's pre-approved list. A course used for a core requirement cannot count. Other courses need the Data Science Faculty Advisor's approval. Many non-STA courses have Pass One registration restrictions and prerequisites beyond the major. Not required for the Statistics track",
+    "courses": [
+     "Statistics: STA 104, STA 131B, STA 131C, STA 135, STA 137, STA 138, STA 141B, STA 141C, STA 142A, STA 142B, STA 144, STA 145, STA 160",
+     "Mathematics: MAT 118A, MAT 118B, MAT 118C, MAT 119A, MAT 119B, MAT 127A, MAT 127B, MAT 127C, MAT 128A, MAT 128B, MAT 128C, MAT 129, MAT 133, MAT 135B, MAT 165, MAT 167, MAT 170",
+     "Computer Science: ECS 113, ECS 115, ECS 120, ECS 124, ECS 129, ECS 130, ECS 140A, ECS 140B, ECS 145, ECS 152A, ECS 152B, ECS 152C, ECS 161, ECS 162, ECS 163, ECS 170, ECS 172, ECS 173, ECS 174",
+     "Electrical Engineering: EEC 112, EEC 132A, EEC 132B, EEC 132C, EEC 135, EEC 150, EEC 151, EEC 152, EEC 160, EEC 161, EEC 165, EEC 170, EEC 171, EEC 173A, EEC 173B, EEC 174AY, EEC 174BY, EEC 180, EEC 181A, EEC 181B",
+     "Civil Engineering: ECI 114, ECI 119, ECI 131, ECI 153, ECI 165",
+     "Biomedical Engineering: BIM 108, BIM 117, BIM 125, BIM 142, BIM 144, BIM 154, BIM 171",
+     "Applied Biological Systems Technology: ABT 150, ABT 181N, ABT 182"
+    ],
+    "units": "0-12",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": {
+       "any": [
+        {
+         "pick_sets": [
+          {
+           "n": 3,
+           "from": [
+            "STA 104",
+            "STA 131B",
+            "STA 131C",
+            "STA 135",
+            "STA 137",
+            "STA 138",
+            "STA 141B",
+            "STA 141C",
+            "STA 142A",
+            "STA 142B",
+            "STA 144",
+            "STA 145",
+            "STA 160"
+           ],
+           "label": "Statistics domain elective"
+          }
+         ]
+        },
+        {
+         "pick_sets": [
+          {
+           "n": 3,
+           "from": [
+            "MAT 118A",
+            "MAT 118B",
+            "MAT 118C",
+            "MAT 119A",
+            "MAT 119B",
+            "MAT 127A",
+            "MAT 127B",
+            "MAT 127C",
+            "MAT 128A",
+            "MAT 128B",
+            "MAT 128C",
+            "MAT 129",
+            "MAT 133",
+            "MAT 135B",
+            "MAT 165",
+            "MAT 167",
+            "MAT 170"
+           ],
+           "label": "Mathematics domain elective"
+          }
+         ]
+        },
+        {
+         "pick_sets": [
+          {
+           "n": 3,
+           "from": [
+            "ECS 113",
+            "ECS 115",
+            "ECS 120",
+            "ECS 124",
+            "ECS 129",
+            "ECS 130",
+            "ECS 140A",
+            "ECS 140B",
+            "ECS 145",
+            "ECS 152A",
+            "ECS 152B",
+            "ECS 152C",
+            "ECS 161",
+            "ECS 162",
+            "ECS 163",
+            "ECS 170",
+            "ECS 172",
+            "ECS 173",
+            "ECS 174"
+           ],
+           "label": "Computer Science domain elective"
+          }
+         ]
+        },
+        {
+         "pick_sets": [
+          {
+           "n": 3,
+           "from": [
+            "EEC 112",
+            "EEC 132A",
+            "EEC 132B",
+            "EEC 132C",
+            "EEC 135",
+            "EEC 150",
+            "EEC 151",
+            "EEC 152",
+            "EEC 160",
+            "EEC 161",
+            "EEC 165",
+            "EEC 170",
+            "EEC 171",
+            "EEC 173A",
+            "EEC 173B",
+            "EEC 174AY",
+            "EEC 174BY",
+            "EEC 180",
+            "EEC 181A",
+            "EEC 181B"
+           ],
+           "label": "Electrical Engineering domain elective"
+          }
+         ]
+        },
+        {
+         "pick_sets": [
+          {
+           "n": 3,
+           "from": [
+            "ECI 114",
+            "ECI 119",
+            "ECI 131",
+            "ECI 153",
+            "ECI 165"
+           ],
+           "label": "Civil Engineering domain elective"
+          }
+         ]
+        },
+        {
+         "pick_sets": [
+          {
+           "n": 3,
+           "from": [
+            "BIM 108",
+            "BIM 117",
+            "BIM 125",
+            "BIM 142",
+            "BIM 144",
+            "BIM 154",
+            "BIM 171"
+           ],
+           "label": "Biomedical Engineering domain elective"
+          }
+         ]
+        },
+        {
+         "pick_sets": [
+          {
+           "n": 3,
+           "from": [
+            "ABT 150",
+            "ABT 181N",
+            "ABT 182"
+           ],
+           "label": "Applied Biological Systems Technology domain elective"
+          }
+         ]
+        }
+       ]
+      },
+      "Statistics B.S. (Statistical Data Science track)": null
+     }
+    }
+   },
+   {
+    "id": "REQ-12",
+    "section": "Depth Subject Matter",
+    "name": "Advanced Electives (Statistics track only)",
+    "rule": "Statistics track: choose two. ECS 122A or ECS 117 counts as one choice, as does ECS 165A or ECS 116. With advisor approval, one of STA 194HA, STA 194HB or STA 199 (taken for four units) may be used. A course used for a core requirement cannot count. Not required for the Data Science B.S.",
+    "courses": [
+     "STA 104",
+     "STA 137",
+     "STA 138",
+     "STA 142A",
+     "STA 142B",
+     "STA 144",
+     "STA 145",
+     "MAT 128A",
+     "MAT 170",
+     "ECS 119",
+     "ECS 122A",
+     "ECS 117",
+     "ECS 158",
+     "ECS 163",
+     "ECS 165A",
+     "ECS 116"
+    ],
+    "units": "0-8",
+    "check": {
+     "by_track": {
+      "Data Science B.S.": null,
+      "Statistics B.S. (Statistical Data Science track)": {
+       "pick": 2,
+       "from": [
+        "STA 104",
+        "STA 137",
+        "STA 138",
+        "STA 142A",
+        "STA 142B",
+        "STA 144",
+        "STA 145",
+        "MAT 128A",
+        "MAT 170",
+        "ECS 119",
+        "ECS 122A",
+        "ECS 117",
+        "ECS 158",
+        "ECS 163",
+        "ECS 165A",
+        "ECS 116"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "REQ-13",
+    "section": "College requirement",
+    "name": "English Composition (College of Letters & Science)",
+    "rule": "Two courses with C- (or P) or better: one of UWP 001 (or 001V, 001Y), ENL 003, COM 001-004 or NAS 005; and, after completing 84 units, one of UWP 101, the UWP 102 series or the UWP 104 series, or four units of approved upper division Writing Experience courses. Either course can be replaced by passing the matching exam",
+    "courses": [
+     "UWP 001",
+     "UWP 001V",
+     "UWP 001Y",
+     "ENL 003",
+     "COM 001",
+     "COM 002",
+     "COM 003",
+     "COM 004",
+     "NAS 005",
+     "UWP 101",
+     "UWP 101V",
+     "UWP 101Y",
+     "UWP 102A",
+     "UWP 102B",
+     "UWP 102C",
+     "UWP 102D",
+     "UWP 102E",
+     "UWP 102F",
+     "UWP 102G",
+     "UWP 102H",
+     "UWP 102I",
+     "UWP 102J",
+     "UWP 102K",
+     "UWP 102L",
+     "UWP 102M",
+     "UWP 102N",
+     "UWP 104A",
+     "UWP 104AV",
+     "UWP 104AY",
+     "UWP 104B",
+     "UWP 104C",
+     "UWP 104D",
+     "UWP 104E",
+     "UWP 104F",
+     "UWP 104FV",
+     "UWP 104FY",
+     "UWP 104I",
+     "UWP 104J",
+     "UWP 104T"
+    ],
+    "units": "8",
+    "check": {
+     "all": [
+      {
+       "any": [
+        "UWP 001",
+        "UWP 001V",
+        "UWP 001Y",
+        "ENL 003",
+        "COM 001",
+        "COM 002",
+        "COM 003",
+        "COM 004",
+        "NAS 005"
+       ]
+      },
+      {
+       "any": [
+        "UWP 101",
+        "UWP 101V",
+        "UWP 101Y",
+        "UWP 102A",
+        "UWP 102B",
+        "UWP 102C",
+        "UWP 102D",
+        "UWP 102E",
+        "UWP 102F",
+        "UWP 102G",
+        "UWP 102H",
+        "UWP 102I",
+        "UWP 102J",
+        "UWP 102K",
+        "UWP 102L",
+        "UWP 102M",
+        "UWP 102N",
+        "UWP 104A",
+        "UWP 104AV",
+        "UWP 104AY",
+        "UWP 104B",
+        "UWP 104C",
+        "UWP 104D",
+        "UWP 104E",
+        "UWP 104F",
+        "UWP 104FV",
+        "UWP 104FY",
+        "UWP 104I",
+        "UWP 104J",
+        "UWP 104T"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "policies": [
+  {
+   "id": "POL-1",
+   "source": "units",
+   "title": "Unit requirement (university)",
+   "text": "A minimum of 180 quarter units is required for graduation. These must be distributed according to the minimum requirements set forth by the faculty of your college."
+  },
+  {
+   "id": "POL-2",
+   "source": "letters_science",
+   "title": "Unit requirements (College of Letters & Science)",
+   "text": "A minimum of 180 units is required for the bachelor's degree. 64 units must be earned in upper division courses. You are expected to fulfill all degree requirements within the 180- to 225-unit range. A hold is placed on a student's record at 200 total units, requiring an academic plan that shows the degree can be completed within the 225-unit cap."
+  },
+  {
+   "id": "POL-3",
+   "source": "letters_science",
+   "title": "Passed/Not Passed limit (College of Letters & Science)",
+   "text": "Excluding courses graded P/NP only, the units graded P that may be accepted towards a degree in the College of Letters & Science are limited to one fourth of the units completed in residence at UC Davis. The Academic Senate limits all courses graded P to one third of the units completed at UC Davis."
+  },
+  {
+   "id": "POL-4",
+   "source": "letters_science",
+   "title": "Nonstandard course limits (College of Letters & Science)",
+   "text": "Internship courses (092, 192): 12 units maximum. Nonstandard courses (092, 097T, 097TC, 099, 192, 194H, 197T, 197TC, 199 and similar): 30 units maximum or one sixth of the units taken at UC Davis, whichever is smaller. Special study courses (099, 194H, 199): 5 units maximum in any one quarter. Tutoring courses (097T, 097TC, 197T, 197TC): 10 units maximum. No more than 6 internship units count toward major requirements, and 097T, 097TC, 197T and 197TC courses do not count toward the major."
+  },
+  {
+   "id": "POL-5",
+   "source": "letters_science",
+   "title": "College residence (College of Letters & Science)",
+   "text": "While registered in the College of Letters & Science, a minimum of 27 upper division units, including 18 upper division units in the major, must be completed on the Davis campus."
+  },
+  {
+   "id": "POL-6",
+   "source": "residence",
+   "title": "Senior residence requirement",
+   "text": "The minimum senior residence requirement for a bachelor's degree is one academic year (three quarters). Thirty-five of the final 45 quarter units completed by each candidate must be earned while in residence on the UC Davis campus. Each summer session in which a student completes a course of at least 2 quarter units may be counted as half a quarter's residence."
+  },
+  {
+   "id": "POL-7",
+   "source": "letters_science",
+   "title": "Scholarship (College of Letters & Science and the major)",
+   "text": "Minimum 2.000 GPA for all courses counted toward the major and for all upper division courses used to satisfy major requirements; only UC Davis grades count. Courses graded D or F may be repeated; repeating a course more than once needs approval from the Dean's office."
+  },
+  {
+   "id": "POL-8",
+   "source": "course_load",
+   "title": "Full-time course load",
+   "text": "Undergraduate students need to carry a study load of at least 12 units each quarter in order to be certified as full-time students."
+  },
+  {
+   "id": "POL-9",
+   "source": "pass_times",
+   "title": "Registration unit maximums (undergraduate)",
+   "text": "Max enrollment units (including registered and wait-listed courses): Pass One 17 units; Pass Two 19 units; Schedule Adjustment 28.5 units."
+  }
+ ],
+ "courses": [
+  {
+   "code": "ABT 150",
+   "title": "Introduction to Geographic Information Systems",
+   "units": "4",
+   "description": "Basic concepts, principles, and methods of GIS are presented. Data structures, database design, GIS data creation, GPS, and spatial analysis. May be taught abroad.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Landscape Architecture and Sustainable Environmental Design majors.",
+   "credit_limitations": "Not open for credit to students who have completed ABT 180/PLS 180, ABT 181N; LDA 150, LED 150, ABT 150.",
+   "cross_listing": "LDA 150.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "ABT 181N",
+   "title": "Concepts & Methods in Geographic Information Systems",
+   "units": "4",
+   "description": "Data representation and analysis in geographic information systems (GIS). Creation of spatial data sets from analog and digital sources such as aerial photography and maps; data structures, data management, database design, georeferencing, georectification, surface models, analysis, and spatial data visualization.",
+   "prerequisites": "LDA 150 or ABT 150; or consent of instructor.",
+   "learning_activities": "Lecture/Lab 8 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Scientific Literacy (SL); Visual Literacy (VL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2025",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "ABT 182",
+   "title": "Environmental Analysis Using GIS",
+   "units": "4",
+   "description": "Ecosystem and landscape modeling with emphasis on hydrology and solute transport. Spatial analysis of environmental risk analysis including ecological risk assessment, natural resource management. Spatial database structures, scripting, data models, and error analysis in GIS.",
+   "prerequisites": "ABT 150 or LDA 150; or equivalent GIS experience and skills; general biology and/or ecology courses recommended.",
+   "learning_activities": "Lecture 2 hour(s), Laboratory 4 hour(s).",
+   "cross_listing": "HYD 182.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL); Visual Literacy (VL).",
+   "offered": [
+    "Winter 2024",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "BIM 108",
+   "title": "Biomedical Signals & Control",
+   "units": "4",
+   "description": "Systems and control theory applied to biomedical engineering problems. Time-domain and frequency-domain analyses of signals and systems, convolution, Laplace and Fourier transforms, transfer function, dynamic behavior of first and second order processes, and design of control systems for biomedical applications.",
+   "prerequisites": "ENG 006; (ENG 017 or ENG 017V); (MAT 022B C- or better or MAT 027B C- or better or BIS 027B C- or better).",
+   "learning_activities": "Lecture 4 hour(s).",
+   "enrollment_restrictions": "Open to Biomedical Engineering majors only.",
+   "credit_limitations": "No credit for students who have taken EEC 150; 2 units of credit for students who have taken EME 171.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "BIM 117",
+   "title": "Modeling Strategies for Biomedical Engineering",
+   "units": "4",
+   "description": "Non-simulation strategies for modeling biomedical engineering systems, including natural and synthetic systems at the cell and molecular level. Formulating and testing hypotheses by translating real-world problems into appropriate mathematical models, translating mathematical results into real-world understanding, and gaining appreciation for how models contribute to the development cycle of biomedical engineering applications.",
+   "prerequisites": "BIS 002A C- or better; MAT 022A C- or better.",
+   "learning_activities": "Lecture 2 hour(s), Lecture/Discussion 2 hour(s).",
+   "enrollment_restrictions": "Restricted to upper division standing.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIM 125",
+   "title": "Introduction to Design & Analysis of Experiments for BME",
+   "units": "4",
+   "description": "Basic concepts and methods in design of experiments with biomedical engineering applications. Statistical concepts and methods to study strategies to design efficient industrial experiments that can improve data quality and simplify data analysis.",
+   "prerequisites": "BIM 105 or STA 100.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIM 142",
+   "title": "Principles & Practices of Biomedical Imaging",
+   "units": "4",
+   "description": "Basic physics, engineering principles, and applications of biomedical imaging techniques including x-ray imaging, computed tomography, magnetic resonance imaging, ultrasound and nuclear imaging.",
+   "prerequisites": "(MAT 022B or MAT 027B or BIS 027B); PHY 009B.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "BIM 144",
+   "title": "Principles of Biophotonics",
+   "units": "4",
+   "description": "Principles of biophotonics, emphasizing quantitative description of light propagation, light tissue interactions, and working operation and design of biosensors and devices for optical imaging for detection of biomolecules. Key technologies and illustrative applications in basic research, clinical diagnostics, and therapy.",
+   "prerequisites": "PHY 009B; (MAT 022B or MAT 027B or BIS 027B); or consent of instructor; BIM 108 or equivalent helpful.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "enrollment_restrictions": "Open to upper division Biomedical Engineering majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "BIM 154",
+   "title": "Computational Genomics",
+   "units": "4",
+   "description": "Fundamental computational and probabilistic modeling techniques underlying analytical approaches to recent problems in functional genomics and molecular biology; DNA sequencing technologies; sequencing-based genomic assays; genomics and molecular biology lab techniques; gene expression quantification; nucleic acid structure; statistical inference and parameter estimation; resampling methods; simulations of genomic big data sets.",
+   "prerequisites": "ENG 006 C- or better; MAT 021D C- or better; (MAT 022A C- or better or MAT 027A C- or better or BIS 027A C- or better); BIM 105 C- or better.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "BIM 171",
+   "title": "Clinical Applications for Biomedical Device Design",
+   "units": "4",
+   "description": "Clinical applications for biomedical devices with emphasis in the pathophysiology of common diseases as it relates to the biodesign process, biosensors principles, in vitro diagnostics, needs assessment, and regulatory considerations.",
+   "prerequisites": "BIM 116 C- or better or BIM 181 C- or better or NPB 101 C- or better or NPB 101V C- or better; NPB 101 or NPB 101V recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Restricted to Biomedical Engineering majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024"
+   ]
+  },
+  {
+   "code": "BIS 027A",
+   "title": "Linear Algebra with Applications to Biology",
+   "units": "4",
+   "description": "Introduction to linear algebra with biological, medical, and bioengineering applications. Matrix algebra, vector spaces, orthogonality, determinants, eigenvalues, eigenvectors, principal component analysis, singular value decomposition, and linear transformations. Computer labs cover mathematical and computational techniques for modeling biological systems.",
+   "prerequisites": "MAT 017C C- or better or MAT 021C C- or better or MAT 021CH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 2 hour(s).",
+   "credit_limitations": "Only 1 unit of credit for students who have completed MAT 022A.",
+   "cross_listing": "MAT 027A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "COM 001",
+   "title": "Major Works of the Ancient World",
+   "units": "4",
+   "description": "Introduction, through class discussion and frequent written assignments, to some of the major works of the ancient world (up to 5th century CE) such as The Odyssey, the Bible, Augustine's Confessions, and works by Plato and Confucius. Examined genres include religious texts, the epic, philosophy, drama, poetry.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "COM 002",
+   "title": "Major Works of the Medieval & Early Modern World",
+   "units": "4",
+   "description": "Introduction, through class discussion and frequent written assignments, to some of the major works of the medieval and early modern worlds (6th century to the mid-17th century) such as Dante’s Comedy, 1001 Nights, The Tale of Genji, and Elizabethan/Jacobean plays. Examined genres include framed narratives, courtly literature, and early modern drama.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "COM 003",
+   "title": "Major Works of the Modern World",
+   "units": "4",
+   "description": "Introduction, through class discussion and frequent written assignments, to some of the major works of the modern world (mid-17th to the mid-20th centuries) such as those by Dostoevsky, Tolstoy, Flaubert, Woolf, Lu Xun, Borges and Yeats. Examined genres include realist fiction, modernist fiction, and modernist poetry.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "COM 004",
+   "title": "Major Works of the Contemporary World",
+   "units": "4",
+   "description": "Comparative study of selected major Western and non-Western texts composed in the period from 1945 to the present. Intensive focus on writing about these texts, with frequent papers written about these works.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); World Cultures (WC); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "ECI 114",
+   "title": "Probabilistic Systems Analysis for Civil & Environmental Engineers",
+   "units": "4",
+   "description": "Probabilistic concepts and models in engineering. Statistical analysis of engineering experimental and field data. Introduction to stochastic processes and models of engineering systems.",
+   "prerequisites": "MAT 021C C- or better.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "enrollment_restrictions": "Pass one open to Civil Engineering & Environmental Engineering majors only.",
+   "credit_limitations": "Not open for credit to students who have completed STA 120.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "ECI 131",
+   "title": "Matrix Structural Analysis",
+   "units": "4",
+   "description": "Matrix formulation and computer analysis of statically indeterminate structures. Stiffness and flexibility formulations for elastic structures. Finite element methods for elasticity and bending problems.",
+   "prerequisites": "(ENG 104 C- or better or ENG 104V C- or better); ENG 006.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "enrollment_restrictions": "Open to Engineering majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECI 153",
+   "title": "Deterministic Optimization & Design",
+   "units": "4",
+   "description": "Operations research. Optimization techniques such as linear programming, dynamic programming, and non-linear programming. Applications in civil engineering disciplines, including multiple realistic constraints, through computer-based course projects.",
+   "prerequisites": "MAT 021C; (MAT 022A or MAT 027A); computer programming course.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "ECI 165",
+   "title": "Transportation Policy",
+   "units": "4",
+   "description": "Transportation and associated environmental problems confronting urban areas, and prospective technological and institutional solutions. Draws upon concepts and methods from economics, engineering, political science and environmental studies.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE) or Social Sciences (SS).",
+   "offered": [
+    "Fall 2023",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "ECS 017",
+   "title": "Data, Logic, & Computing",
+   "units": "4",
+   "description": "Display, processing, and representation of information and data on a computer. Understanding and analyzing the digital representations of numbers, images, and sounds. Basic computer operations and their logic. Introduction to discrete mathematics in computer science, including propositional logic, proofs by induction, recursions, and counting. Introduction to algorithms. Uses of computers and their influence on society.",
+   "prerequisites": "MAT 016A (can be concurrent) or MAT 017A (can be concurrent) or MAT 019A { can be concurrent } or MAT 021A (can be concurrent).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed course ECS 020 or MAT108.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 020",
+   "title": "Discrete Mathematics For Computer Science",
+   "units": "4",
+   "description": "Discrete mathematics of particular utility to computer science. Proofs by induction. Propositional and first-order logic. Sets, functions, and relations. Big-O and related notations. Recursion and solutions of recurrence relations. Combinatorics. Probability on finite probability spaces. Graph theory.",
+   "prerequisites": "MAT 016A C- or better or MAT 017A C- or better or MAT 019A C- or better or MAT 021A C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, Computer Engineering, and Cognitive Science Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 032A",
+   "title": "Introduction to Programming",
+   "units": "4",
+   "description": "Introduction to programming and problem solving in Python. Aimed primarily at non-major students.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Open to undergraduate students only.",
+   "credit_limitations": "No credit to students who have completed ECS 032B, ECS 032C, ECS 036A, ECS 036B, ECS 036C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 032AV",
+   "title": "Introduction to Programming",
+   "units": "4",
+   "description": "Introduction to programming and problem solving in Python. Aimed primarily at non-major students.",
+   "learning_activities": "Web Virtual Lecture 3 hour(s), Web Electronic Discussion 1 hour(s).",
+   "enrollment_restrictions": "Open to undergraduate students only.",
+   "credit_limitations": "No credit to students who have completed ECS 032B, ECS 032C, ECS 036A, ECS 036B, ECS 036C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 032B",
+   "title": "Introduction to Data Structures",
+   "units": "4",
+   "description": "Design and analysis of data structures using Python; trees, heaps, searching, sorting, and graphs.",
+   "prerequisites": "ECS 010 C- or better or ECS 030 C- or better or ECS 032A C- or better or ECS 032AV C- or better or ECS 036A C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "No credit to students who have completed ECS 036B, ECS 036C, ECS 040 or ECS 060.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 036A",
+   "title": "Programming & Problem Solving",
+   "units": "4",
+   "description": "Computers and computer programming for students with some prior experience, algorithm design, and debugging. Good programming style. Use of basic UNIX tools.",
+   "prerequisites": "ECS 032A C- or better or ECS 032AV C- or better or ECS 010 C- or better; or must satisfy computer science placement exam; prior experience with basic programming concepts (variable, loops, conditional statements) required.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Computer Science, Computer Science & Engineering, and Computer Engineering majors only; Pass Two restricted to Computer Science, Computer Science & Engineering, Computer Engineering, Cognitive Science, Applied Physics, Statistics, and Psychology majors only.",
+   "credit_limitations": "Only 2 units of credit to students who have completed ECS 032A or ECS 032AV; no credit to students who have completed ECS 032B, ECS 032C, ECS 034, ECS 040 or ECS 060.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 036C",
+   "title": "Data Structures & Algorithms",
+   "units": "4",
+   "description": "Design and analysis of data structures for a variety of applications; trees, heaps, searching, sorting, hashing, and graphs. Extensive programming.",
+   "prerequisites": "(ECS 040 C- or better or ECS 036B C- or better); ECS 020 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science, Computer Science & Engineering, and Computer Engineering majors only. Pass Two open to Computer Science, Computer Science & Engineering, Computer Engineering, Cognitive Science, and Applied Physics majors only.",
+   "credit_limitations": "No credit to students who have completed ECS 032B, ECS 032C, ECS 034, ECS 040 or ECS 060.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 111",
+   "title": "Applied Machine Learning for Non-Majors",
+   "units": "4",
+   "description": "Machine learning methods and their application. Theory, design and evaluation of supervised/unsupervised machine learning algorithms. Practical use of matching learning methods and their challenges.",
+   "prerequisites": "(ECS 032B or ECS 036C); (MAT 022A or MAT 027A or MAT 067); (MAT 135A or STA 035B or STA 131A or MAT 107).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Data Science majors; Pass Two restricted to undergraduates.",
+   "credit_limitations": "No credit if student has taken ECS 171; not intended for Computer Science and Computer Science Engineering Majors.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "ECS 113",
+   "title": "Computer Security for Non-Majors",
+   "units": "4",
+   "description": "Principles, mechanisms, implementation, and sound practices of computer security and data protection. Cryptography, authentication and access control. Internet security. Malicious software. Common vulnerabilities. Practical security in everyday life. Not intended for Computer Science or Computer Science & Engineering majors.",
+   "prerequisites": "ECS 032A or ECS 032AV or ECS 036A.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Not open to Computer Science and Computer Science & Engineering Majors.",
+   "credit_limitations": "No credit allowed to students who have completed ECS 153A, 153B, or 153C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECS 115",
+   "title": "Computer Networks for Non-Majors",
+   "units": "4",
+   "description": "Overview of computer networks, World Wide Web, email, local & wide-area computer networks, TCP/IP protocol suite, network protocols for data transmission, introduction to network programming.",
+   "prerequisites": "ECS 032B or ECS 036C.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Not intended for Computer Science or Computer Science & Engineering majors.",
+   "credit_limitations": "No credit for students who have completed any of ECS 152A, ECS 152B, ECS 152C, EEC 173A, or EEC 173B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering",
+   "offered": [
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "ECS 116",
+   "title": "Databases for Non-Majors",
+   "units": "4",
+   "description": "Overview of Database Systems, Conceptual Modeling and Design, E/R diagrams, Relational Model, Relational Algebra, SQL, File and Index Structures, Query Evaluation, Transaction Concepts, Concurrency and Recovery, and NoSQL Databases.",
+   "prerequisites": "ECS 032B or ECS 036C.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Not intended for Computer Science or Computer Science & Engineering majors.",
+   "credit_limitations": "Not open for credit for students who have completed ECS 165A or ECS 165B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "ECS 117",
+   "title": "Algorithms for Data Science",
+   "units": "4",
+   "description": "Algorithms for searching, pattern matching, combinatorial problems, clustering, and time series analysis with practical emphasis.",
+   "prerequisites": "ECS 017 or ECS 020; ECS 032B or ECS 036C.",
+   "learning_activities": "Lecture 3 hour(s); Discussion 1 hour(s).",
+   "credit_limitations": "No credit if ECS 122A has been taken.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025"
+   ]
+  },
+  {
+   "code": "ECS 119",
+   "title": "Data Processing Pipelines",
+   "units": "4",
+   "description": "Introduction to software systems for processing large datasets. Hands-on experience with scripting, data streams, distributed computing, and software development and deployment infrastructure.",
+   "prerequisites": "ECS 116 or ECS 165A.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Data Science majors; Pass Two restricted to undergraduate students.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "ECS 120",
+   "title": "Theory of Computation",
+   "units": "4",
+   "description": "Fundamental ideas in the theory of computation, including formal languages, computability and complexity. Reducibility among computational problems.",
+   "prerequisites": "(MAT 108 or MAT 108V) or (ECS 020, (ECS 032B or ECS 036C)).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Computer Science and Computer Science Engineering majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 122A",
+   "title": "Algorithm Design & Analysis",
+   "units": "4",
+   "description": "Complexity of algorithms, bounds on complexity, analysis methods. Searching, sorting, pattern matching, graph algorithms. Algorithm design techniques: divide-conquer, greedy, dynamic programming. Approximation methods. NP-complete problems.",
+   "prerequisites": "ECS 020; (ECS 060 or ECS 032B or ECS 036C).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, and Computer Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 124",
+   "title": "Theory & Practice of Bioinformatics",
+   "units": "4",
+   "description": "Fundamental biological, mathematical and algorithmic models underlying bioinformatics and systems biology; sequence analysis, database search, genome annotation, clustering and classification, functional gene networks, regulatory network inference, phylogenetic trees, applications of common bioinformatics tools in molecular biology and genetics.",
+   "prerequisites": "(ECS 032A or ECS 032AV or ECS 036A or ENG 006); (STA 032 or STA 035B or STA 100 or STA 131A or ECS 132 or MAT 135A or EEC 161 or BIM 105); (BIS 002A or MCB 010).",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, and Biotechnology majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2025"
+   ]
+  },
+  {
+   "code": "ECS 129",
+   "title": "Computational Structural Bioinformatics",
+   "units": "4",
+   "description": "Fundamental biological, chemical and algorithmic models underlying computational structural biology; protein structure and nucleic acids structure; comparison of protein structures; protein structure prediction; molecular simulations; databases and online services in computational structural biology.",
+   "prerequisites": "(BIS 002A or MCB 010); (ECS 010 or ECS 032A or ECS 032AV or ECS 036A).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering, and Biotechnology majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 130",
+   "title": "Scientific Computation",
+   "units": "4",
+   "description": "Matrix-vector approach using MATLAB for floating-point arithmetic, error analysis, data interpolation, least squares data fitting, quadrature, zeros, optimization and matrix eigenvalues and singular values. Parallel computing for matrix operations and essential matrix factorizations.",
+   "prerequisites": "(ECS 030 or ENG 006 or ECS 032A or ECS 032AV or ECS 010 or ECS 036A); (MAT 022A or MAT 027A or MAT 067).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "ECS 140A",
+   "title": "Programming Languages",
+   "units": "4",
+   "description": "Syntactic definition of programming languages. Introduction to programming language features including variables, data types, data abstraction, object-orientedness, scoping, parameter disciplines, exception handling. Non-imperative programming languages. Comparative study of several high-level programming languages.",
+   "prerequisites": "ECS 050; ECS 020; (ECS 034 or 036C); ECS 150 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Open to Computer Science and Computer Science Engineering majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 140B",
+   "title": "Programming Languages",
+   "units": "4",
+   "description": "Continuation of programming language principles. Further study of programming language paradigms such as functional and logic; additional programming language paradigms such as concurrent (parallel); key implementation issues for those paradigms; and programming language semantics.",
+   "prerequisites": "ECS 140A.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECS 145",
+   "title": "Scripting Languages & Their Applications",
+   "units": "4",
+   "description": "Goals and philosophy of scripting languages, with Python and R as prime examples. Applications include networking, data analysis and display, and graphical user interfaces (GUIs).",
+   "prerequisites": "ECS 034 or ECS 036C or ECS 060; or consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECS 152A",
+   "title": "Computer Networks",
+   "units": "4",
+   "description": "Overview of computer networks, TCP/IP protocol suite, computer-networking applications and protocols, transport-layer protocols, network architectures, Internet Protocol (IP), routing, link-layer protocols, local area and wireless networks, medium access control, physical aspects of data transmission, and network-performance analysis.",
+   "prerequisites": "(ECS 032B or ECS 036C); (ECS 132 or EEC 161 or MAT 135A or STA 032 or STA 035B or STA 100 or STA 131A).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "credit_limitations": "Only 2 units of credit for students who have taken ECS 157.",
+   "cross_listing": "EEC 173A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 152B",
+   "title": "Computer Networks",
+   "units": "4",
+   "description": "TCP/IP protocol suite, computer networking applications, client-server and peer-to-peer architectures, application-layer protocols, transport-layer protocols, transport-layer interfaces, sockets, network programming, remote procedure calls, and network management.",
+   "prerequisites": "ECS 150; (ECS 152A or EEC 173A).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECS 152C",
+   "title": "Advanced Topics in Computer Networks",
+   "units": "4",
+   "description": "Advanced topics in computer networks, wireless networks, multimedia networking, traffic analysis and modeling, network design and management, network simulation and performance analysis, and design projects in communication networks.",
+   "prerequisites": "EEC 173A or ECS 152A.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "cross_listing": "EEC 173B.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECS 158",
+   "title": "Programming on Parallel Architectures",
+   "units": "4",
+   "description": "Techniques for software development using the shared-memory and message-passing paradigms, on parallel architectures and networks of workstations. Locks, barriers, and other techniques for synchronization. Introduction to parallel algorithms.",
+   "prerequisites": "ECS 150; ECS 154B recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "ECS 161",
+   "title": "Modern Programming Tools",
+   "units": "4",
+   "description": "Concepts and practice of collaborative software development using modern software tools.",
+   "prerequisites": "(ECS 040 or ECS 032B or ECS 036B).",
+   "learning_activities": "Lecture 2 hour(s), Laboratory 2 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024"
+   ]
+  },
+  {
+   "code": "ECS 162",
+   "title": "Web Programming",
+   "units": "4",
+   "description": "Technical aspects of building websites, including both server-side and client-side software development.",
+   "prerequisites": "ECS 030 or ECS 034 or ECS 036B; or equivalent programming experience in C and the Unix environment.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Visual Literacy (VL).",
+   "offered": [
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "ECS 163",
+   "title": "Information Visualization",
+   "units": "4",
+   "description": "Exploration and communication of a variety forms of data through visualization. Design principles of human-computer interaction and data visualization techniques. Authentic practices in designing and evaluating interactive visualization systems to combat information overload and engage users in analytic thinking.",
+   "prerequisites": "ECS 032B or ECS 036C.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Visual Literacy (VL).",
+   "offered": [
+    "Winter 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "ECS 165A",
+   "title": "Database Systems",
+   "units": "4",
+   "description": "Database modeling and design (E/R model, relational model), relational algebra, query languages (SQL), file and index structures, query processing, transaction management.",
+   "prerequisites": "ECS 034 or ECS 036C.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 170",
+   "title": "Introduction to Artificial Intelligence",
+   "units": "4",
+   "description": "Design and implementation of intelligent computer systems. Knowledge representation and organization. Memory and inference. Problem solving. Natural language processing.",
+   "prerequisites": "ECS 060 or ECS 032B or ECS 036C.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science & Engineering Majors only; Pass Two open to undergraduate students only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 171",
+   "title": "Machine Learning",
+   "units": "4",
+   "description": "Introduction to machine learning. Supervised & unsupervised learning, including classification, dimensionality reduction, regression & clustering using modern machine learning methods. Applications of machine learning to other fields.",
+   "prerequisites": "(ECS 032B or ECS 036C); (STA 032 or STA 035B or STA 100 or STA 131A or MAT 135A or EEC 161 or ECS 132); (MAT 022A or MAT 027A or MAT 067).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science & Engineering Majors only; Pass Two open to undergraduate students only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "ECS 172",
+   "title": "Recommender Systems",
+   "units": "4",
+   "description": "Collaborative filtering and content-based methods for building recommender systems. Statistical, matrix factorization, textual analysis, and nearest-neighbor approaches. Case studies.",
+   "prerequisites": "(ECS 032B or ECS 036B or ECS 040); (ECS 132 or STA 130A or STA 131A or ECN 140); (MAT 022A or MAT 027A or MAT 067).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Computer Science and Computer Science & Engineering students only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECS 173",
+   "title": "Image Processing & Analysis",
+   "units": "4",
+   "description": "Techniques for automated extraction of high-level information from images generated by cameras, three-dimensional surface sensors, and medical devices. Typical applications include detection of objects in various types of images and describing populations of biological specimens appearing in medical imagery.",
+   "prerequisites": "(MAT 067 C- or better or MAT 027A C- or better or MAT 022A C- or better); (ECS 060 or ECS 032B or ECS 036C).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "ECS 174",
+   "title": "Computer Vision",
+   "units": "4",
+   "description": "Computer vision is the study of enabling machines to \"see\" the visual world; e.g., understand images and videos. Explores several fundamental topics in the area, including feature detection, grouping and segmentation, and recognition.",
+   "prerequisites": "(ECS 060 or ECS 032B or ECS 036C); recommended (STA 032 or STA 131A or MAT 135A or EEC 161 or ECS 132); (MAT 022A or MAT 27A or MAT 067).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science and Computer Science and Engineering Majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "EEC 112",
+   "title": "Communication Electronics",
+   "units": "4",
+   "description": "Electronic circuits for analog and digital communication, including oscillators, mixers, tuned amplifiers, modulators, demodulators, and phase-locked loops. Circuits for amplitude modulation (AM) and frequency modulation (FM) are emphasized.",
+   "prerequisites": "EEC 110A; EEC 150; EEC 110B recommended.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "EEC 132A",
+   "title": "RF & Microwaves in Wireless Communication",
+   "units": "5",
+   "description": "Study of Radio Frequency and Microwave theory and practice for design of wireless electronic systems. Transmission lines, microwave integrated circuits, circuit analysis of electromagnetic energy transfer systems, the scattering parameters.",
+   "prerequisites": "EEC 110A; EEC 130B.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 6 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "EEC 132B",
+   "title": "RF & Microwaves in Wireless Communication",
+   "units": "5",
+   "description": "Passive RF and microwave device analysis, design, fabrication, and testing for wireless applications. RF and microwave filter and coupler design. Introductory analysis and design of RF and microwave transistor amplifiers.",
+   "prerequisites": "EEC 132A.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EEC 132C",
+   "title": "RF & Microwaves in Wireless Communication",
+   "units": "5",
+   "description": "RF and microwave amplifier theory and design, including transistor circuit models, stability considerations, noise models and low noise design. Theory and design of microwave transistor oscillators and mixers. Wireless system design and analysis.",
+   "prerequisites": "EEC 132B.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EEC 135",
+   "title": "Optoelectronics for High-Speed Data Networking & Computing Systems",
+   "units": "4",
+   "description": "Principles of optical communication systems. Planar dielectric waveguides. Optical fibers. Silicon photonics. Attenuation and dispersion in optical fibers. Optical sources, detectors, transmitters, receivers, modulators, optical amplifiers, and optical multiplexers/demultiplexers. Optics in data centers and computing systems. Design of digital optical communication links.",
+   "prerequisites": "EEC 130B.",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EEC 150",
+   "title": "Introduction to Signals & Systems",
+   "units": "4",
+   "description": "Characterization and analysis of continuous-time linear systems. Fourier series and transforms with applications. Introduction to communication systems. Transfer functions and block diagrams. Elements of feedback systems. Stability of linear systems.",
+   "prerequisites": "EEC 100; (ENG 006 or MAT 022AL).",
+   "learning_activities": "Lecture 4 hour(s).",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "EEC 151",
+   "title": "Digital Signals & Systems",
+   "units": "4",
+   "description": "Characterization and analysis of discrete time systems. Difference equation models. Z-transform analysis methods. Frequency Analysis. Discrete and fast Fourier transforms. Digital Filtering.",
+   "prerequisites": "EEC 100.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "EEC 152",
+   "title": "Digital Signal Processing",
+   "units": "4",
+   "description": "Theory and practice of real-time digital signal processing. Fundamentals of real-time systems. Programmable architectures including I/O, memory, peripherals, interrupts, DMA. Interfacing issues with A/D and D/A converters to a programmable DSP. Specification driven design and implementation of simple DSP applications.",
+   "prerequisites": "EEC 150B; (EEC 070 or ECS 050).",
+   "learning_activities": "Lecture 2 hour(s), Laboratory 6 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EEC 160",
+   "title": "Signal Analysis & Communications",
+   "units": "4",
+   "description": "Signal analysis based on Fourier methods. Fourier series and transforms; time-sampling, convolution, and filtering; spectral density; modulation: carrier-amplitude, carrier-frequency, and pulse-amplitude.",
+   "prerequisites": "EEC 150.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "EEC 161",
+   "title": "Applied Probability for Electrical & Computer Engineers",
+   "units": "4",
+   "description": "Axioms of probability, discrete and continuous random variables, expectation and moments. Transformation of random variables. Joint and conditional densities. Limit theorems, Markov and Poisson processes. Applications in Electrical and Computer Engineering.",
+   "prerequisites": "(ENG 006 or MAT 022AL); MAT 021D; MAT 022A.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "EEC 165",
+   "title": "Statistical & Digital Communication",
+   "units": "4",
+   "description": "Introduction to random process models of modulated signals and noise, and analysis of receiver performance. Analog and digitally modulated signals. Signal-to-noise ratio, probability of error, matched filters. Intersymbol interference, pulse shaping and equalization. Carrier and clock synchronization.",
+   "prerequisites": "EEC 160; EEC 161.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EEC 170",
+   "title": "Introduction to Computer Architecture",
+   "units": "4",
+   "description": "Introduces basic aspects of computer architecture, including computer performance measurement, instruction set design, computer arithmetic, pipelined/non-pipelined implementation, and memory hierarchies (cache and virtual memory). Presents a simplified Reduced Instruction Set Computer using logic design methods from the prerequisite course.",
+   "prerequisites": "(ECS 036B or ECS 030 or ECS 034 or EEC 007); (EEC 018 or EEC 180A).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "EEC 171",
+   "title": "Parallel Computer Architecture",
+   "units": "4",
+   "description": "Organization and design of parallel processors including shared-memory multiprocessors, cache coherence, memory consistency, snooping protocols, synchronization, scalable multiprocessors, message passing protocols, distributed shared memory and interconnection networks.",
+   "prerequisites": "EEC 170 or ECS 154B.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EEC 173A",
+   "title": "Computer Networks",
+   "units": "4",
+   "description": "Overview of computer networks, TCP/IP protocol suite, computer-networking applications and protocols, transport-layer protocols, network architectures, Internet Protocol (IP), routing, link-layer protocols, local area and wireless networks, medium access control, physical aspects of data transmission, and network-performance analysis.",
+   "prerequisites": "(ECS 032B or ECS 036C); (ECS 132 or EEC 161 or MAT 135A or STA 131A or STA 100 or STA 032, STA 035B).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Computer Science, Computer Science Engineering and Computer Engineering Majors only.",
+   "credit_limitations": "Only 2 units of credit for students who have taken ECS 157.",
+   "cross_listing": "ECS 152A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "EEC 173B",
+   "title": "Advanced Topics in Computer Networks",
+   "units": "4",
+   "description": "Advanced topics in computer networks, wireless networks, multimedia networking, traffic analysis and modeling, network design and management, network simulation and performance analysis, and design projects in communication networks.",
+   "prerequisites": "EEC 173A or ECS 152A.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "cross_listing": "ECS 152C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "EEC 174AY",
+   "title": "Applied Machine Learning",
+   "units": "3",
+   "description": "Applied machine learning (ML) and deep learning (DL) in engineering systems. Design and evaluation of components that are critical to artificial intelligence (AI) driven control systems, including but not limited to sensor fusion, feature engineering, computer vision (semantic segmentation, objection detection), ML based classification, and learning-based control systems. Team project including a final presentation and report.",
+   "prerequisites": "ENG 006 or MAT 022AL); (EEC 007 or ECS 036B); (EEC 161 or EEC 151 or ECS 036C).",
+   "learning_activities": "Laboratory 3 hour(s), Web Virtual Lecture 2 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Computer Engineering and Electrical Engineering majors.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "EEC 174BY",
+   "title": "Applied Machine Learning Senior Design Projects",
+   "units": "3",
+   "description": "Design, development, and evaluation of components that are critical to artificial intelligence (AI) driven control systems. Team project including a final presentation and report. Example design themes include but not limited to self-driving cars, smart healthcare, and precision agriculture.",
+   "prerequisites": "EEC 174AY.",
+   "learning_activities": "Web Virtual Lecture 2 hour(s), Laboratory 3 hour(s).",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025"
+   ]
+  },
+  {
+   "code": "EEC 180",
+   "title": "Digital Systems II",
+   "units": "5",
+   "description": "Computer-aided design of digital systems with emphasis on hardware description languages (VHDL), logic synthesis, and field-programmable gate arrays (FPGA). May cover advanced topics in digital system design such as static timing analysis, pipelining, memory system design, testing digital circuits.",
+   "prerequisites": "EEC 018 or EEC 180A.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 4 hour(s).",
+   "credit_limitations": "No credit to students who have previously completed EEC 180B.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "EEC 181A",
+   "title": "Digital Systems Design Project",
+   "units": "3",
+   "description": "Digital-system and computer-engineering design course involving architecture, design, implementation and testing of a prototype application-specific processor under given design constraints. Team project includes a final presentation and report.",
+   "prerequisites": "(EEC 180 or EEC 180B); EEC 170.",
+   "learning_activities": "Workshop 1 hour(s), Laboratory 6 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025"
+   ]
+  },
+  {
+   "code": "EEC 181B",
+   "title": "Digital Systems Design Project",
+   "units": "3",
+   "description": "Digital-system and computer-engineering design course involving architecture, design, implementation and testing of a prototype application-specific processor under given design constraints. Team project includes a final presentation and report.",
+   "prerequisites": "EEC 181A.",
+   "learning_activities": "Workshop 1 hour(s), Laboratory 6 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "ENL 003",
+   "title": "Introduction to Literature",
+   "units": "4",
+   "description": "Introductory study of several genres of English literature, emphasizing both analysis of particular works and the range of forms and styles in English prose and poetry. Frequent writing assignments.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR); or concurrent enrollment in ENL 003A.",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 021A",
+   "title": "Calculus",
+   "units": "4",
+   "description": "Functions, limits, continuity. Slope and derivative. Differentiation of algebraic and transcendental functions. Applications to motion, natural growth, graphing, extrema of a function. Differentials. L'Hopital's rule.",
+   "prerequisites": "Two years of high school algebra, plane geometry, plane trigonometry, and analytical geometry, and satisfying the Mathematics Placement Requirement.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C; only 2 units of credit to students who have completed MAT 016A or MAT 017A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 021B",
+   "title": "Calculus",
+   "units": "4",
+   "description": "Continuation of MAT 021A. Definition of definite integral, fundamental theorem of calculus, techniques of integration. Application to area, volume, arc length, average of a function, improper integral, surface of revolution.",
+   "prerequisites": "(MAT 021A C- or better or MAT 021AH C- or better) or MAT 017A B or better or MAT 019A B or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 2 units of credit to students who have completed MAT 016B, MAT 016C, MAT 017B, or MAT 017C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 021C",
+   "title": "Calculus",
+   "units": "4",
+   "description": "Continuation of MAT 021B. Sequences, series, tests for convergence, Taylor expansions. Vector algebra, vector calculus, scalar and vector fields. Partial derivatives, total differentials. Applications to maximum and minimum problems in two or more variables. Applications to physical systems.",
+   "prerequisites": "MAT 016C C- or better or MAT 017C C- or better or MAT 017B B or better or MAT 019C C- or better or MAT 021B C- or better or MAT 021BH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 021D",
+   "title": "Vector Analysis",
+   "units": "4",
+   "description": "Continuation of MAT 021C. Definite integrals over plane and solid regions in various coordinate systems. Line and surface integrals. Green's theorem, Stoke's theorem, divergence theorem.",
+   "prerequisites": "(MAT 021C C- or better or MAT 021CH C- or better) or MAT 017C B or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 022A",
+   "title": "Linear Algebra",
+   "units": "4",
+   "description": "Matrices and linear transformations, determinants, eigenvalues, eigenvectors, diagonalization, factorization.",
+   "prerequisites": "MAT 017C C- or better or MAT 019C C- or better or MAT 021C C- or better or MAT 021CH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MAT 067.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 027A",
+   "title": "Linear Algebra with Applications to Biology",
+   "units": "4",
+   "description": "Introduction to linear algebra with biological, medical, and bioengineering applications. Matrix algebra, vector spaces, orthogonality, determinants, eigenvalues, eigenvectors, principal component analysis, singular value decomposition, and linear transformations. Computer labs cover mathematical and computational techniques for modeling biological systems.",
+   "prerequisites": "MAT 017C C- or better or MAT 021C C- or better or MAT 021CH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 2 hour(s).",
+   "credit_limitations": "Only 1 unit of credit for students who have completed MAT 022A.",
+   "cross_listing": "BIS 027A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2023",
+    "Winter 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 067",
+   "title": "Modern Linear Algebra",
+   "units": "4",
+   "description": "Rigorous treatment of linear algebra; topics include vector spaces, bases and dimensions, orthogonal projections, eigenvalues and eigenvectors, similarity transformations, singular value decomposition and positive definiteness.",
+   "prerequisites": "MAT 021C C- or better or MAT 021CH C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 1 unit of credit to students who have completed MAT 022A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "MAT 118A",
+   "title": "Partial Differential Equations: Elementary Methods",
+   "units": "4",
+   "description": "Derivation of partial differential equations; separation of variables; equilibrium solutions and Laplace's equation; Fourier series; method of characteristics for the one dimensional wave equation. Solution of nonhomogeneous equations.",
+   "prerequisites": "MAT 021D; (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B).",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "MAT 118B",
+   "title": "Partial Differential Equations: Eigenfunction Expansions",
+   "units": "4",
+   "description": "Sturm-Liouville Theory; selfadjoint operators; mixed boundary conditions; partial differential equations in two and three dimensions; Eigenvalue problems in circular domains; nonhomogeneous problems and the method of eigenfunction expansions; Poisson's Equations.",
+   "prerequisites": "MAT 118A.",
+   "learning_activities": "Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "MAT 118C",
+   "title": "Partial Differential Equations: Green's Functions & Transforms",
+   "units": "4",
+   "description": "Green's functions for one-dimensional problems and Poisson's equation; Fourier transforms; Green's Functions for time dependent problems; Laplace transform and solution of partial differential equations.",
+   "prerequisites": "MAT 118B.",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "MAT 119A",
+   "title": "Ordinary Differential Equations",
+   "units": "4",
+   "description": "Scalar and planar autonomous systems; nonlinear systems and linearization; existence and uniqueness of solutions; matrix solution of linear systems; phase plane analysis; stability analysis; bifurcation theory; Liapunov's method; limit cycles; Poincare Bendixon theory.",
+   "prerequisites": "MAT 021D; (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B).",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 119B",
+   "title": "Ordinary Differential Equations",
+   "units": "4",
+   "description": "Lorentz equations; Poincare maps; center manifolds and normal forms; scalar and planar maps; phase space analysis for iterated maps; period-doubling bifurcation; Lyapunov exponent; chaos and symbolic dynamics; strange attractors; fractals.",
+   "prerequisites": "MAT 119A.",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "MAT 127A",
+   "title": "Real Analysis",
+   "units": "4",
+   "description": "Real numbers, sequences, series, and continuous functions.",
+   "prerequisites": "(MAT 021C or MAT 021CH); (MAT 067 or MAT 022A or MAT 027A or BIS 027A); (MAT 108 or MAT 108V).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 127B",
+   "title": "Real Analysis",
+   "units": "4",
+   "description": "Derivatives, integrals, sequences of functions, and power series.",
+   "prerequisites": "MAT 127A.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 127C",
+   "title": "Real Analysis",
+   "units": "4",
+   "description": "Metric spaces and multi-variable calculus.",
+   "prerequisites": "MAT 127B.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 128A",
+   "title": "Numerical Analysis",
+   "units": "4",
+   "description": "Error analysis, approximation, interpolation, numerical differentiation and integration.",
+   "prerequisites": "MAT 021C; (ECS 032A or ECS 032AV or ENG 006); programming in languages such as MATLAB or Python will be used.",
+   "learning_activities": "Lecture 3 hour(s), Project.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 128B",
+   "title": "Numerical Analysis in Solution of Equations",
+   "units": "4",
+   "description": "Solution of nonlinear equations and nonlinear systems. Minimization of functions of several variables. Simultaneous linear equations. Eigenvalue problems. Linear programming.",
+   "prerequisites": "(ECS 032A or ECS 032AV or ENG 006); (MAT 022A or MAT 027A or MAT 067 or BIS 027A); methods of programming in languages such as MATLAB or Python for numerical analysis will be used.",
+   "learning_activities": "Lecture 3 hour(s), Project.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 128C",
+   "title": "Numerical Analysis in Differential Equations",
+   "units": "4",
+   "description": "Difference equations, operators, numerical solutions of ordinary and partial differential equations.",
+   "prerequisites": "(ECS 032A or ECS 032AV or ENG 006); (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B); methods of programming in languages such as MATLAB or Python for numerical analysis will be used.",
+   "learning_activities": "Lecture 3 hour(s), Project.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "MAT 129",
+   "title": "Fourier Analysis",
+   "units": "4",
+   "description": "Fourier series and integrals, orthogonal sets of functions. Topics selected from trigonometric approximation, orthogonal polynomials, applications to signal and image processing, numerical analysis, and differential equations.",
+   "prerequisites": "MAT 021D; MAT 127A; (MAT 022A or MAT 027A or MAT 067 or BIS 027A); (MAT 022B or MAT 027B or BIS 027B):",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2023",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "MAT 133",
+   "title": "Mathematical Finance",
+   "units": "4",
+   "description": "Analysis and evaluation of deterministic and random cash flow streams, yield and pricing of basic financial instruments, interest rate theory, mean-variance portfolio theory, capital asset pricing models, utility functions and general principles. MATLAB programming required.",
+   "prerequisites": "(MAT 067 or MAT 022A or MAT 027A or BIS 027A); MAT 108; MAT 135A",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "MAT 135A",
+   "title": "Probability",
+   "units": "4",
+   "description": "Probability space; discrete probability, combinatorial analysis; independence, conditional probability; random variables, discrete and continuous distributions, probability mass function, joint and marginal density functions; expectation, moments, variance, Chebyshev inequality; sums of random variables, random walk, large number law, central limit theorem.",
+   "prerequisites": "MAT 021C; (MAT 108 or MAT 108V or MAT 067).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
+   "credit_limitations": "Not open for credit to students who have completed former MAT 131.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 135B",
+   "title": "Stochastic Processes",
+   "units": "4",
+   "description": "Generating functions, branching processes, characteristic function; Markov chains; convergence of random variables, law of iterated logarithm; random processes, Brownian motion, stationary processes, renewal processes, queueing theory, martingales.",
+   "prerequisites": "MAT 135A; (MAT 022A or MAT 027A or MAT 067 or BIS 027A).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research majors.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 165",
+   "title": "Mathematics & Computers",
+   "units": "4",
+   "description": "Introduction to computational mathematics, symbolic computation, and computer generated/verified proofs in algebra, analysis and geometry. Investigation of rigorous new mathematics developed in conjunction with modern computational questions and the role that computers play in mathematical conjecture and experimentation.",
+   "prerequisites": "(MAT 127A or MAT 108 or MAT 108V or MAT 114 or MAT 115A or MAT 145); (MAT 022A or MAT 027A or MAT 067 or BIS 027A).",
+   "learning_activities": "Lecture 3 hour(s), Project.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024"
+   ]
+  },
+  {
+   "code": "MAT 167",
+   "title": "Applied Linear Algebra",
+   "units": "4",
+   "description": "Applications of linear algebra; LU and QR matrix factorizations, eigenvalue and singular value matrix decompositions.",
+   "prerequisites": "MAT 022A or MAT 027A or BIS 027A or MAT 067.",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 167V",
+   "title": "Applied Linear Algebra",
+   "units": "4",
+   "description": "Applications of linear algebra; LU and QR matrix factorizations, eigenvalue and singular value matrix decompositions.",
+   "prerequisites": "MAT 022A or MAT 027A or BIS 027A or MAT 067.",
+   "learning_activities": "Web Virtual Lecture 3 hour(s), Web Electronic Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research, Statistics, and Data Science majors.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "MAT 168",
+   "title": "Optimization",
+   "units": "4",
+   "description": "Linear programming, simplex method. Basic properties of unconstrained nonlinear problems, descent methods, conjugate direction method. Constrained minimization. Programming language required.",
+   "prerequisites": "MAT 021C; (((MAT 022A or MAT 027A or BIS 027A), (MAT 108 or MAT 108V)) or MAT 067).",
+   "learning_activities": "Lecture 3 hour(s), Extensive Problem Solving.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "MAT 168V",
+   "title": "Optimization",
+   "units": "4",
+   "description": "Linear programming, simplex method. Basic properties of unconstrained nonlinear problems, descent methods, conjugate direction method. Constrained minimization. Programming language required.",
+   "prerequisites": "MAT 021C; (((MAT 022A or MAT 027A or BIS 027A), (MAT 108 or MAT 108V)) or MAT 067).",
+   "learning_activities": "Web Virtual Lecture 3 hour(s), Web Electronic Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research, Statistics, and Data Science majors.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "MAT 170",
+   "title": "Mathematics for Data Analytics & Decision Making",
+   "units": "4",
+   "description": "Relational model; relational algebra, relational calculus, normal forms, functional and multivalued dependencies, separability. Cost benefit analysis of physical database design and reorganization. Performance via analytical modeling, simulation, and queueing theory. Block accesses; buffering; operating system contention; CPU intensive operations.",
+   "prerequisites": "MAT 167 or MAT 128B or ECS 130.",
+   "learning_activities": "Lecture 3 hour(s), Project.",
+   "enrollment_restrictions": "Pass One open to Applied Mathematics, Mathematics, Mathematics & Scientific Computation, Mathematical Analytics & Operations Research and Statistics Majors.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "NAS 005",
+   "title": "Introduction to Native American Literature",
+   "units": "4",
+   "description": "Focus on the development of writing skills through close readings and analysis of Native American literary texts, with scaffolded writing assignments to develop critical thinking and composition skills.",
+   "prerequisites": "NAS 005A (can be concurrent) or UWP 001A (can be concurrent); or completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Domestic Diversity (DD); Oral Skills (OL); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 010",
+   "title": "Statistical Thinking",
+   "units": "4",
+   "description": "Statistics and probability in daily life. Examines principles of collecting, presenting and interpreting data in order to critically assess results reported in the media; emphasis is on understanding polls, unemployment rates, health studies; understanding probability, risk and odds.",
+   "prerequisites": "Two years of high school algebra.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "credit_limitations": "No credit if student has taken STA 013 or STA 013Y or higher.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2022",
+    "Spring 2023",
+    "Fall 2023",
+    "Winter 2025",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "STA 012",
+   "title": "Introduction to Discrete Probability",
+   "units": "4",
+   "description": "Random experiments; countable sample spaces; elementary probability axioms; counting formulas; conditional probability; independence; Bayes theorem; expectation; gambling problems; binomial, hypergeometric, Poisson, geometric, negative binomial and multinomial models; limiting distributions; Markov chains. Applications in the social, biological, and engineering sciences.",
+   "prerequisites": "Two years of high school algebra.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "STA 013",
+   "title": "Elementary Statistics",
+   "units": "4",
+   "description": "Descriptive statistics; basic probability concepts; binomial, normal, Student's t, and chi-square distributions. Hypothesis testing and confidence intervals for one and two means and proportions. Regression.",
+   "prerequisites": "Two years of high school algebra or Mathematics D.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit for students who have completed STA 013V/Y, or higher.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 013V",
+   "title": "Elementary Statistics",
+   "units": "4",
+   "description": "Descriptive statistics; basic probability concepts; binomial, normal, Student's t, and chi-square distributions. Hypothesis testing and confidence intervals for one and two means and proportions. Regression.",
+   "prerequisites": "Two years of high school algebra or Mathematics D.",
+   "learning_activities": "Web Virtual Lecture 3 hour(s), Web Electronic Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit for students who have completed STA 013/Y, or higher.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "STA 013Y",
+   "title": "Elementary Statistics",
+   "units": "4",
+   "description": "Descriptive statistics; basic probability concepts; binomial, normal, Student's t, and chi-square distributions. Hypothesis testing and confidence intervals for one and two means and proportions. Regression.",
+   "prerequisites": "Two years of high school algebra or Mathematics D.",
+   "learning_activities": "Lecture 1 hour(s), Web Virtual Lecture 2 hour(s); Discussion 1 hour(s).",
+   "credit_limitations": "No credit if student has taken STA 013, or higher.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2023",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "STA 015A",
+   "title": "Introduction to Statistical Data Science I",
+   "units": "4",
+   "description": "Principles of descriptive statistics. Concepts of randomness, probability models, sampling variability, hypothesis tests and confidence interval.",
+   "prerequisites": "Two years of high school algebra or Mathematics D.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken STA 013 or STA 032 or STA 100.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "STA 015B",
+   "title": "Introduction to Statistical Data Science II",
+   "units": "4",
+   "description": "Programming in R; Summarization and visualization of different data types; Concepts of correlation, regression, classification and clustering.",
+   "prerequisites": "STA 015A C- or better or STA 013 C- or better or STA 032 C- or better or STA 100 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL)."
+  },
+  {
+   "code": "STA 015C",
+   "title": "Introduction to Statistical Data Science III",
+   "units": "4",
+   "description": "Classical and Bayesian inference procedures in parametric statistical models. Nonparametric methods; resampling techniques; missing data. Use of statistical software.",
+   "prerequisites": "STA 015B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "STA 032",
+   "title": "Gateway to Statistical Data Science",
+   "units": "4",
+   "description": "Probability concepts; programming in R; exploratory data analysis; sampling distribution; estimation and inference; linear regression; simulations; resampling methods. Alternative to STA 013 for students with a background in calculus and programming.",
+   "prerequisites": "MAT 016B C- or better or MAT 017B C- or better or MAT 019B C- or better or MAT 021B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "credit_limitations": "Only 2 units of credit allowed to students who have taken STA 013; not open for credit to students who have taken STA 100.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 035A",
+   "title": "Statistical Data Science I",
+   "units": "4",
+   "description": "Principles of descriptive statistics; basic R programming; probability models; sampling variability; hypothesis tests; confidence intervals; statistical simulation.",
+   "prerequisites": "MAT 016A (can be concurrent) or MAT 017A (can be concurrent) or MAT 019A (can be concurrent) or MAT 021A (can be concurrent).",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken STA 032 or STA 100; only 2 units of credit for students who have taken STA 013.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 035B",
+   "title": "Statistical Data Science II",
+   "units": "4",
+   "description": "Advanced programming and data manipulation in R. Principles of data visualization. Concepts of correlation, regression, analysis of variance, nonparametrics.",
+   "prerequisites": "(STA 013 C- or better or STA 013Y C- or better; ECS 032A C- or better or ECS 032AV C- or better) or STA 032 C- or better or STA 035A C- or better or STA 100 C- or better; MAT 016B or MAT 017B { can be concurrent } or MAT 019B { can be concurrent } or MAT 021B { can be concurrent }",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "enrollment_restrictions": "During winter quarter, Pass One restricted to Data Science majors only.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Visual Literacy (VL).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 035C",
+   "title": "Statistical Data Science III",
+   "units": "4",
+   "description": "Introduction to statistical learning; Bayesian paradigm; model selection; simultaneous inference; bootstrap and cross validation; classification and clustering methods; PCA; nonparametric smoothing techniques.",
+   "prerequisites": "STA 035B C- or better; (MAT 016B C- or better or MAT 017B C- or better or MAT 019B C- or better or MAT 021B C- or better).",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "STA 090X",
+   "title": "Seminar",
+   "units": "1-2",
+   "description": "Examination of a special topic in a small group setting.",
+   "prerequisites": "Consent of instructor; high school algebra.",
+   "learning_activities": "Seminar 1-2 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "STA 092",
+   "title": "Internship in Statistics",
+   "units": "1-12",
+   "description": "Work experience in Statistics. Supervised internship, on or off campus in areas of Statistics including data analysis, data science, machine learning, optimization, quantitative finance, geographic information systems, engineering, or statistics applications in other fields of inquiry. Final written report on internship experience required.",
+   "prerequisites": "Consent of instructor.",
+   "learning_activities": "Internship.",
+   "grade_mode": "P/NP only."
+  },
+  {
+   "code": "STA 098",
+   "title": "Directed Group Study",
+   "units": "1-5",
+   "description": "Directed group study.",
+   "prerequisites": "Consent of instructor.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "STA 099",
+   "title": "Special Study for Undergraduates",
+   "units": "1-5",
+   "description": "Special study for undergraduates.",
+   "prerequisites": "Consent of instructor.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "STA 100",
+   "title": "Applied Statistics for Biological Sciences",
+   "units": "4",
+   "description": "Descriptive statistics, probability, sampling distributions, estimation, hypothesis testing, contingency tables, ANOVA, regression; implementation of statistical methods using computer package.",
+   "prerequisites": "MAT 016B C- or better or MAT 017B C- or better or MAT 019B C- or better or MAT 021B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "credit_limitations": "Only 2 units credit allowed to students who have taken STA 013, STA 032 or 103; not open for credit to students who have taken STA 102.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 101",
+   "title": "Advanced Applied Statistics for the Biological Sciences",
+   "units": "4",
+   "description": "Basic experimental designs, two-factor ANOVA without interactions, repeated measures ANOVA, ANCOVA, random effects vs. fixed effects, multiple regression, basic model building, resampling methods, multiple comparisons, multivariate methods, generalized linear models, Monte Carlo simulations.",
+   "prerequisites": "STA 035B C- or better or STA 100 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024"
+   ]
+  },
+  {
+   "code": "STA 103",
+   "title": "Applied Statistics for Business & Economics",
+   "units": "4",
+   "description": "Descriptive statistics; probability; random variables; expectation; binomial, normal, Poisson, other univariate distributions; joint distributions; sampling distributions, central limit theorem; properties of estimators; linear combinations of random variables; testing and estimation; Minitab computing package. May be taught abroad.",
+   "prerequisites": "(STA 013 C- or better or STA 013V C- or better or STA 013Y C- or better or STA 032 C- or better or STA 035B C- or better or STA 100 C- or better); (MAT 016B C- or better or MAT 017B C- or better or MAT 019B C- or better or MAT 021B C- or better).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Only 2 units credit to students who have completed STA 100.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 104",
+   "title": "Applied Statistical Methods: Nonparametric Statistics",
+   "units": "4",
+   "description": "Sign and Wilcoxon tests, Walsh averages. Two-sample procedures. Inferences concerning scale. Kruskal-Wallis test. Measures of association. Chi square and Kolmogorov-Smirnov tests.",
+   "prerequisites": "STA 013 C- or better or STA 013V C- or better or STA 013Y C- or better or STA 032 C- or better or STA 035B C- or better or STA 100 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 106",
+   "title": "Applied Statistical Methods: Analysis of Variance",
+   "units": "4",
+   "description": "Basics of experimental design. One-way and two-way fixed effects analysis of variance models. Randomized complete and incomplete block design. Multiple comparisons procedures. One-way random effects model.",
+   "prerequisites": "STA 013 C- or better or STA 013V C- or better or STA 013Y C- or better or STA 032 C- or better or STA 035B C- or better or STA 100 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Statistics & Data Science majors and Statistics & Biostatistics graduate students.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 108",
+   "title": "Applied Statistical Methods: Regression Analysis",
+   "units": "4",
+   "description": "Simple linear regression, variable selection techniques, stepwise regression, analysis of covariance, influence measures, computing packages.",
+   "prerequisites": "STA 013 C- or better or STA 013V C- or better or STA 013Y C- or better or STA 032 C- or better or STA 035B C- or better or STA 100 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Statistics & Data Science majors and Statistics & Biostatistics graduate students.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL); Scientific Literacy (SL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 109",
+   "title": "Fundamentals of Statistical Learning",
+   "units": "4",
+   "description": "Principles of supervised and unsupervised statistical learning. Regularization and cross validation; classification, clustering and dimension reduction techniques; nonparametric smoothing methods.",
+   "prerequisites": "STA 015C C- or better or STA 106 C- or better or STA 108 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken STA 142A or ECS 171; only 2 units credit for students who have taken STA 035C.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "STA 130A",
+   "title": "Mathematical Statistics: Brief Course",
+   "units": "4",
+   "description": "Basic probability, densities and distributions, mean, variance, covariance, Chebyshev's inequality, some special distributions, sampling distributions, central limit theorem and law of large numbers, point estimation, some methods of estimation, interval estimation, confidence intervals for certain quantities, computing sample sizes.",
+   "prerequisites": "(MAT 016C C- or better or MAT 017C C- or better or MAT 019C C- or better or MAT 021C C- or better); (STA 013 C- or better or STA 013V C- or better or STA 013Y C- or better or STA 032 C- or better or STA 035B C- or better or STA 100 C- or better).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Statistics majors.",
+   "credit_limitations": "Only 2 units of credit allowed to students who have taken STA 131A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 130B",
+   "title": "Mathematical Statistics: Brief Course",
+   "units": "4",
+   "description": "Transformed random variables, large sample properties of estimates. Basic ideas of hypotheses testing, likelihood ratio tests, goodness-of-fit tests. General linear model, least squares estimates, Gauss-Markov theorem. Analysis of variance, F-test. Regression and correlation, multiple regression. Selected topics.",
+   "prerequisites": "STA 130A C- or better or STA 131A C- or better or MAT 135A C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Statistics majors.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 131A",
+   "title": "Introduction to Probability Theory",
+   "units": "4",
+   "description": "Fundamental concepts of probability theory, discrete and continuous random variables, standard distributions, moments and moment-generating functions, laws of large numbers and the central limit theorem.",
+   "prerequisites": "MAT 021C C- or better; (MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better); MAT 021D strongly recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "credit_limitations": "Not open for credit to students who have completed MAT 135A.",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 131B",
+   "title": "Introduction to Mathematical Statistics",
+   "units": "4",
+   "description": "Sampling, methods of estimation, bias-variance decomposition, sampling distributions, Fisher information, confidence intervals, and some elements of hypothesis testing.",
+   "prerequisites": "STA 131A C- or better or MAT 135A C- or better; consent of instructor.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 131C",
+   "title": "Introduction to Mathematical Statistics",
+   "units": "4",
+   "description": "Testing theory, tools and applications from probability theory, Linear model theory, ANOVA, goodness-of-fit.",
+   "prerequisites": "STA 131B C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "STA 135",
+   "title": "Multivariate Data Analysis",
+   "units": "4",
+   "description": "Multivariate normal distribution; Mahalanobis distance; sampling distributions of the mean vector and covariance matrix; Hotellings T2; simultaneous inference; one-way MANOVA; discriminant analysis; principal components; canonical correlation; factor analysis. Intensive use of computer analyses and real data sets.",
+   "prerequisites": "(STA 130B C- or better or STA 131B C- or better); (MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better); MAT 167 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 137",
+   "title": "Applied Time Series Analysis",
+   "units": "4",
+   "description": "Time series relationships; univariate time series models: trend, seasonality, correlated errors; regression with correlated errors; autoregressive models; autoregressive moving average models; spectral analysis: cyclical behavior and periodicity, measures of periodicity, periodogram; linear filtering; prediction of time series; transfer function models.",
+   "prerequisites": "STA 108 C- or better; (MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better).",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 138",
+   "title": "Analysis of Categorical Data",
+   "units": "4",
+   "description": "Varieties of categorical data, cross-classifications, contingency tables, tests for independence. Multidimensional tables and log-linear models, maximum likelihood estimation; tests of goodness-of-fit. Logit models, linear logistic models. Analysis of incomplete tables. Packaged computer programs, analysis of real data.",
+   "prerequisites": "(STA 130B or STA 131B) or (STA 106, STA 108).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 141A",
+   "title": "Fundamentals of Statistical Data Science",
+   "units": "4",
+   "description": "Introduction to computing for data analysis & visualization, and simulation, using a high-level language (e.g., R). Computational reasoning, computationally intensive statistical methods, reading tabular & non-standard data.",
+   "prerequisites": "STA 108 C- or better or STA 106 C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Statistics & Data Science majors and Statistics & Biostatistics graduate students.",
+   "credit_limitations": "Not open for credit to students who have taken STA 141 or STA 242.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 141B",
+   "title": "Data & Web Technologies for Data Analysis",
+   "units": "4",
+   "description": "Essentials of using relational databases and SQL. Processing data in blocks. Scraping Web pages and using Web services/APIs. Basics of text mining. Interactive data visualization with Web technologies. Computational data workflow and best practices. Statistical methods.",
+   "prerequisites": "STA 141A C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One and Pass Two restricted to Statistics majors and graduate students in Statistics and Biostatistics. Open to all students during Open Registration.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 141C",
+   "title": "Big Data & High Performance Statistical Computing",
+   "units": "4",
+   "description": "High-performance computing in high-level data analysis languages; different computational approaches and paradigms for efficient analysis of big data; interfaces to compiled languages; R and Python programming languages; high-level parallel computing; MapReduce; parallel algorithms and reasoning.",
+   "prerequisites": "STA 141B C- or better or (STA 141A C- or better, (ECS 010 C- or better or ECS 032A C- or better or ECS 032AV C- or better)).",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One and Pass Two restricted to Statistics majors and graduate students in Statistics and Biostatistics; open to all students during Open registration.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 142A",
+   "title": "Statistical Learning I",
+   "units": "4",
+   "description": "Fundamental concepts and methods in statistical learning with emphasis on supervised learning. Principles, methodologies and applications of parametric and nonparametric regression, classification, resampling and model selection techniques.",
+   "prerequisites": "STA 141A C- or better; (STA 130A C- or better or STA 131A C- or better or MAT 135A C- or better); (MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better); STA 131A or MAT 135A preferred; MAT 167 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Statistics majors.",
+   "credit_limitations": "Only 2 units of credit for students who have previously taken ECS 171.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 142B",
+   "title": "Statistical Learning II",
+   "units": "4",
+   "description": "Fundamental concepts and methods in statistical learning with emphasis on unsupervised learning. Principles, methodologies and applications of clustering methods, dimension reduction and manifold learning techniques, graphical models and latent variables modeling..",
+   "prerequisites": "STA 141A C- or better; (STA 130A C- or better or STA 131A C- or better or MAT 135A C- or better); (MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better; STA 131A or MAT 135A preferred; MAT 167 recommended.",
+   "learning_activities": "Lecture 3 hour(s), Discussion 1 hour(s).",
+   "enrollment_restrictions": "Pass One restricted to Statistics majors.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "STA 144",
+   "title": "Sampling Theory of Surveys",
+   "units": "4",
+   "description": "Simple random, stratified random, cluster, and systematic sampling plans; mean, proportion, total, ratio, and regression estimators for these plans; sample survey design, absolute and relative error, sample size selection, strata construction; sampling and nonsampling sources of error.",
+   "prerequisites": "(STA 130B or STA 131B) or (STA 106, STA 108).",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "STA 145",
+   "title": "Bayesian Statistical Inference",
+   "units": "4",
+   "description": "Subjective probability, Bayes Theorem, conjugate priors, non-informative priors, estimation, testing, prediction, empirical Bayes methods, properties of Bayesian procedures, comparisons with classical procedures, approximation techniques, Gibbs sampling, hierarchical Bayesian analysis, applications, computer implemented data analysis.",
+   "prerequisites": "STA 130A C- or better or STA 131A C- or better or MAT 135A C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Laboratory 1 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE); Quantitative Literacy (QL).",
+   "offered": [
+    "Spring 2023",
+    "Spring 2024",
+    "Winter 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 160",
+   "title": "Practice in Statistical Data Science",
+   "units": "4",
+   "description": "Principles and practice of interdisciplinary, collaborative data analysis; complete case study review and team data analysis project.",
+   "prerequisites": "STA 141A C- or better.",
+   "learning_activities": "Lecture 3 hour(s), Discussion/Laboratory 1 hour(s).",
+   "enrollment_restrictions": "Open to undergraduate Statistics and Data Science majors.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2024",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STA 190X",
+   "title": "Seminar",
+   "units": "1-2",
+   "description": "In-depth examination of a special topic in a small group setting.",
+   "prerequisites": "STA 013 or STA 013V or STA 013Y or STA 032 or STA 100 or STA 103.",
+   "learning_activities": "Seminar 1-2 hour(s).",
+   "grade_mode": "Letter."
+  },
+  {
+   "code": "STA 192",
+   "title": "Internship in Statistics",
+   "units": "1-12",
+   "description": "Work experience in statistics.",
+   "prerequisites": "Consent of instructor; upper division standing.",
+   "learning_activities": "Internship 3-36 hour(s), Term Paper.",
+   "grade_mode": "Pass/No Pass only."
+  },
+  {
+   "code": "STA 194HA",
+   "title": "Special Studies for Honors Students",
+   "units": "4",
+   "description": "Directed reading, research and writing, culminating in the completion of a senior honors thesis or project under direction of a faculty advisor.",
+   "prerequisites": "Senior qualifying for honors.",
+   "learning_activities": "Independent Study 12 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "STA 194HB",
+   "title": "Special Studies for Honors Students",
+   "units": "4",
+   "description": "Directed reading, research and writing, culminating in the completion of a senior honors thesis or project under direction of a faculty advisor.",
+   "prerequisites": "Senior qualifying for honors.",
+   "learning_activities": "Independent Study 12 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Science & Engineering (SE)."
+  },
+  {
+   "code": "STA 198",
+   "title": "Directed Group Study",
+   "units": "1-5",
+   "description": "Directed group study.",
+   "prerequisites": "Consent of instructor.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "STA 199",
+   "title": "Special Study for Advanced Undergraduates",
+   "units": "1-5",
+   "description": "Special study for advanced undergraduates.",
+   "prerequisites": "Consent of instructor.",
+   "learning_activities": "Variable.",
+   "grade_mode": "Pass/No Pass only.",
+   "offered": [
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "STS 101",
+   "title": "Data & Society",
+   "units": "4",
+   "description": "Basic concepts in data science from a socio-cultural perspective. Identifying data stakeholders and their biases, reading and evaluating data documentation, exploring data through analysis and visualization, identifying knowledge gaps, and assessing data ethics.",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Social Sciences (SS); Quantitative Literacy (QL).",
+   "offered": [
+    "Winter 2024",
+    "Fall 2024",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "STS 101V",
+   "title": "Data & Society",
+   "units": "4",
+   "description": "Basic concepts in data science from a socio-cultural perspective. Identifying data stakeholders and their biases, reading and evaluating data documentation, exploring data through analysis and visualization, identifying knowledge gaps, and assessing data ethics.",
+   "learning_activities": "Web Electronic Discussion 1 hour(s), Web Virtual Lecture 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Social Sciences (SS); Quantitative Literacy (QL)."
+  },
+  {
+   "code": "UWP 001",
+   "title": "Introduction to Academic Literacies",
+   "units": "4",
+   "description": "Introduction to reading and composing processes and key rhetorical concepts for academic literacies. Multiple drafts of composing projects in a variety of genres and modes with feedback from peers and the instructor.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 4 hour(s).",
+   "credit_limitations": "Not open for credit to students who have taken UWP 001Y or UWP 001V.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 001A",
+   "title": "Writers’ Workshop",
+   "units": "2",
+   "description": "Writing course focuses on the development of writing and revision strategies, exploring ways to understand a writing task; to develop appropriate content for a writing task; to revise content to reflect competence as a communicator.",
+   "prerequisites": "Has not yet completed the Entry Level Writing Requirement (ELWR) required and concurrent enrollment in (UWP 001 (can be concurrent) or UWP 001V (can be concurrent) or UWP 001Y (can be concurrent));",
+   "learning_activities": "Discussion/Laboratory 2 hour(s).",
+   "enrollment_restrictions": "Concurrent enrollment in a lower division writing course required, preferably UWP 001; if necessary, based upon demand and academic advisor approval, students may concurrently enroll in an equivalent course instead; e.g., ENL 003 or NAS 005.",
+   "grade_mode": "Letter.",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 001V",
+   "title": "Introduction to Academic Literacies: Online",
+   "units": "4",
+   "description": "Introduction to reading and composing processes and key rhetorical concepts for academic literacies. Multiple drafts of composing projects in a variety of genres and modes with feedback from peers and the instructor.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Web Virtual Lecture 2 hour(s), Web Electronic Discussion 2 hour(s).",
+   "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001Y.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 001Y",
+   "title": "Introduction to Academic Literacies",
+   "units": "4",
+   "description": "Introduction to reading and composing processes and key rhetorical concepts for academic literacies. Multiple drafts of composing projects in a variety of genres and modes with feedback from peers and the instructor.",
+   "prerequisites": "Completion of Entry Level Writing Requirement (ELWR).",
+   "learning_activities": "Lecture/Discussion 2 hour(s), Web Electronic Discussion 2 hour(s).",
+   "credit_limitations": "Not open to students who have taken UWP 001 or UWP 001V.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 101",
+   "title": "Advanced Composition",
+   "units": "4",
+   "description": "Instruction for students in all disciplines in advanced principles of academic and professional writing. Focus on writing tasks both within and beyond the academy. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 101V",
+   "title": "Advanced Composition",
+   "units": "4",
+   "description": "Instruction for students in all disciplines in advanced principles of academic and professional writing. Focus on writing tasks both within and beyond the academy.",
+   "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better; upper division standing.",
+   "learning_activities": "Extensive Writing, Web Electronic Discussion 3 hour(s).",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 101Y",
+   "title": "Advanced Composition",
+   "units": "4",
+   "description": "Instruction for students in all disciplines in advanced principles of academic and professional writing. Focus on writing tasks both within and beyond the academy.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or ENL 003 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 102A",
+   "title": "Writing in the Disciplines: Special Topics",
+   "units": "4",
+   "description": "Advanced instruction in writing in that discipline and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors or to students concurrently enrolled in an upper division course in a specific academic discipline or interdisciplinary field.",
+   "repeat_credit": "May be repeated 1 time(s) when taken in conjunction with a different subject-matter course.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2023",
+    "Spring 2023"
+   ]
+  },
+  {
+   "code": "UWP 102B",
+   "title": "Writing in the Disciplines: Biology",
+   "units": "4",
+   "description": "Advanced instruction in writing in biology.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in a biological science or to students concurrently enrolled in an upper division biological science course.",
+   "credit_limitations": "Not open for credit to students who have completed ENL 102B.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 102C",
+   "title": "Writing in the Disciplines: History",
+   "units": "4",
+   "description": "Advanced instruction in writing in history.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in history or to students concurrently enrolled in an upper division course accepted for the history major.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2023",
+    "Fall 2023",
+    "Winter 2024",
+    "Fall 2024",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "UWP 102D",
+   "title": "Writing in the Disciplines: International Relations",
+   "units": "4",
+   "description": "Advanced instruction in writing in international relations.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in international relations or to students concurrently enrolled in an upper division course accepted for the major.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Spring 2023"
+   ]
+  },
+  {
+   "code": "UWP 102E",
+   "title": "Writing in the Disciplines: Engineering",
+   "units": "4",
+   "description": "Advanced instruction in writing in engineering.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to upper division students in the College of Engineering and to students enrolled in an upper division engineering or computer science course for the major.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 102F",
+   "title": "Writing in the Disciplines: Food Science & Technology",
+   "units": "4",
+   "description": "Advanced instruction in writing in food science & technology.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors in food science and technology and to students concurrently enrolled in an upper division course in food science and technology.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Spring 2024"
+   ]
+  },
+  {
+   "code": "UWP 102G",
+   "title": "Writing in the Disciplines: Environmental Writing",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in the fields of environmental study, policy, or advocacy.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to students with upper division coursework with an environmental focus.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "UWP 102H",
+   "title": "Writing in the Disciplines: Human Development & Psychology",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in Human Development & Psychology.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Human Development or Psychology.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 102I",
+   "title": "Writing in the Disciplines: Ethnic Studies",
+   "units": "4",
+   "description": "Advanced instruction in cross-disciplinary writing about race and ethnicity and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors in ethnic studies, or students with upper division coursework focusing on race and ethnicity.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102J",
+   "title": "Writing in the Disciplines: Fine Arts",
+   "units": "4",
+   "description": "Advanced instruction in writing about the arts and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Art History, Art Studio, Design, Music, or Theater & Dance.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 102K",
+   "title": "Writing in the Disciplines: Sociology",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in Sociology and related academic and professional fields.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors in Sociology or to students concurrently enrolled in an upper division Sociology course.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Winter 2023",
+    "Spring 2023",
+    "Winter 2024",
+    "Spring 2024"
+   ]
+  },
+  {
+   "code": "UWP 102L",
+   "title": "Writing in the Disciplines: Film Studies",
+   "units": "4",
+   "description": "Advanced instruction in writing about film and practice in effective styles of communication. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to majors and minors or to students concurrently enrolled in an upper division course in Film Studies, Technocultural Studies, English, American Studies, or any other upper division course that includes the analysis and understanding of film as a medium.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A in the same academic field.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Fall 2023",
+    "Fall 2024",
+    "Fall 2025"
+   ]
+  },
+  {
+   "code": "UWP 102M",
+   "title": "Writing in the Disciplines: Community & Regional Development",
+   "units": "4",
+   "description": "Advanced instruction in writing in the Community & Regional Development discipline and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to upper division Community and Regional Development majors and minors or upper division students concurrently enrolled in an upper division Community and Regional Development course.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); American Cultures, Governance, & History (ACGH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102N",
+   "title": "Writing in the Disciplines: Anthropology",
+   "units": "4",
+   "description": "Advanced instruction in writing and practice in effective styles of communication in Anthropology and related academic and professional fields.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; 4 or 5 on AP English Lit and Comp exam; or 6 or better on IB HL English Exam.",
+   "learning_activities": "Lecture 3 hour(s), Term Paper.",
+   "enrollment_restrictions": "Restricted to upper division standing; Anthropology Major or Minor.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE)."
+  },
+  {
+   "code": "UWP 102O",
+   "title": "Writing in Human Rights Studies",
+   "units": "4",
+   "description": "Rhetorical concepts and processes applied to writing in Human Rights Studies through exploration of policy briefs, academic articles, journalism, and testimony. How authors use writing to inform readers, press the audience to empathize with others, reflect on the past, learn about injustices, and propose solutions.",
+   "prerequisites": "UWP 001 C- or better; or UWP 001V C- or better; or UWP 001Y C- or better; or ENL 003 C- or better or ENL 003V C- or better or NAS 005 C- or better or NAS 005V C- or better; or COM 001 C- or better; or COM 002 C- or better; or COM 003 C- or better; or COM 004 C- or better; upper-division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Writing Experience (WE).",
+   "offered": [
+    "Spring 2024",
+    "Fall 2024",
+    "Winter 2025",
+    "Spring 2025",
+    "Winter 2026"
+   ]
+  },
+  {
+   "code": "UWP 104A",
+   "title": "Writing in the Professions: Business Writing",
+   "units": "4",
+   "description": "Effective communication in and for organizations, including corporations, government agencies, and non-profit. Suitable for students entering careers such as management, public relations, and grant writing.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104AY or UWP 104AV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104AV",
+   "title": "Writing in the Professions: Business Writing",
+   "units": "4",
+   "description": "Effective communication in and for organizations, including corporations, government agencies, and nonprofit. Suitable for students entering careers such as management, public relations, and grant writing.",
+   "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104A or 104AY.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104AY",
+   "title": "Writing in the Professions: Business Writing",
+   "units": "4",
+   "description": "Effective communication in and for organizations, including corporations, government agencies, and nonprofit. Suitable for students entering careers such as management, public relations, and grant writing.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104A or UWP 104AV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104B",
+   "title": "Writing in the Professions: Law",
+   "units": "4",
+   "description": "Advanced principles of critical thinking, argumentation, and style, with special emphasis on their application in the legal profession. Suitable for students planning careers in law, business, administration, or management.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104C",
+   "title": "Writing in the Professions: Journalism",
+   "units": "4",
+   "description": "Non-fiction for magazines and newspapers, with attention to style and language. Emphasis on research, interviewing, market analysis, and query letters. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104D",
+   "title": "Writing in the Professions: Elementary & Secondary Education",
+   "units": "4",
+   "description": "Advanced expository writing in the contemporary American classroom. Strongly recommended for teaching credential candidates.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104E",
+   "title": "Writing in the Professions: Science",
+   "units": "4",
+   "description": "Writing abstracts, research proposals, scientific papers, other forms of scientific communication. Presenting data graphically. Primarily for students engaged in or planning careers in basic or applied research.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing or enrollment in a graduate science curriculum.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104F",
+   "title": "Writing in the Professions: Health",
+   "units": "4",
+   "description": "Advanced expository writing common in the health professions, emphasizing effective communication between the writer and different audiences. Topics relate to health, disability, and disease. Suitable for students planning careers in professions such as medicine, dentistry, physical therapy, optometry.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104FY or UWP 104FV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104FV",
+   "title": "Writing in the Professions: Health",
+   "units": "4",
+   "description": "Advanced expository writing common in the health professions, emphasizing effective communication between the writer and different audiences. Topics relate to health, disability, and disease. Suitable for students planning careers in professions such as medicine, dentistry, physical therapy, optometry.",
+   "prerequisites": "UWP 001 C- or better or UWP 001Y C- or better or UWP 001V C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Web Virtual Lecture 1.5 hour(s), Web Electronic Discussion 1.5 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FY.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104FY",
+   "title": "Writing in the Professions: Health",
+   "units": "4",
+   "description": "Advanced expository writing common in the health professions, emphasizing effective communication between the writer and different audiences. Topics relate to health, disability, and disease. Suitable for students planning careers in professions such as medicine, dentistry, physical therapy, optometry.",
+   "prerequisites": "UWP 001 C- or better; UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 1.50 hour(s), Web Electronic Discussion 1.50 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104F or UWP 104FV.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104I",
+   "title": "Writing in the Professions: Internships",
+   "units": "4",
+   "description": "Advanced instruction in writing in the workplace, including public and private sectors, government agencies, profit and non-profit organizations. Collaborative work and practice in effective styles of communication.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "enrollment_restrictions": "Open to students concurrently enrolled in an internship and to Contemporary Leadership minors.",
+   "credit_limitations": "Not open for credit to students who have completed UWP 102A.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Fall 2022",
+    "Spring 2023",
+    "Spring 2024",
+    "Spring 2025"
+   ]
+  },
+  {
+   "code": "UWP 104J",
+   "title": "Writing in the Professions: Writing for Social Justice",
+   "units": "4",
+   "description": "Advanced instruction in writing for Social Justice, using an interdisciplinary approach combining feminist, critical race, ethnic, cultural, and transnational studies; practice in techniques of research and styles of communication for diverse audiences. Suitable for activists in community organizing, non-profits, politics. May be taught abroad.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  },
+  {
+   "code": "UWP 104T",
+   "title": "Writing in the Professions: Technical Writing",
+   "units": "4",
+   "description": "Communicating effectively about technology and other technical subjects to varied audiences for varied purposes. Suitable for students entering professions that require communicating technical information to subject matter experts, managers, technicians, and non-specialists.",
+   "prerequisites": "UWP 001 C- or better or UWP 001V C- or better or UWP 001Y C- or better or ENL 003 C- or better or ENL 003V C- or better or COM 001 C- or better or COM 002 C- or better or COM 003 C- or better or COM 004 C- or better or NAS 005 C- or better or NAS 005V C- or better; and upper division standing.",
+   "learning_activities": "Lecture/Discussion 3 hour(s), Extensive Writing.",
+   "credit_limitations": "Not open for credit to students who have taken UWP 104A prior to fall 2012.",
+   "grade_mode": "Letter.",
+   "general_education": "Arts & Humanities (AH); Writing Experience (WE).",
+   "offered": [
+    "Winter 2025",
+    "Spring 2025",
+    "Fall 2025",
+    "Winter 2026",
+    "Winter 2027"
+   ]
+  }
+ ]
+}
