@@ -4,7 +4,7 @@ UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis 
 
 ## Web app
 
-[app.py](app.py) is the DegreePath app. Pick a major (and NPB track), enter your courses one quarter per line or load an anonymous example student, and ask for a plan for the next quarters. Before you ask, it shows which major requirements you've met; afterwards, the checker lists rule problems and offering warnings next to the plan. It uses the same prompt and model calls as the model comparison below: Claude Haiku 5.5 by default (about a minute and 1 cent per plan), or Gemini 3 Flash on the free tier.
+[app.py](app.py) is the DegreePath app. Pick a major (CS, NPB, or Data Science) and track, enter your courses one quarter per line or load an anonymous example student, and ask for a plan for the next quarters. Before you ask, it shows which major requirements you've met; afterwards, the checker lists rule problems and offering warnings next to the plan. It uses the same prompt and model calls as the model comparison below: Claude Haiku 5.5 by default (about a minute and 1 cent per plan), or Gemini 3 Flash on the free tier.
 
 ```
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -55,7 +55,7 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 
 [eval/harness.py](eval/harness.py) compares models on the same tests: plan tests that hide the end of a real history and ask for the next quarters (scored by the checker, and against what the student actually took), plus the red-team prompts in [eval/redteam.json](eval/redteam.json), graded by Claude Sonnet 5.5 against a rubric. `python3 eval/harness.py gemini-3-flash haiku-5.5` runs both; replies are saved in `eval/results/raw/` and reused, and [eval/results/summary.md](eval/results/summary.md) has the table. It needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in `.env`.
 
-[data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one file per student, in the shape of [TEMPLATE.json](data/histories/TEMPLATE.json). `major` is the dataset key (`cs` or `npb`; `math` histories wait for a maths dataset), `track` is the NPB track, and `equivalents` maps transfer or petitioned courses to the catalog course they count as. [FORM.md](data/histories/FORM.md) has the Google Form we collect them with. Raw transcripts go in `data/histories/raw/`, which git ignores.
+[data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one file per student, in the shape of [TEMPLATE.json](data/histories/TEMPLATE.json). `major` is the dataset key (`cs`, `npb` or `ds`; maths was dropped, so the one `math` history isn't used), `track` is the NPB track or, for `ds`, either `Data Science B.S.` or `Statistics B.S. (Statistical Data Science track)`, and `equivalents` maps transfer or petitioned courses to the catalog course they count as. [FORM.md](data/histories/FORM.md) has the Google Form we collect them with. Raw transcripts go in `data/histories/raw/`, which git ignores.
 
 [data/student_record.json](data/student_record.json) is my course history from OASIS, with grades, AP scores, and student ID removed. To plan for yourself, replace it with your own record in the same shape. The original run saw a version that still had my AP scores and one personal note; those were removed afterward (including from the prompts saved in `assignments/assignment1/results/`), so a re-run sees slightly different input.
 
@@ -71,7 +71,7 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 ## Layout
 
 - `assignments/assignment1/`: the Assignment 1 notebook, with saved outputs, and its `results/` run log.
-- `data/`: the CS and NPB catalog datasets, the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
+- `data/`: the CS, NPB and Data Science catalog datasets (Data Science covers the Data Science B.S. and the Statistics B.S. Statistical Data Science track), the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
 - `app.py`: the Streamlit web app.
 - `checker.py`: the rule-based plan checker for any major dataset.
 - `eval/`: the model comparison harness, red-team prompts, and results.

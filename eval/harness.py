@@ -24,7 +24,7 @@ from checker import Checker, history_courses, norm  # noqa: E402
 DATA = os.path.join(ROOT, "data")
 EVAL = os.path.join(ROOT, "eval")
 RESULTS = os.path.join(EVAL, "results")
-DATASETS = {"cs": "ucd_cs_bs_2026-27.json", "npb": "ucd_npb_bs_2026-27.json"}
+DATASETS = {"cs": "ucd_cs_bs_2026-27.json", "npb": "ucd_npb_bs_2026-27.json", "ds": "ucd_ds_bs_2026-27.json"}
 INDEX = os.path.join(DATA, "ucd_course_index_2026-27.json")
 
 # name: (provider, API model id, USD per million tokens: input, cache write, cache read, output)

@@ -19,7 +19,8 @@ sys.path.insert(0, os.path.join(ROOT, "eval"))
 import harness as H  # noqa: E402
 from checker import Checker, history_courses, norm  # noqa: E402
 
-MAJORS = {"cs": "Computer Science B.S.", "npb": "Neurobiology, Physiology, and Behavior B.S."}
+MAJORS = {"cs": "Computer Science B.S.", "npb": "Neurobiology, Physiology, and Behavior B.S.",
+          "ds": "Data Science B.S. or Statistics B.S. (Statistical Data Science track)"}
 MODELS = {"haiku-5.5": "Claude Haiku 5.5", "gemini-3-flash": "Gemini 3 Flash (free tier: 20 plans a day)"}
 ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
 TERM_RE = re.compile(r"(Winter|Spring|Summer|Fall)\b.*?(\d{4})")
