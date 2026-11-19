@@ -182,21 +182,13 @@ CS = {
         "appear in the major requirements or their prerequisites. " + NOT_COVERED
     ),
     "subjects": ["ecs", "mat", "sta", "lin", "psc", "ecn", "eec", "sts", "uwp", "phy", "com"],
-    "extra_courses": {
-        "MAT": ["MAT 021A", "MAT 021B", "MAT 021C", "MAT 021D", "MAT 022A", "MAT 022AL", "MAT 022B", "MAT 027A",
-                "MAT 067"],
-        "STA": ["STA 013", "STA 032", "STA 035A", "STA 035B", "STA 100", "STA 106", "STA 108", "STA 131A",
-                "STA 131B", "STA 131C", "STA 141A", "STA 141B", "STA 141C", "STA 142A", "STA 142B"],
-        "LIN": ["LIN 001", "LIN 001Y", "LIN 127", "LIN 177"],
-        "PSC": ["PSC 001", "PSC 100", "PSC 101", "PSC 120"],
-        "ECN": ["ECN 122"],
-        "EEC": ["EEC 100", "EEC 161", "EEC 170", "EEC 171", "EEC 172"],
-        "STS": ["STS 115"],
-        "PHY": ["PHY 009A", "PHY 009B", "PHY 009C", "PHY 009HA", "PHY 009D"],
-        "COM": ["COM 002"],
-    },
-    "whole_subjects": {"ECS": (0, 199), "MAT": (100, 189)},
-    "uwp_numbers": (1, 101, 102, 104),
+    "referenced": ["MAT 021A", "MAT 021B", "MAT 021C", "MAT 021D", "MAT 022A", "MAT 022AL", "MAT 022B",
+                   "MAT 027A", "MAT 067", "STA 013", "STA 032", "STA 035A", "STA 035B", "STA 100", "STA 106",
+                   "STA 108", "STA 131A", "STA 131B", "STA 131C", "STA 141A", "STA 141B", "STA 141C",
+                   "STA 142A", "STA 142B", "LIN 001", "LIN 001Y", "LIN 127", "LIN 177", "PSC 001", "PSC 100",
+                   "PSC 101", "PSC 120", "ECN 122", "EEC 100", "EEC 161", "EEC 170", "EEC 171", "EEC 172",
+                   "STS 115", "PHY 009A", "PHY 009B", "PHY 009C", "PHY 009HA", "PHY 009D", "COM 002"],
+    "numbers": {"ECS": range(0, 200), "MAT": range(100, 190), "UWP": (1, 101, 102, 104)},
     "degree": "Computer Science, Bachelor of Science",
     "college": "College of Engineering",
     "minimum_major_units": 103,
@@ -376,10 +368,8 @@ NPB = {
     ),
     "subjects": ["npb", "bio", "bis", "che", "mat", "phy", "sta", "exb", "psc", "ant", "ent", "eve", "hph", "mcb",
                  "mmg", "ans", "cha", "mmi", "pmi", "wfc", "uwp", "com", "enl", "nas"],
-    "extra_courses": {},
     "referenced": NPB_REFERENCED,
-    "whole_subjects": {"NPB": (0, 199)},
-    "uwp_numbers": (1, 48, 49, 101, 102, 104),
+    "numbers": {"NPB": range(0, 200), "UWP": (1, 48, 49, 101, 102, 104)},
     "degree": "Neurobiology, Physiology, & Behavior, Bachelor of Science",
     "college": "College of Biological Sciences",
     "minimum_major_units": 97,
@@ -399,15 +389,14 @@ NPB = {
 
 DS_TRACK = "Data Science B.S."
 STA_TRACK = "Statistics B.S. (Statistical Data Science track)"
-NOT_ON_TRACK = None
 
 
 def ds_only(check):
-    return {"by_track": {DS_TRACK: check, STA_TRACK: NOT_ON_TRACK}}
+    return {"by_track": {DS_TRACK: check, STA_TRACK: None}}
 
 
 def sta_only(check):
-    return {"by_track": {DS_TRACK: NOT_ON_TRACK, STA_TRACK: check}}
+    return {"by_track": {DS_TRACK: None, STA_TRACK: check}}
 
 
 DS_DOMAIN = {
@@ -565,11 +554,9 @@ DS = {
         "requirements and the college English composition list. " + NOT_COVERED
     ),
     "subjects": ["sta", "mat", "ecs", "sts", "bis", "uwp", "com", "enl", "nas", "abt", "bim", "eci", "eec"],
-    "extra_courses": {},
     "referenced": sorted({c for r in DS_REQUIREMENTS for c in r["courses"] if ":" not in c}
                          | {c for cs in DS_DOMAIN.values() for c in cs}),
-    "whole_subjects": {"STA": (0, 199)},
-    "uwp_numbers": (1, 101, 102, 104),
+    "numbers": {"STA": range(0, 200), "UWP": (1, 101, 102, 104)},
     "degree": "Data Science, Bachelor of Science, or Statistics, Bachelor of Science (Statistical Data Science track)",
     "college": "College of Letters & Science",
     "minimum_major_units": "92 for the Data Science B.S.; 80 for the Statistics B.S. Statistical Data Science track",
@@ -655,26 +642,28 @@ def parse_courses(page):
     return out
 
 
+def load_catalog(subjects):
+    catalog = {}
+    for s in subjects:
+        catalog.update(parse_courses(fetch(COURSES_URL.replace("<subject>", s), f"courses_{s}.html")))
+    return catalog
+
+
+def with_offered(code, c, offerings):
+    return c | ({"offered": offerings[code]} if code in offerings else {})
+
+
 def wanted(major, code):
     subj, num = code.split(" ", 1)
-    n = int(re.match(r"\d+", num).group())
-    lo_hi = major["whole_subjects"].get(subj)
-    if lo_hi and lo_hi[0] <= n <= lo_hi[1]:
-        return True
-    if subj == "UWP" and n in major["uwp_numbers"]:
-        return True
-    return code in major["extra_courses"].get(subj, []) or code in major.get("referenced", ())
+    return int(re.match(r"\d+", num).group()) in major["numbers"].get(subj, ()) or code in major["referenced"]
 
 
 def build(key):
     major = MAJORS[key]
-    catalog = {}
-    for s in major["subjects"]:
-        catalog.update(parse_courses(fetch(COURSES_URL.replace("<subject>", s), f"courses_{s}.html")))
+    catalog = load_catalog(major["subjects"])
     offerings = fetch_offerings()
-    courses = [c | ({"offered": offerings[code]} if code in offerings else {})
-               for code, c in catalog.items() if wanted(major, code)]
-    referenced = set(major.get("referenced", ()))
+    courses = [with_offered(code, c, offerings) for code, c in catalog.items() if wanted(major, code)]
+    referenced = set(major["referenced"])
     missing = sorted(referenced - set(catalog))
     dataset = {
         "meta": {
@@ -706,15 +695,13 @@ def build_index():
     """Every course in the catalog (code, title, units, prerequisites, repeat credit), to tell real courses from invented ones."""
     subjects = sorted(set(re.findall(r'href="/courses-subject-code/([a-z]+)/"',
                                      fetch(COURSES_URL.replace("<subject>/", ""), "subjects.html"))))
-    catalog = {}
-    for s in subjects:
-        catalog.update(parse_courses(fetch(COURSES_URL.replace("<subject>", s), f"courses_{s}.html")))
+    catalog = load_catalog(subjects)
     keep = ("code", "title", "units", "prerequisites", "repeat_credit")
     offerings = fetch_offerings()
     index = {
         "meta": {"title": "UC Davis 2026-2027 General Catalog course index", "retrieved": date.today().isoformat(),
                  "source": COURSES_URL, "offered_source": CATTLELOG_URL, "subjects": len(subjects)},
-        "courses": [{k: c[k] for k in keep if k in c} | ({"offered": offerings[code]} if code in offerings else {})
+        "courses": [with_offered(code, {k: c[k] for k in keep if k in c}, offerings)
                     for code, c in sorted(catalog.items())],
     }
     out = os.path.join(HERE, "ucd_course_index_2026-27.json")
