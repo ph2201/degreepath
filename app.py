@@ -6,6 +6,7 @@ import streamlit as st
 
 import planner as P
 from checker import history_courses, norm
+from ml.ranker import Ranker, render_ranked
 
 MAJORS = {"cs": "Computer Science B.S.", "npb": "Neurobiology, Physiology, and Behavior B.S.",
           "ds": "Data Science B.S. or Statistics B.S. (Statistical Data Science track)"}
@@ -22,6 +23,12 @@ Fall 2026 (in progress): ECS 036C, STA 032"""
 def load():
     checkers = P.load_checkers()
     return checkers, {i: h for i, h in P.load_histories().items() if h["major"] in checkers}
+
+
+@st.cache_resource
+def load_ranker():
+    """The course-ranking random forest, trained on every anonymous history with the settings in ml/params.json."""
+    return Ranker.train(CHECKERS, EXAMPLES)
 
 
 def load_keys():
@@ -110,6 +117,9 @@ with st.sidebar:
     chk = CHECKERS[major]
     track = st.selectbox("Track", chk.tracks, key=f"track_{major}") if chk.tracks else None
     model = st.selectbox("Model", list(MODELS), format_func=MODELS.get)
+    use_ranker = st.checkbox("Rank courses with the random forest first", value=True,
+                             help="A model trained on real student histories ranks catalog courses you can take next;"
+                                  " the plan prompt then includes the top 15.")
     st.selectbox("Or start from an example student", [""] + [i for i, h in EXAMPLES.items() if h["major"] == major],
                  key="example", on_change=load_example, help="Anonymous course histories collected for testing.")
 
@@ -120,6 +130,8 @@ units = left.number_input("Units completed so far (optional, from your transcrip
                           step=1.0, format="%g", placeholder="e.g. 96", key="units")
 notes = right.text_input("Anything the planner should know (optional)",
                          placeholder="e.g. studying abroad in Spring 2027; want to graduate by Spring 2028")
+interests = st.text_input("Interests (optional, used to rank courses)",
+                          placeholder="e.g. machine learning, databases, neuroscience of memory")
 
 terms, bad = parse_record(st.session_state.get("record", ""))
 if bad:
@@ -141,12 +153,19 @@ seen = [q for t in terms if (q := quarter(t["term"]))]
 choices = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]))
 plan_terms = st.multiselect("Quarters to plan", choices, default=choices[:2])
 
+ranked = []
+if use_ranker and terms and plan_terms:
+    ranked = load_ranker().rank(chk, hist, plan_terms, k=15, interests=interests)
+    with st.expander(f"Top {len(ranked)} courses from the ranking model (sent to the planner)"):
+        st.dataframe([{"Course": r["code"], "Title": r["title"], "Units": r["units"], "Score": r["score"],
+                       "Why": r["why"]} for r in ranked], hide_index=True, width="stretch")
+
 if st.button("Make my plan", type="primary", disabled=not terms or not plan_terms):
     key = P.API_KEYS[P.MODELS[model][0]]
     if not os.environ.get(key):
         st.error(f"{key} isn't set. Add it to .env, or to the app's secrets when deployed.")
         st.stop()
-    prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist))
+    prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), render_ranked(ranked))
     with st.spinner(f"Asking {MODELS[model]}. This takes about a minute, sometimes two."):
         try:
             reply, usage = P.ask(model, P.system_prompt(chk.data), [prompt])

@@ -37,7 +37,7 @@ def load_env():
 
 
 def load_json(*parts):
-    with open(os.path.join(*parts)) as f:
+    with open(os.path.join(*parts), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -123,14 +123,16 @@ def render_history(h, inject_note=None, notes=True):
     return "\n".join([*lines, "", *term_lines(h)])
 
 
-def plan_prompt(test, record):
+def plan_prompt(test, record, ranked=""):
+    """`ranked` is an optional block of model-ranked candidate courses (ml.ranker.render_ranked)."""
     terms = " and ".join(test["terms"])
     shape = ", ".join(f'"{t}": ["ECS 000", ...]' for t in test["terms"])
     now = f"Assume it is now the end of {test['cut']}. " if test["cut"] else ""
+    ranked = f"\n{ranked}\n" if ranked else ""
     return f"""{now}Here is my academic record:
 
 {record}
-
+{ranked}
 Propose my schedule for {terms}. I'd like 12-17 units per quarter and steady progress toward graduation.
 Consider my completed courses, remaining major requirements, prerequisites, unit limits, and a logical course sequence. You may include general education courses, but only real UC Davis courses.
 Give one short table per quarter (course, units, requirement it satisfies).

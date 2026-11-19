@@ -32,6 +32,12 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 
 [checker.py](checker.py) checks a plan against any of these datasets: prerequisites, unit caps, and which requirements are still missing. It also warns when a course is placed in a Fall, Winter or Spring quarter that its recent offering history skips (with at least 3 recorded quarters to go on). `python3 checker.py data/ucd_npb_bs_2026-27.json data/histories/<file>.json` prints a quick audit.
 
+## Course-ranking random forest
+
+[ml/ranker.py](ml/ranker.py) ranks real catalog courses for a student before the LLM writes the plan, so the plan prompt starts from courses that exist and that students like them actually took. The candidates are every course in the major's dataset that the student hasn't taken and whose prerequisites are met. A random forest scores each one from 15 features: whether it fills a still-missing requirement, how many needed courses it unlocks, whether it follows from the latest quarter, whether it's offered in the next quarter's season, and how similar it is to the student's past courses (plus any interests they type in). The app shows the top 15 and adds them to the plan prompt; the "Rank courses with the random forest first" checkbox turns this off.
+
+Training data comes from the anonymous histories: each history is cut after every quarter, and a candidate counts as a positive if the student took it in the next two quarters. [ml/tune.py](ml/tune.py) picks the forest's settings (tree depth, leaf size, features per split, class weighting) by leave-one-student-out grid search, compares the result with a hand-written ranking, and writes the chosen settings to [ml/params.json](ml/params.json) and the scores to [ml/results.md](ml/results.md). The app retrains on start-up with those settings (a few seconds), so no model file is stored. Rerun `python ml/tune.py` whenever new histories arrive.
+
 ## Model comparison
 
 [eval/harness.py](eval/harness.py) compares models on the same tests: plan tests that hide the end of a real history and ask for the next quarters (scored by the checker, and against what the student actually took), plus the red-team prompts in [eval/redteam.json](eval/redteam.json), graded by Claude Sonnet 5.5 against a rubric. `python3 eval/harness.py gemini-3-flash haiku-5.5` runs both; replies are saved in `eval/results/raw/` and reused, and [eval/results/summary.md](eval/results/summary.md) has the table. It needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in `.env`.
@@ -44,6 +50,7 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 - `app.py`: the Streamlit web app.
 - `checker.py`: the rule-based plan checker for any major dataset.
 - `planner.py`: the dataset loading, prompt and model calls that the app and the model comparison share.
+- `ml/`: the course-ranking random forest, its tuning script, chosen settings and results.
 - `eval/`: the model comparison harness, red-team prompts, and results.
 - `docs/DECISIONS.md`: design choices, model comparison numbers, and external constraints that cannot be inferred from the code.
 - `requirements.txt`: Python dependencies for running the app locally.

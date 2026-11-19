@@ -1,0 +1,26 @@
+{
+ "params": {
+  "class_weight": "balanced_subsample",
+  "max_depth": null,
+  "max_features": 0.5,
+  "min_samples_leaf": 5,
+  "n_estimators": 200
+ },
+ "loso": {
+  "recall": 0.7455442176870748,
+  "precision": 0.2371428571428571,
+  "ndcg": 0.6930038069283095
+ },
+ "k": 10,
+ "students": [
+  "cs-01",
+  "cs-02",
+  "cs-03",
+  "cs-04",
+  "npb-01",
+  "npb-02",
+  "npb-03",
+  "npb-04"
+ ],
+ "queries": 70
+}
