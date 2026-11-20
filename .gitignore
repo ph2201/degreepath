@@ -15,6 +15,7 @@ data/.cache/
 data/histories/raw/
 __pycache__/
 data/histories/FORM.md
+data/histories/TEMPLATE.json
 data/histories/create_form.gs
 data/histories/math-01.json
 data/student_record.json
