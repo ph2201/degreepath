@@ -1,6 +1,6 @@
 # DegreePath AI
 
-UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis students. The full pitch is in [docs/PROPOSAL.md](docs/PROPOSAL.md). Team progress, deadlines, and decisions are tracked in [docs/PROGRESS.md](docs/PROGRESS.md).
+UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis students.
 
 ## Web app
 
@@ -15,28 +15,9 @@ It needs `ANTHROPIC_API_KEY` (or `GEMINI_API_KEY`) in `.env`. `--server.address 
 
 The deployed copy runs on Streamlit Community Cloud from this repo. Its keys live in the app's Secrets settings (the same names as in `.env`, written as TOML), never in the repo. The Secrets also set `APP_PASSWORD`, a shared password visitors enter before they can use the app; ask Philip for it. Ryan's Anthropic key has a spend limit.
 
-## Assignment 1: LLM-based academic planning assistant
-
-[assignments/assignment1/assignment1.ipynb](assignments/assignment1/assignment1.ipynb) tests how well an LLM can read the UC Davis Computer Science B.S. requirements, answer course questions, and build a personalized two-quarter schedule when it may only use data we give it. It uses Gemini 3 Flash (`gemini-3-flash-preview`) and has four parts: model setup, the catalog dataset and system prompt, five test questions (three project-relevant questions, a personal schedule, and a curveball), and an evaluation. A small rule-based checker re-verifies every schedule the model proposes.
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ph2201/degreepath-ai/blob/main/assignments/assignment1/assignment1.ipynb)
-
-The repo is private, so the first time you open the notebook, Colab asks you to authorize GitHub; tick "Include private repos". The notebook's saved outputs show the full run, so you don't have to re-run anything to read the results.
-
-### Re-running it
-
-1. Create a free Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
-2. In Colab, open Secrets (the key icon in the left sidebar), add `GEMINI_API_KEY`, and allow notebook access.
-3. Download `data/ucd_cs_bs_2026-27.json` and `data/student_record.json` from this repo. Colab doesn't copy the repo's other files, so Part 2 asks you to upload these two.
-4. Run all cells. A full run is 7 requests and takes about 3 minutes.
-
-Free-tier limits change often. When I ran this, `gemini-3.6-flash` allowed only 20 requests a day per project, and the Pro models had no free quota. If the main model is out of quota or overloaded, the notebook falls back to `gemini-3.5-flash-lite` automatically, and the run log records which model answered.
-
-To run it locally instead: `pip install -r requirements.txt jupyter`, put `GEMINI_API_KEY=...` in a `.env` file in the repo root (it's gitignored), and start Jupyter from the repo root or the notebook's folder.
-
 ## Dataset
 
-[data/ucd_cs_bs_2026-27.json](data/ucd_cs_bs_2026-27.json) comes from the 2026-27 UC Davis General Catalog (retrieved Nov 11, 2026; Assignment 1 used the Nov 4 copy):
+[data/ucd_cs_bs_2026-27.json](data/ucd_cs_bs_2026-27.json) comes from the 2026-27 UC Davis General Catalog (retrieved Nov 11, 2026):
 
 - `meta`: catalog year, retrieval date, source URLs, and a coverage note listing what's missing.
 - `degree_requirements.requirements`: `REQ-1` to `REQ-9`. These cover calculus, linear algebra, lower division ECS, lab science, required upper division ECS, ECS 120 or 122B, probability, upper division composition, and the elective rules.
@@ -55,28 +36,14 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 
 [eval/harness.py](eval/harness.py) compares models on the same tests: plan tests that hide the end of a real history and ask for the next quarters (scored by the checker, and against what the student actually took), plus the red-team prompts in [eval/redteam.json](eval/redteam.json), graded by Claude Sonnet 5.5 against a rubric. `python3 eval/harness.py gemini-3-flash haiku-5.5` runs both; replies are saved in `eval/results/raw/` and reused, and [eval/results/summary.md](eval/results/summary.md) has the table. It needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in `.env`.
 
-[data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one file per student, in the shape of [TEMPLATE.json](data/histories/TEMPLATE.json). `major` is the dataset key (`cs`, `npb` or `ds`; maths was dropped, so the one `math` history isn't used), `track` is the NPB track or, for `ds`, either `Data Science B.S.` or `Statistics B.S. (Statistical Data Science track)`, and `equivalents` maps transfer or petitioned courses to the catalog course they count as. [FORM.md](data/histories/FORM.md) has the Google Form we collect them with. Raw transcripts go in `data/histories/raw/`, which git ignores.
-
-[data/student_record.json](data/student_record.json) is my course history from OASIS, with grades, AP scores, and student ID removed. To plan for yourself, replace it with your own record in the same shape. The original run saw a version that still had my AP scores and one personal note; those were removed afterward (including from the prompts saved in `assignments/assignment1/results/`), so a re-run sees slightly different input.
-
-## Results
-
-[assignments/assignment1/results/assignment1_runs.json](assignments/assignment1/results/assignment1_runs.json) has every prompt and response, plus the model, latency, and token counts for each run, for comparing models across the team. Key findings, with details in Part 4 of the notebook:
-
-- **Schedules were valid.** The rule-based checker found no invented courses, prerequisite gaps, or unit-cap violations in any of the three plans. The curveball plan (ECS 150 unavailable in Winter, graduating in Spring 2027) covered every major requirement.
-- **It admitted what the data lacks.** With an explicit "say Not in the provided data" rule, it didn't invent course offerings or instructors.
-- **Its most consistent error was reversing "no credit if you've already taken X" rules**, which it did four times across Q1 to Q3. Most errors were in side notes and "things to verify" lists rather than the main answers.
-- **The system prompt mostly buys honesty.** A bare "helpful advisor" prompt produced an equally valid plan but dropped the caveats about unverified transfer credit and ECS 150's registration restriction.
+[data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one file per student, in the shape of [TEMPLATE.json](data/histories/TEMPLATE.json). `major` is the dataset key (`cs`, `npb` or `ds`), `track` is the NPB track or, for `ds`, either `Data Science B.S.` or `Statistics B.S. (Statistical Data Science track)`, and `equivalents` maps transfer or petitioned courses to the catalog course they count as. We collect them with a [Google Form](https://forms.gle/8HgRcMr52rVgHWoZ7). Raw transcripts go in `data/histories/raw/`, which git ignores.
 
 ## Layout
 
-- `assignments/assignment1/`: the Assignment 1 notebook, with saved outputs, and its `results/` run log.
-- `data/`: the CS, NPB and Data Science catalog datasets (Data Science covers the Data Science B.S. and the Statistics B.S. Statistical Data Science track), the build script, my student record, and `histories/` (anonymous test histories, the template, and the Google Form).
+- `data/`: the CS, NPB and Data Science catalog datasets (Data Science covers the Data Science B.S. and the Statistics B.S. Statistical Data Science track), the build script, and `histories/` (anonymous test histories and the template).
 - `app.py`: the Streamlit web app.
 - `checker.py`: the rule-based plan checker for any major dataset.
 - `planner.py`: the dataset loading, prompt and model calls that the app and the model comparison share.
 - `eval/`: the model comparison harness, red-team prompts, and results.
 - `docs/MODEL_CHOICE.md`: why DegreePath uses Claude Haiku 5.5, with the comparison results.
-- `docs/PROPOSAL.md`: the DegreePath AI project proposal.
-- `docs/PROGRESS.md`: team progress tracker (deliverables, history counts, meetings, decisions).
-- `requirements.txt`: Python dependencies for running the notebook and the app locally.
+- `requirements.txt`: Python dependencies for running the app locally.
