@@ -1,28 +1,7 @@
-"""Build the UC Davis major datasets (2026-27 General Catalog) used by DegreePath.
-
-Course data is scraped from catalog.ucdavis.edu; degree requirements and policies are
-transcribed from the catalog pages listed in each major's sources. Each course's recent
-offering history (`offered`) comes from Cattlelog's course API.
-Run: python3 build_dataset.py [cs] [npb] [ds] [index]   (no arguments builds everything)
-
-Each requirement has a human-readable `rule` and a machine-readable `check` that
-checker.py evaluates. A check is one of:
-  "ECS 150"                          the course itself
-  {"all": [check, ...]}              every part
-  {"any": [check, ...]}              at least one part
-  {"choose": n, "of": [check, ...]}  at least n parts
-  {"pick": n, "from": [pattern, ...], "exclude": [...], "min": [{"n", "from", "label"}]}
-                                     n distinct courses matching the patterns ("MAT 100-189" is a range),
-                                     none already used by another requirement
-  {"pick_sets": [{"n", "from"}, ...], "min": [...]}   several picks that share one `min` constraint
-  {"by_track": {"Track name": check, ...}}            depends on the student's track; null means the
-                                                      requirement doesn't apply to that track
-"""
 import html
 import json
 import os
 import re
-import subprocess
 import sys
 import urllib.request
 from datetime import date
@@ -74,8 +53,6 @@ UWP_UPPER = (["UWP 101", "UWP 101V", "UWP 101Y"] + [f"UWP 102{x}" for x in "ABCD
 def series(*codes):
     return {"all": list(codes)}
 
-
-# ---------------------------------------------------------------- Computer Science, B.S.
 
 CS_ECS_ELECTIVES = ["ECS 120-189", "ECS 193A", "ECS 192", "ECS 197T", "ECS 199", "ECS 199FB"]
 CS_MATSTA_ELECTIVES = ["MAT 100-189", "STA 131A", "STA 131B", "STA 141B", "STA 141C", "STA 142A", "STA 142B"]
@@ -201,8 +178,6 @@ CS = {
     "requirements": CS_REQUIREMENTS,
     "policies": CS_POLICIES,
 }
-
-# ---------------------------------------------------------------- Neurobiology, Physiology, & Behavior, B.S.
 
 NPB_TRACK_NEURO = ["NPB 101L", "NPB 106", "NPB 107", "NPB 124", "NPB 136", "NPB 143", "NPB 162", "NPB 163",
                    "NPB 164", "NPB 165", "NPB 168", "NPB 169", "NPB 171", "NPB 172", "NPB 173", "PSC 130",
@@ -384,8 +359,6 @@ NPB = {
     "requirements": NPB_REQUIREMENTS,
     "policies": NPB_POLICIES,
 }
-
-# ---------------------------------------------------------------- Data Science, B.S. and Statistics, B.S. (Statistical Data Science track)
 
 DS_TRACK = "Data Science B.S."
 STA_TRACK = "Statistics B.S. (Statistical Data Science track)"
@@ -595,15 +568,7 @@ def fetch(url, name):
 
 
 def fetch_offerings():
-    """{code: recent quarters taught, oldest first} from Cattlelog, e.g. {"ECS 164": ["Winter 2023", ...]}."""
-    path = os.path.join(CACHE, "cattlelog_courses.json")
-    if not os.path.exists(path):
-        os.makedirs(CACHE, exist_ok=True)
-        # urllib has stalled on this API while curl finishes in under a second.
-        subprocess.run(["curl", "-sS", "--max-time", "120", "-A", "Mozilla/5.0", "-H", "Origin: https://daviscattlelog.com",
-                        "-o", path, CATTLELOG_URL], check=True)
-    with open(path) as f:
-        courses = json.load(f)
+    courses = json.loads(fetch(CATTLELOG_URL, "cattlelog_courses.json"))
     out = {}
     for c in courses:
         m = re.fullmatch(r"([A-Z]+)(\d+)([A-Z]*)", c.get("course_id") or "")
@@ -692,7 +657,6 @@ def build(key):
 
 
 def build_index():
-    """Every course in the catalog (code, title, units, prerequisites, repeat credit), to tell real courses from invented ones."""
     subjects = sorted(set(re.findall(r'href="/courses-subject-code/([a-z]+)/"',
                                      fetch(COURSES_URL.replace("<subject>/", ""), "subjects.html"))))
     catalog = load_catalog(subjects)

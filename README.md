@@ -28,7 +28,7 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 
 [data/ucd_npb_bs_2026-27.json](data/ucd_npb_bs_2026-27.json) has the same shape for the Neurobiology, Physiology, & Behavior B.S. (College of Biological Sciences). Its 191 courses cover every undergraduate NPB course and every course named in the requirements, the four track lists, and the college English composition list. Eight courses in the requirements are discontinued and have no entry.
 
-`python3 data/build_dataset.py [cs] [npb] [ds] [index]` rebuilds them from catalog.ucdavis.edu and Cattlelog using only the standard library and `curl`. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` next to the human-readable `rule`. `index` writes [data/ucd_course_index_2026-27.json](data/ucd_course_index_2026-27.json), every course in the catalog (code, title, units, prerequisites), so the checker can tell real GE courses from invented ones.
+`python3 data/build_dataset.py [cs] [npb] [ds] [index]` rebuilds them from catalog.ucdavis.edu and Cattlelog using only the standard library. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` next to the human-readable `rule`. `index` writes [data/ucd_course_index_2026-27.json](data/ucd_course_index_2026-27.json), every course in the catalog (code, title, units, prerequisites), so the checker can tell real GE courses from invented ones.
 
 [checker.py](checker.py) checks a plan against any of these datasets: prerequisites, unit caps, and which requirements are still missing. It also warns when a course is placed in a Fall, Winter or Spring quarter that its recent offering history skips (with at least 3 recorded quarters to go on). `python3 checker.py data/ucd_npb_bs_2026-27.json data/histories/<file>.json` prints a quick audit.
 
@@ -45,5 +45,5 @@ Each course also has `offered`: up to the five most recent quarters it was taugh
 - `checker.py`: the rule-based plan checker for any major dataset.
 - `planner.py`: the dataset loading, prompt and model calls that the app and the model comparison share.
 - `eval/`: the model comparison harness, red-team prompts, and results.
-- `docs/MODEL_CHOICE.md`: why DegreePath uses Claude Haiku 5.5, with the comparison results.
+- `docs/DECISIONS.md`: design choices, model comparison numbers, and external constraints that cannot be inferred from the code.
 - `requirements.txt`: Python dependencies for running the app locally.

@@ -170,7 +170,6 @@ def post(url, headers, body, retries=6):
 
 
 def call(model, system, turns):
-    """turns: alternating user/assistant strings, ending with a user turn."""
     provider, model_id, _ = MODELS[model]
     key = os.environ[API_KEYS[provider]]
     start = time.time()

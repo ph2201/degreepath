@@ -1,7 +1,3 @@
-"""Tests for checker.prereq_met, Checker.check_plan, and the Data Science dataset's requirement audit.
-
-Expected values come from reading the 2026-27 catalog strings, not from running the parser.
-"""
 import io
 import sys
 import unittest
@@ -215,7 +211,8 @@ class TestDataScienceAudit(unittest.TestCase):
         self.assertEqual(self.missing(STA_COMPLETE - {"STA 142B"}, STA_TRACK), {"REQ-12"})
 
     def test_other_tracks_requirements_are_left_out(self):
-        listed = lambda track: {r.id for r in self.chk.audit(set(), track)}  # noqa: E731
+        def listed(track):
+            return {r.id for r in self.chk.audit(set(), track)}
         self.assertTrue({"REQ-2", "REQ-12"}.isdisjoint(listed(DS_TRACK)))
         self.assertTrue({"REQ-6", "REQ-8", "REQ-11"}.isdisjoint(listed(STA_TRACK)))
         self.assertIn("REQ-11", listed(DS_TRACK))

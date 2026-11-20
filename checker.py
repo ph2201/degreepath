@@ -1,15 +1,3 @@
-"""Rule-based degree checker for any DegreePath major dataset (data/ucd_*_2026-27.json).
-
-    from checker import Checker
-    chk = Checker.load("data/ucd_npb_bs_2026-27.json")
-    report = chk.check_plan(history, {"Winter 2027": ["NPB 110A", "STA 100"]})
-    print(report.markdown())
-
-A history is a course record in the shape of data/histories/TEMPLATE.json. The checker
-verifies prerequisites, unit caps, and which major requirements a plan leaves missing.
-It also warns when a course is planned in a season missing from its recent `offered` history.
-It never decides petitions or substitutions; those come in through `equivalents`.
-"""
 import itertools
 import json
 import re
@@ -24,7 +12,8 @@ STANDING_RE = re.compile(r"(?:upper[- ]division|senior|junior|graduate|undergrad
 COUNT_RE = re.compile(r"\b(?:two|three|four|five|[2-5]) (?:\w+ ){0,2}(?:courses|of)\b", re.I)
 PASS_ONE, PASS_TWO, FULL_TIME = 17, 19, 12
 SEASONS = ("Fall", "Winter", "Spring")
-MIN_OFFERINGS = 3  # fewer recorded offerings than this is too little history to judge a season
+MIN_OFFERINGS = 3
+EXACT_PICK_POOL_LIMIT = 14
 
 
 def norm(code):
@@ -33,9 +22,6 @@ def norm(code):
 
 
 def prereq_met(text, done, concurrent=()):
-    """True if `done` meets the catalog string, False if it does not, None if the answer
-    hinges on a non-course condition or the text cannot be parsed.
-    `concurrent` holds same-term courses, which count where the catalog says "(can be concurrent)"."""
     text = re.split(r"recommended:", text, flags=re.I)[0]
     same_term = {norm(c) for c in re.findall(r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) \(can be concurrent\)", text)}
     done = set(done) | (same_term & {norm(c) for c in concurrent})
@@ -55,7 +41,7 @@ def prereq_met(text, done, concurrent=()):
     s = None
     for c in clauses:
         alt = re.match(r"\s*or\b(.*)", c, re.S)
-        piece = " U " if not HAS_COURSE_RE.search(c) or COUNT_RE.search(c) else (alt.group(1) if alt else c)
+        piece = " UNKNOWN " if not HAS_COURSE_RE.search(c) or COUNT_RE.search(c) else (alt.group(1) if alt else c)
         if s is None:
             s = f"({piece})"
         elif alt:
@@ -63,12 +49,12 @@ def prereq_met(text, done, concurrent=()):
         else:
             s = f"({s}) and ({piece})"
     s = re.sub(r"\b[A-D][+-]? or better\b|\{[^}]*\}|\(can be concurrent\)", " ", s)
-    s = CONSENT_RE.sub(" U ", s)
-    s = STANDING_RE.sub(" U ", s)
+    s = CONSENT_RE.sub(" UNKNOWN ", s)
+    s = STANDING_RE.sub(" UNKNOWN ", s)
     tokens, subject = [], None
-    for m in re.finditer(r"\(|\)|,|\band\b|\bor\b|\bU\b|" + CODE_RE.pattern, s):
+    for m in re.finditer(r"\(|\)|,|\band\b|\bor\b|\bUNKNOWN\b|" + CODE_RE.pattern, s):
         t = m.group(0)
-        if t in ("(", ")", ",", "and", "or", "U"):
+        if t in ("(", ")", ",", "and", "or", "UNKNOWN"):
             tokens.append(t)
         else:
             subject = m.group(1) or subject
@@ -93,8 +79,8 @@ def prereq_met(text, done, concurrent=()):
         resolved.append(conn)
     expr, prev = [], None
     for t in resolved:
-        operand = t in ("True", "False", "U", "(")
-        if operand and prev in ("True", "False", "U", ")"):
+        operand = t in ("True", "False", "UNKNOWN", "(")
+        if operand and prev in ("True", "False", "UNKNOWN", ")"):
             expr.append("and")
         if t in ("and", "or") and prev in (None, "and", "or", "("):
             continue
@@ -106,15 +92,14 @@ def prereq_met(text, done, concurrent=()):
         expr.pop()
     src = " ".join(expr) or "True"
     try:
-        yes = bool(eval(src, {"__builtins__": {}, "U": True}))
-        no = bool(eval(src, {"__builtins__": {}, "U": False}))
+        if_unknown_met = bool(eval(src, {"__builtins__": {}, "UNKNOWN": True}))
+        if_unknown_unmet = bool(eval(src, {"__builtins__": {}, "UNKNOWN": False}))
     except SyntaxError:
         return None
-    return yes if yes == no else None
+    return if_unknown_met if if_unknown_met == if_unknown_unmet else None
 
 
 def matches(code, pattern):
-    """`pattern` is a course code or a range such as "MAT 100-189" (suffix letters allowed)."""
     if m := re.fullmatch(r"([A-Z]{2,4}) (\d+)-(\d+)", pattern):
         subj, num = code.split(" ", 1)
         n = re.match(r"\d+", num)
@@ -127,7 +112,6 @@ def any_match(code, patterns):
 
 
 def history_courses(history):
-    """(completed, in_progress) course-code sets from a history, with equivalents applied."""
     eq = {norm(k): norm(v) for k, v in history.get("equivalents", {}).items()}
     done, current = set(), set()
     for term in history["terms"]:
@@ -192,23 +176,22 @@ class Report:
 
 
 class Checker:
-    def __init__(self, dataset, index=None):
-        """`index` (data/ucd_course_index_*.json) adds every other catalog course, e.g. GE courses outside the major."""
+    def __init__(self, dataset, catalog_index=None):
         self.data = dataset
-        self.courses = {c["code"]: c for c in (index or {}).get("courses", [])}
+        self.courses = {c["code"]: c for c in (catalog_index or {}).get("courses", [])}
         self.courses.update({c["code"]: c for c in dataset["courses"]})
         self.requirements = dataset["degree_requirements"]["requirements"]
         self.tracks = list(dict.fromkeys(_track_names([r["check"] for r in self.requirements])))
 
     @classmethod
-    def load(cls, path, index_path=None):
+    def load(cls, path, catalog_index_path=None):
         with open(path) as f:
             dataset = json.load(f)
-        index = None
-        if index_path:
-            with open(index_path) as f:
-                index = json.load(f)
-        return cls(dataset, index)
+        catalog_index = None
+        if catalog_index_path:
+            with open(catalog_index_path) as f:
+                catalog_index = json.load(f)
+        return cls(dataset, catalog_index)
 
     def units_of(self, code):
         m = re.match(r"[\d.]+", self.courses[code]["units"]) if code in self.courses else None
@@ -247,7 +230,6 @@ class Checker:
         raise ValueError(f"unknown check node: {node}")
 
     def _pick(self, sets, mins, done, used):
-        """Assign distinct, not-yet-used courses to each set, maximising how many slots and `min` rules are met."""
         pools = [sorted(c for c in done - used if any_match(c, s["from"]) and not any_match(c, s.get("exclude", [])))
                  for s in sets]
         best = None
@@ -275,17 +257,18 @@ class Checker:
             return
         pool = [c for c in pools[0] if c not in taken]
         k = min(sizes[0], len(pool))
-        combos = itertools.combinations(pool, k) if len(pool) <= 14 else [tuple(pool[:k])]
+        combos = itertools.combinations(pool, k) if len(pool) <= EXACT_PICK_POOL_LIMIT else [tuple(pool[:k])]
         for group in combos:
             for rest in Checker._assignments(pools[1:], sizes[1:], taken | set(group)):
                 yield [list(group)] + rest
 
     def audit(self, done, track=None):
-        """Evaluate every requirement on the student's track. Fixed requirements claim courses before elective picks."""
         checks = [(r, self._on_track(r["check"], track)) for r in self.requirements]
         checks = [(r, check) for r, check in checks if check is not None]
+        fixed = [(r, check) for r, check in checks if not _is_pick(check)]
+        electives = [(r, check) for r, check in checks if _is_pick(check)]
         used, results = set(), {}
-        for r, check in sorted(checks, key=lambda rc: _is_pick(rc[1])):
+        for r, check in fixed + electives:
             outcome = self._eval(check, done, used, track)
             used |= set(outcome.used)
             results[r["id"]] = Result(r["id"], r["name"], *outcome)
@@ -297,8 +280,7 @@ class Checker:
             return check["by_track"][track]
         return check
 
-    def check_plan(self, history, plan, unavailable=None):
-        """Check a {term: [codes]} plan that starts after everything in `history` (in-progress courses included)."""
+    def check_plan(self, history, plan):
         done, current = history_courses(history)
         done |= current
         total = history.get("units_completed")
@@ -322,9 +304,6 @@ class Checker:
                 if code in done and not self.courses[code].get("repeat_credit"):
                     notes.append("ALREADY TAKEN")
                     problems.append(Issue(term, code, "already taken"))
-                if code in (unavailable or {}).get(term, ()):
-                    notes.append("NOT OFFERED THIS TERM")
-                    problems.append(Issue(term, code, "not offered"))
                 offered = self.courses[code].get("offered") or []
                 if season in SEASONS and len(offered) >= MIN_OFFERINGS and not any(q.startswith(season) for q in offered):
                     notes.append(f"NOT OFFERED IN {season.upper()} RECENTLY")

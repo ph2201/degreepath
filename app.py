@@ -1,8 +1,3 @@
-"""DegreePath web app: enter the courses you've taken, get a plan for the next quarters, checked against the catalog.
-
-    uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
-    .venv/bin/streamlit run app.py
-"""
 import hmac
 import os
 import re
@@ -40,7 +35,6 @@ def load_keys():
 
 
 def require_password():
-    """Stop the page until the visitor enters APP_PASSWORD, if one is set."""
     password = os.environ.get("APP_PASSWORD")
     if not password or st.session_state.get("unlocked"):
         return
@@ -59,7 +53,6 @@ def quarter(label):
 
 
 def next_quarters(after, n=6):
-    """The next `n` Fall, Winter and Spring quarters after the (year, season) pair `after`."""
     year, i = after
     out = []
     while len(out) < n:
@@ -72,7 +65,6 @@ def next_quarters(after, n=6):
 
 
 def parse_record(text):
-    """Lines like "Fall 2025: ECS 036A, MAT 021C", with "(in progress)" after the term -> (terms, unreadable lines)."""
     terms, bad = [], []
     for line in filter(str.strip, text.splitlines()):
         label, sep, codes = line.partition(":")

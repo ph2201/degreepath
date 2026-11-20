@@ -10,7 +10,7 @@
 !/ml/
 !/docs/
 /docs/*
-!/docs/MODEL_CHOICE.md
+!/docs/DECISIONS.md
 data/.cache/
 data/histories/raw/
 __pycache__/
