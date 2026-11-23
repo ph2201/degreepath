@@ -53,4 +53,5 @@ Training data comes from the anonymous histories: each history is cut after ever
 - `ml/`: the course-ranking random forest, its tuning script, chosen settings and results.
 - `eval/`: the model comparison harness, red-team prompts, and results.
 - `docs/DECISIONS.md`: design choices, model comparison numbers, and external constraints that cannot be inferred from the code.
+- `docs/WEBSITE_PLAN.md`: the plan for the final web page and where each algorithm runs in it.
 - `requirements.txt`: Python dependencies for running the app locally.
