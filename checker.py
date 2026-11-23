@@ -23,6 +23,7 @@ def norm(code):
 
 def prereq_met(text, done, concurrent=()):
     text = re.split(r"recommended:", text, flags=re.I)[0]
+    text = re.sub(r"[^;,.()]*\bpreferred\b", " ", text, flags=re.I)
     same_term = {norm(c) for c in re.findall(r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) \(can be concurrent\)", text)}
     done = set(done) | (same_term & {norm(c) for c in concurrent})
     text = CONSENT_ALT_RE.sub(" ", text)

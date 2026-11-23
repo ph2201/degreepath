@@ -27,6 +27,10 @@ MAT_128A = "MAT 021C; (ECS 032A or ECS 032AV or ENG 006); programming in languag
 ART_102A = ("Three courses from ART 101, ART 101A, ART 101B, ART 101C, ART 101D, "
             "or ART 101E or consent of instructor.")
 HDE_130 = "(HDE 100A, HDE 100B or HDE 100BV) or (PSC 140 or PSC 140Y or PSC 140V); consent of instructor."
+STA_142A = ("STA 141A C- or better; (STA 130A C- or better or STA 131A C- or better or MAT 135A C- or better); "
+            "(MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better); "
+            "STA 131A or MAT 135A preferred; MAT 167 recommended.")
+AVS_092 = "Consent of instructor. Sophomore standing preferred."
 
 
 def _history(*codes):
@@ -72,6 +76,13 @@ class TestPrereqMetCatalog(unittest.TestCase):
     def test_ecs_140a_drops_recommended(self):
         self.assertIs(prereq_met(ECS_140A, {"ECS 050", "ECS 020", "ECS 036C"}), True)
         self.assertIs(prereq_met(ECS_140A, {"ECS 050", "ECS 020"}), False)
+
+    def test_sta_142a_drops_preferred(self):
+        self.assertIs(prereq_met(STA_142A, {"STA 141A", "STA 130A", "MAT 022A"}), True)
+        self.assertIs(prereq_met(STA_142A, {"STA 130A", "MAT 022A"}), False)
+
+    def test_avs_092_preferred_keeps_rest_of_clause(self):
+        self.assertIsNone(prereq_met(AVS_092, set()))
 
     def test_ecs_171_three_groups(self):
         self.assertIs(prereq_met(ECS_171, {"ECS 036C", "STA 131A", "MAT 022A"}), True)
