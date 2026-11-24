@@ -1,0 +1,798 @@
+{
+  "_note": "DegreePath interest tiles, one set per major (show only the student's major). Keywords come from 2026-27 catalog course descriptions, for TF-IDF matching. example_electives are real electives from the team's elective list that each tile should rank highly; use them to test the matcher. A goal's related_tiles may name tiles from other majors; ignore any the student's major doesn't have.",
+  "majors": {
+    "CS": [
+      {
+        "tile": "AI & machine learning",
+        "keywords": [
+          "machine learning",
+          "artificial intelligence",
+          "neural networks",
+          "deep learning",
+          "supervised",
+          "unsupervised",
+          "classification",
+          "regression",
+          "clustering",
+          "natural language processing",
+          "recommender systems",
+          "computational linguistics",
+          "agent-based modeling"
+        ],
+        "example_electives": [
+          "ECS 170",
+          "ECS 171",
+          "ECS 172",
+          "ECS 180",
+          "ECS 189G",
+          "STA 142A",
+          "STA 142B",
+          "LIN 177",
+          "PSC 120"
+        ]
+      },
+      {
+        "tile": "Data & databases",
+        "keywords": [
+          "database",
+          "databases",
+          "SQL",
+          "query",
+          "relational",
+          "data modeling",
+          "transaction",
+          "data warehousing",
+          "web technologies",
+          "data analysis"
+        ],
+        "example_electives": [
+          "ECS 165A",
+          "ECS 165B",
+          "ECS 189F",
+          "STA 141B"
+        ]
+      },
+      {
+        "tile": "Cybersecurity & privacy",
+        "keywords": [
+          "security",
+          "cryptography",
+          "encryption",
+          "authentication",
+          "malware",
+          "vulnerabilities",
+          "privacy",
+          "intrusion detection",
+          "penetration testing"
+        ],
+        "example_electives": [
+          "ECS 127",
+          "ECS 153",
+          "ECS 153A",
+          "ECS 153B",
+          "ECS 153C",
+          "ECS 189M"
+        ]
+      },
+      {
+        "tile": "Systems, networks & hardware",
+        "keywords": [
+          "operating systems",
+          "computer networks",
+          "TCP/IP",
+          "protocols",
+          "routing",
+          "computer architecture",
+          "parallel",
+          "multiprocessors",
+          "memory",
+          "embedded systems",
+          "hardware",
+          "circuits"
+        ],
+        "example_electives": [
+          "ECS 152A",
+          "ECS 152B",
+          "ECS 152C",
+          "ECS 154B",
+          "ECS 158",
+          "ECS 189B",
+          "ECS 189D",
+          "ECS 189I",
+          "EEC 100",
+          "EEC 171",
+          "EEC 172"
+        ]
+      },
+      {
+        "tile": "Software engineering & web",
+        "keywords": [
+          "software engineering",
+          "software development",
+          "testing",
+          "verification",
+          "web programming",
+          "websites",
+          "collaborative",
+          "software tools",
+          "ethics",
+          "technology"
+        ],
+        "example_electives": [
+          "ECS 160",
+          "ECS 161",
+          "ECS 162",
+          "ECS 189E",
+          "ECS 188"
+        ]
+      },
+      {
+        "tile": "Graphics, games & vision",
+        "keywords": [
+          "computer graphics",
+          "animation",
+          "images",
+          "image processing",
+          "computer vision",
+          "game design",
+          "gameplay",
+          "game engines",
+          "geometric modeling",
+          "scientific visualization"
+        ],
+        "example_electives": [
+          "ECS 173",
+          "ECS 174",
+          "ECS 175",
+          "ECS 177",
+          "ECS 178",
+          "ECS 179",
+          "ECS 189H"
+        ]
+      },
+      {
+        "tile": "Human-computer interaction & visualization",
+        "keywords": [
+          "human-computer interaction",
+          "interaction design",
+          "users",
+          "evaluating",
+          "information visualization",
+          "data visualization",
+          "storytelling"
+        ],
+        "example_electives": [
+          "ECS 163",
+          "ECS 164",
+          "ECS 166",
+          "STS 115"
+        ]
+      },
+      {
+        "tile": "Programming languages & compilers",
+        "keywords": [
+          "programming languages",
+          "compilers",
+          "parsing",
+          "semantics",
+          "functional",
+          "scripting languages",
+          "code generation",
+          "code optimization"
+        ],
+        "example_electives": [
+          "ECS 140B",
+          "ECS 142",
+          "ECS 145",
+          "ECS 189C"
+        ]
+      },
+      {
+        "tile": "Theory & pure math",
+        "keywords": [
+          "theory of computation",
+          "proofs",
+          "abstract mathematics",
+          "number theory",
+          "real analysis",
+          "complex analysis",
+          "algebra",
+          "combinatorics",
+          "topology",
+          "geometry",
+          "discrete mathematics",
+          "game theory"
+        ],
+        "example_electives": [
+          "MAT 108",
+          "MAT 115A",
+          "MAT 127A",
+          "MAT 145",
+          "MAT 147",
+          "MAT 148",
+          "MAT 150A",
+          "MAT 185A",
+          "ECN 122"
+        ]
+      },
+      {
+        "tile": "Applied math & modeling",
+        "keywords": [
+          "scientific computation",
+          "numerical analysis",
+          "differential equations",
+          "partial differential equations",
+          "Fourier analysis",
+          "linear algebra",
+          "optimization",
+          "matrix",
+          "mathematical finance"
+        ],
+        "example_electives": [
+          "ECS 130",
+          "MAT 118A",
+          "MAT 119A",
+          "MAT 128A",
+          "MAT 128C",
+          "MAT 129",
+          "MAT 133",
+          "MAT 167",
+          "MAT 168"
+        ]
+      },
+      {
+        "tile": "Bioinformatics & computational biology",
+        "keywords": [
+          "bioinformatics",
+          "genome",
+          "sequence analysis",
+          "protein structure",
+          "gene networks",
+          "mathematical biology",
+          "stochastic processes",
+          "probability"
+        ],
+        "example_electives": [
+          "ECS 124",
+          "ECS 129",
+          "ECS 189N",
+          "MAT 107",
+          "MAT 124",
+          "MAT 135B"
+        ]
+      }
+    ],
+    "DS": [
+      {
+        "tile": "AI & machine learning",
+        "keywords": [
+          "machine learning",
+          "applied machine learning",
+          "artificial intelligence",
+          "supervised",
+          "unsupervised",
+          "classification",
+          "recommender systems"
+        ],
+        "example_electives": [
+          "ECS 170",
+          "ECS 172",
+          "EEC 174AY",
+          "EEC 174BY"
+        ]
+      },
+      {
+        "tile": "Programming & databases",
+        "keywords": [
+          "programming languages",
+          "scripting languages",
+          "software tools",
+          "web programming",
+          "database",
+          "SQL",
+          "relational",
+          "mathematics and computers"
+        ],
+        "example_electives": [
+          "ECS 140A",
+          "ECS 140B",
+          "ECS 145",
+          "ECS 161",
+          "ECS 162",
+          "ECS 165A",
+          "MAT 165"
+        ]
+      },
+      {
+        "tile": "Theory & pure math",
+        "keywords": [
+          "theory of computation",
+          "algorithms",
+          "algorithm design",
+          "complexity",
+          "NP-complete",
+          "real analysis",
+          "proofs"
+        ],
+        "example_electives": [
+          "ECS 120",
+          "ECS 122A",
+          "MAT 127A",
+          "MAT 127B",
+          "MAT 127C"
+        ]
+      },
+      {
+        "tile": "Applied math & modeling",
+        "keywords": [
+          "differential equations",
+          "partial differential equations",
+          "numerical analysis",
+          "Fourier analysis",
+          "stochastic processes",
+          "mathematical models",
+          "modeling"
+        ],
+        "example_electives": [
+          "MAT 118A",
+          "MAT 119A",
+          "MAT 128A",
+          "MAT 128B",
+          "MAT 128C",
+          "MAT 129",
+          "MAT 135B"
+        ]
+      },
+      {
+        "tile": "Statistics & inference",
+        "keywords": [
+          "statistical inference",
+          "Bayesian",
+          "nonparametric",
+          "sampling",
+          "surveys",
+          "estimation",
+          "hypothesis tests",
+          "mathematical statistics"
+        ],
+        "example_electives": [
+          "STA 104",
+          "STA 131C",
+          "STA 144",
+          "STA 145"
+        ]
+      },
+      {
+        "tile": "Business, finance & economics",
+        "keywords": [
+          "mathematical finance",
+          "time series",
+          "categorical data",
+          "optimization",
+          "decision making",
+          "economics",
+          "finance"
+        ],
+        "example_electives": [
+          "STA 137",
+          "STA 138",
+          "MAT 133",
+          "ECI 153"
+        ]
+      },
+      {
+        "tile": "Signals & electrical engineering",
+        "keywords": [
+          "signals",
+          "digital signal processing",
+          "communication",
+          "wireless",
+          "RF",
+          "microwave",
+          "circuits",
+          "digital systems",
+          "applied probability"
+        ],
+        "example_electives": [
+          "EEC 112",
+          "EEC 132A",
+          "EEC 132B",
+          "EEC 150",
+          "EEC 151",
+          "EEC 152",
+          "EEC 160",
+          "EEC 161",
+          "EEC 165",
+          "EEC 180"
+        ]
+      },
+      {
+        "tile": "Systems, networks & security",
+        "keywords": [
+          "computer networks",
+          "TCP/IP",
+          "protocols",
+          "networking",
+          "parallel",
+          "computer architecture",
+          "high-speed data networking",
+          "security"
+        ],
+        "example_electives": [
+          "ECS 113",
+          "ECS 115",
+          "ECS 152A",
+          "ECS 152B",
+          "ECS 158",
+          "EEC 135",
+          "EEC 170",
+          "EEC 171",
+          "EEC 173A"
+        ]
+      },
+      {
+        "tile": "Images, vision & visualization",
+        "keywords": [
+          "image processing",
+          "computer vision",
+          "images",
+          "imaging",
+          "biophotonics",
+          "information visualization",
+          "visualization",
+          "detection"
+        ],
+        "example_electives": [
+          "ECS 163",
+          "ECS 173",
+          "ECS 174",
+          "BIM 142",
+          "BIM 144"
+        ]
+      },
+      {
+        "tile": "Biomedical & bioinformatics",
+        "keywords": [
+          "biomedical",
+          "bioinformatics",
+          "genomics",
+          "computational genomics",
+          "medical devices",
+          "design and analysis of experiments",
+          "signals and control",
+          "modeling strategies"
+        ],
+        "example_electives": [
+          "BIM 108",
+          "BIM 117",
+          "BIM 125",
+          "BIM 154",
+          "BIM 171",
+          "ECS 124",
+          "ECS 129"
+        ]
+      },
+      {
+        "tile": "Maps, GIS & environment",
+        "keywords": [
+          "geographic information systems",
+          "GIS",
+          "spatial",
+          "environmental analysis",
+          "transportation",
+          "policy",
+          "structural analysis",
+          "probabilistic systems"
+        ],
+        "example_electives": [
+          "ABT 150",
+          "ABT 181N",
+          "ABT 182",
+          "ECI 114",
+          "ECI 131",
+          "ECI 165"
+        ]
+      }
+    ],
+    "NPB": [
+      {
+        "tile": "Brain & neuroscience",
+        "keywords": [
+          "neurobiology",
+          "neuroscience",
+          "brain",
+          "neurons",
+          "neural circuits",
+          "neural activity",
+          "sensory",
+          "motor control",
+          "cognitive neuroscience",
+          "learning and memory",
+          "speech perception",
+          "neuroanatomy"
+        ],
+        "example_electives": [
+          "NPB 124",
+          "NPB 162",
+          "NPB 163",
+          "NPB 165",
+          "NPB 169",
+          "PSC 130",
+          "PSC 135",
+          "PSC 137",
+          "CHA 103"
+        ]
+      },
+      {
+        "tile": "Mental health & brain disorders",
+        "keywords": [
+          "mental illness",
+          "mental health",
+          "brain disorders",
+          "autism",
+          "schizophrenia",
+          "addictive drugs",
+          "antidepressants",
+          "neurotransmission",
+          "pathophysiology"
+        ],
+        "example_electives": [
+          "NPB 133",
+          "NPB 143",
+          "NPB 168",
+          "NPB 173"
+        ]
+      },
+      {
+        "tile": "Human physiology & medicine",
+        "keywords": [
+          "physiology",
+          "organ systems",
+          "cardiovascular",
+          "respiratory",
+          "renal",
+          "gastrointestinal",
+          "endocrine",
+          "hormones",
+          "disease",
+          "diabetes",
+          "cell signaling"
+        ],
+        "example_electives": [
+          "NPB 107",
+          "NPB 113",
+          "NPB 114",
+          "NPB 117",
+          "NPB 130",
+          "NPB 154",
+          "NPB 157",
+          "HPH 157"
+        ]
+      },
+      {
+        "tile": "Immunology & infection",
+        "keywords": [
+          "immunology",
+          "immune",
+          "immune response",
+          "microbiology",
+          "diseases",
+          "neuroimmune",
+          "medical entomology"
+        ],
+        "example_electives": [
+          "MMI 188A",
+          "MMI 188B",
+          "PMI 126",
+          "NPB 134",
+          "NPB 171",
+          "MMG 102",
+          "ENT 153"
+        ]
+      },
+      {
+        "tile": "Exercise & movement",
+        "keywords": [
+          "exercise",
+          "exercise physiology",
+          "metabolism",
+          "human performance",
+          "motor control",
+          "kinesiology",
+          "biomechanics",
+          "anatomy",
+          "muscle"
+        ],
+        "example_electives": [
+          "EXB 101",
+          "EXB 106",
+          "EXB 110",
+          "EXB 112",
+          "EXB 124",
+          "EXB 125",
+          "NPB 109",
+          "NPB 118"
+        ]
+      },
+      {
+        "tile": "Stress, aging & wellness",
+        "keywords": [
+          "stress",
+          "aging",
+          "senescence",
+          "inflammation",
+          "wellness",
+          "homeostasis",
+          "nutritional",
+          "obesity"
+        ],
+        "example_electives": [
+          "NPB 116",
+          "NPB 119",
+          "NPB 132",
+          "EXB 117"
+        ]
+      },
+      {
+        "tile": "Animal behavior",
+        "keywords": [
+          "animal behavior",
+          "behavior",
+          "animals",
+          "hormones and behavior",
+          "animal communication",
+          "domestic animals",
+          "ethological",
+          "social behavior"
+        ],
+        "example_electives": [
+          "NPB 102",
+          "NPB 150",
+          "NPB 152",
+          "NPB 159",
+          "ANS 104",
+          "EVE 107"
+        ]
+      },
+      {
+        "tile": "Ecology & evolution",
+        "keywords": [
+          "ecology",
+          "behavioral ecology",
+          "evolution",
+          "wildlife",
+          "insects",
+          "biogeography",
+          "environmental physiology",
+          "primate"
+        ],
+        "example_electives": [
+          "EVE 100",
+          "EVE 147",
+          "ANT 151",
+          "ENT 104",
+          "WFC 130",
+          "WFC 141",
+          "NPB 140"
+        ]
+      },
+      {
+        "tile": "Cells, hormones & development",
+        "keywords": [
+          "developmental biology",
+          "molecular biology",
+          "growth and development",
+          "reproduction",
+          "endocrinology",
+          "organology",
+          "cells",
+          "genes"
+        ],
+        "example_electives": [
+          "MCB 120",
+          "MCB 150",
+          "ANS 123",
+          "NPB 121",
+          "NPB 123",
+          "NPB 128"
+        ]
+      },
+      {
+        "tile": "Math & AI in biology",
+        "keywords": [
+          "machine learning",
+          "neural networks",
+          "linear algebra",
+          "differential equations",
+          "mathematical models",
+          "biology"
+        ],
+        "example_electives": [
+          "NPB 136",
+          "BIS 027A",
+          "BIS 027B"
+        ]
+      }
+    ]
+  },
+  "goals": [
+    {
+      "goal": "Software or tech job",
+      "related_tiles": [
+        "Software engineering & web",
+        "Systems, networks & hardware",
+        "Programming & databases",
+        "Data & databases"
+      ]
+    },
+    {
+      "goal": "Data science or analytics job",
+      "related_tiles": [
+        "AI & machine learning",
+        "Data & databases",
+        "Programming & databases",
+        "Statistics & inference",
+        "Human-computer interaction & visualization",
+        "Images, vision & visualization"
+      ]
+    },
+    {
+      "goal": "Grad school (MS or PhD)",
+      "related_tiles": [
+        "Theory & pure math",
+        "Applied math & modeling",
+        "Statistics & inference",
+        "Brain & neuroscience",
+        "Cells, hormones & development",
+        "Math & AI in biology"
+      ]
+    },
+    {
+      "goal": "Research career",
+      "related_tiles": [
+        "AI & machine learning",
+        "Theory & pure math",
+        "Bioinformatics & computational biology",
+        "Biomedical & bioinformatics",
+        "Math & AI in biology",
+        "Brain & neuroscience"
+      ]
+    },
+    {
+      "goal": "Medical school or health professions",
+      "related_tiles": [
+        "Human physiology & medicine",
+        "Immunology & infection",
+        "Mental health & brain disorders"
+      ]
+    },
+    {
+      "goal": "Physical therapy or sports medicine",
+      "related_tiles": [
+        "Exercise & movement",
+        "Human physiology & medicine"
+      ]
+    },
+    {
+      "goal": "Biotech or pharma",
+      "related_tiles": [
+        "Biomedical & bioinformatics",
+        "Bioinformatics & computational biology",
+        "Immunology & infection",
+        "Cells, hormones & development"
+      ]
+    },
+    {
+      "goal": "Business or finance analytics",
+      "related_tiles": [
+        "Business, finance & economics",
+        "Statistics & inference",
+        "Applied math & modeling"
+      ]
+    },
+    {
+      "goal": "Not sure yet",
+      "related_tiles": []
+    }
+  ]
+}
