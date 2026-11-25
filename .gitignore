@@ -5,6 +5,7 @@
 !/checker.py
 !/planner.py
 !/app.py
+!/oasis.py
 !/data/
 !/tests/
 !/ml/

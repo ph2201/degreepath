@@ -69,6 +69,15 @@ class TestRanker(unittest.TestCase):
         scores = [r["score"] for r in ranked]
         self.assertEqual(scores, sorted(scores, reverse=True))
 
+    def test_data_science_student_gets_domain_electives(self):
+        chk = self.checkers["ds"]
+        for track in ("Data Science B.S.", None):
+            hist = {"id": "t", "major": "ds", "track": track, "equivalents": {}, "terms": [
+                {"term": "Fall 2025", "courses": ["MAT 021A", "STA 035A", "ECS 017"]},
+                {"term": "Winter 2026", "courses": ["MAT 021B", "STA 035B", "ECS 032A"]}]}
+            electives = [r["code"] for r in self.ranker.score(chk, hist, ["Spring 2026"]) if r["elective"]]
+            self.assertTrue(electives, track)
+
     def test_prompt_includes_ranked_block_only_when_given(self):
         ranked = [{"code": "ECS 036C", "title": "Data Structures", "units": "4", "score": 0.9, "why": "x"}]
         test = {"cut": None, "terms": ["Spring 2026"]}

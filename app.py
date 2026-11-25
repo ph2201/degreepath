@@ -6,7 +6,10 @@ import streamlit as st
 
 import planner as P
 from checker import history_courses, norm
+from ml.interests import MAJOR_KEYS, InterestMatcher, because, blend, shortlist
+from ml.offering import OfferingModel, summarise
 from ml.ranker import Ranker, render_ranked
+from oasis import parse_oasis
 
 MAJORS = {"cs": "Computer Science B.S.", "npb": "Neurobiology, Physiology, and Behavior B.S.",
           "ds": "Data Science B.S. or Statistics B.S. (Statistical Data Science track)"}
@@ -29,6 +32,19 @@ def load():
 def load_ranker():
     """The course-ranking random forest, trained on every anonymous history with the settings in ml/params.json."""
     return Ranker.train(CHECKERS, EXAMPLES)
+
+
+@st.cache_resource
+def load_offering():
+    """The course-offering random forest, trained on the Winter 2027 schedule (see ml/offering.py)."""
+    return OfferingModel.train(P.load_json(P.INDEX)["courses"])
+
+
+@st.cache_resource
+def load_matchers():
+    tiles = P.load_json(P.DATA, "interest_tiles.json")
+    return {k: InterestMatcher(CHECKERS[k].data["courses"], tiles["majors"][K], tiles["goals"])
+            for k, K in MAJOR_KEYS.items() if k in CHECKERS}
 
 
 def load_keys():
@@ -103,6 +119,22 @@ def load_example():
             st.session_state[f"track_{h['major']}"] = h["track"]
 
 
+def load_oasis():
+    record, units = parse_oasis(st.session_state.get("oasis", ""))
+    if not record:
+        st.session_state.oasis_error = True
+        return
+    st.session_state.oasis_error = False
+    st.session_state.record = record
+    if units is not None:
+        st.session_state.units = units
+
+
+def offering_labels(chk, code, terms):
+    course = chk.courses.get(code, {"code": code})
+    return {t: load_offering().predict(course, t)["label"] for t in terms}
+
+
 st.set_page_config(page_title="DegreePath", layout="wide")
 CHECKERS, EXAMPLES = load()
 load_keys()
@@ -123,6 +155,13 @@ with st.sidebar:
     st.selectbox("Or start from an example student", [""] + [i for i, h in EXAMPLES.items() if h["major"] == major],
                  key="example", on_change=load_example, help="Anonymous course histories collected for testing.")
 
+with st.expander("Paste from OASIS instead"):
+    st.text_area("On OASIS's Courses page, select everything (Cmd+A or Ctrl+A), copy, and paste it here", key="oasis",
+                 height=160, help="Read on this page only; names, IDs and grades are dropped and nothing is saved.")
+    st.button("Fill in my courses", on_click=load_oasis)
+    if st.session_state.get("oasis_error"):
+        st.warning("Couldn't find any course rows. Copy the whole Courses page, grouped by term.")
+
 st.text_area("Your courses, one quarter per line", key="record", height=240, placeholder=EXAMPLE,
              help='Write "(in progress)" after the current quarter. Course codes like ECS 36A or ECS 036A both work.')
 left, right = st.columns(2)
@@ -130,8 +169,14 @@ units = left.number_input("Units completed so far (optional, from your transcrip
                           step=1.0, format="%g", placeholder="e.g. 96", key="units")
 notes = right.text_input("Anything the planner should know (optional)",
                          placeholder="e.g. studying abroad in Spring 2027; want to graduate by Spring 2028")
-interests = st.text_input("Interests (optional, used to rank courses)",
-                          placeholder="e.g. machine learning, databases, neuroscience of memory")
+matcher = load_matchers()[major]
+st.subheader("Your interests (optional)")
+picked = st.pills("Pick a few topics", list(matcher.tiles), selection_mode="multi", key=f"tiles_{major}")
+left, right = st.columns(2)
+goal = left.selectbox("After graduation", [""] + list(matcher.goals), key="goal")
+interests = right.text_input("Anything else you're into", placeholder="e.g. robotics, neuroscience of memory")
+weight = st.slider("How much your interests count when ranking electives", 0.0, 1.0, 0.5, 0.1, format="%.1f",
+                   help="0 ranks electives by readiness only (the random forest); 1 by your interests only.")
 
 terms, bad = parse_record(st.session_state.get("record", ""))
 if bad:
@@ -153,19 +198,40 @@ seen = [q for t in terms if (q := quarter(t["term"]))]
 choices = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]))
 plan_terms = st.multiselect("Quarters to plan", choices, default=choices[:2])
 
-ranked = []
+ranked, chosen = [], []
 if use_ranker and terms and plan_terms:
-    ranked = load_ranker().rank(chk, hist, plan_terms, k=15, interests=interests)
-    with st.expander(f"Top {len(ranked)} courses from the ranking model (sent to the planner)"):
+    scored = load_ranker().score(chk, hist, plan_terms)
+    matches = matcher.match(picked, goal or None, interests)
+    electives = blend([r for r in scored if r["elective"]], matches, weight)
+    for r in electives:
+        r["because"] = because(r["match"], picked)
+    ranked = shortlist(scored, electives)
+    for r in ranked:
+        labels = offering_labels(chk, r["code"], plan_terms)
+        r["offering"] = "offering: " + ", ".join(f"{t} {v}" for t, v in labels.items())
+    st.subheader("Recommended electives")
+    st.caption("Electives that count toward a requirement you still need, ranked by readiness (a random forest trained"
+               " on real histories) and your interests. Offering confidence comes from a second random forest.")
+    st.dataframe([{"Course": r["code"], "Title": r["title"], "Units": r["units"],
+                   "Interest": r["interest"], "Readiness": r["score"],
+                   **offering_labels(chk, r["code"], plan_terms),
+                   "Why": r["because"] or r["why"]} for r in electives[:10]], hide_index=True, width="stretch")
+    chosen = st.multiselect("Add electives to my plan", [r["code"] for r in electives],
+                            format_func=lambda c: f"{c} {chk.courses[c]['title']}", key=f"chosen_{major}")
+    with st.expander(f"All {len(ranked)} courses sent to the planner"):
         st.dataframe([{"Course": r["code"], "Title": r["title"], "Units": r["units"], "Score": r["score"],
-                       "Why": r["why"]} for r in ranked], hide_index=True, width="stretch")
+                       "Why": r["why"], "Offering": r["offering"].removeprefix("offering: ")} for r in ranked],
+                     hide_index=True, width="stretch")
 
 if st.button("Make my plan", type="primary", disabled=not terms or not plan_terms):
     key = P.API_KEYS[P.MODELS[model][0]]
     if not os.environ.get(key):
         st.error(f"{key} isn't set. Add it to .env, or to the app's secrets when deployed.")
         st.stop()
-    prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), render_ranked(ranked))
+    extra = render_ranked(ranked)
+    if chosen:
+        extra += f"\n\nCourses I've chosen to add: {', '.join(chosen)}."
+    prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), extra.strip())
     with st.spinner(f"Asking {MODELS[model]}. This takes about a minute, sometimes two."):
         try:
             reply, usage = P.ask(model, P.system_prompt(chk.data), [prompt])
@@ -194,5 +260,13 @@ if (r := st.session_state.get("result")) and r["major"] == major:
             for warning in report.warnings:
                 st.warning(f"{warning}. Check the registrar's schedule.")
             st.markdown(report.markdown())
+            chk_r = CHECKERS[r["major"]]
+            rows = [{"Quarter": t, "Course": norm(c), "Offering": offering_labels(chk_r, norm(c), [t])[t]}
+                    for t, codes in plan.items() for c in codes]
+            st.subheader("Offering confidence")
+            st.caption(f"{summarise([x['Offering'] for x in rows])}. Scheduled means it's on the published Winter 2027"
+                       " schedule; High, Medium and Low come from the offering forest; No data means fewer than 3"
+                       " recorded quarters.")
+            st.dataframe(rows, hide_index=True, width="stretch")
         u = r["usage"]
         st.caption(f"{MODELS[r['model']]} took {u['seconds']:.0f}s and cost about ${P.cost(r['model'], u):.3f}.")

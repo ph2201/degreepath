@@ -74,9 +74,14 @@ def fits(node, code, track):
 
 
 def is_pick(node, track):
-    if isinstance(node, dict) and "by_track" in node:
-        node = node["by_track"].get(track)
-    return isinstance(node, dict) and ("pick" in node or "pick_sets" in node)
+    if not isinstance(node, dict):
+        return False
+    if "by_track" in node:
+        options = [node["by_track"][track]] if track in node["by_track"] else node["by_track"].values()
+        return any(is_pick(n, track) for n in options)
+    if "any" in node:
+        return any(is_pick(n, track) for n in node["any"])
+    return "pick" in node or "pick_sets" in node
 
 
 def course_number(code):
@@ -192,7 +197,8 @@ def load_params():
 def fit_forest(queries, params, seed=0):
     X = np.vstack([q["X"] for q in queries])
     y = np.concatenate([q["y"] for q in queries])
-    return RandomForestClassifier(**params, random_state=seed, n_jobs=-1).fit(X, y)
+    # Predict on one core: the app predicts many tiny batches, and worker pools break across Streamlit reruns.
+    return RandomForestClassifier(**params, random_state=seed, n_jobs=-1).fit(X, y).set_params(n_jobs=1)
 
 
 class Ranker:
@@ -204,8 +210,9 @@ class Ranker:
         index = {k: MajorIndex(chk) for k, chk in checkers.items()}
         return cls(fit_forest(training_queries(index, histories), params or load_params()), index)
 
-    def rank(self, chk, history, terms, k=15, interests=""):
-        """Top-k [{code, title, units, score, why}] for a history (in-progress courses count as done)."""
+    def score(self, chk, history, terms, interests=""):
+        """Every candidate as {code, title, units, score, why, elective}, best first (in-progress courses count as
+        done). `elective` marks courses that only fill a still-missing elective pick."""
         mi = next(m for m in self.index.values() if m.chk is chk)
         done, current = history_courses(history)
         dated = [t for t in history["terms"] if not is_credit_term(t)]
@@ -216,11 +223,15 @@ class Ranker:
             return []
         scores = self.forest.predict_proba(X)[:, 1]
         out = []
-        for i in np.argsort(-scores, kind="stable")[:k]:
-            c = mi.courses[codes[i]]
+        for i in np.argsort(-scores, kind="stable"):
+            c, f = mi.courses[codes[i]], dict(zip(FEATURES, X[i]))
             out.append({"code": codes[i], "title": c["title"], "units": c["units"], "score": round(float(scores[i]), 3),
-                        "why": reasons(dict(zip(FEATURES, X[i])))})
+                        "why": reasons(f), "elective": bool(f["fills_missing_pick"] and not f["fills_missing_fixed"])})
         return out
+
+    def rank(self, chk, history, terms, k=15, interests=""):
+        """Top-k of `score`."""
+        return self.score(chk, history, terms, interests)[:k]
 
 
 def reasons(f):
@@ -243,9 +254,10 @@ def render_ranked(ranked):
     if not ranked:
         return ""
     lines = ["Courses ranked for this student by DegreePath's course-ranking model (a random forest trained on real "
-             "UC Davis student histories). Every one is in the catalog and has its prerequisites met as of now. "
-             "Prefer these where they fit the requirements and unit limits, but you may use other catalog courses, "
-             "and still check every rule yourself:"]
-    lines += [f"{i}. [{r['code']}] {r['title']} ({r['units']} units), score {r['score']:.2f}: {r['why']}"
-              for i, r in enumerate(ranked, 1)]
+             "UC Davis student histories), with electives re-ordered by the student's interests. Every one is in the "
+             "catalog and has its prerequisites met as of now. Choose electives from this list, preferring higher "
+             "ones; required courses come from the degree requirements. Still check every rule yourself:"]
+    for i, r in enumerate(ranked, 1):
+        extra = "".join(f"; {r[k]}" for k in ("because", "offering") if r.get(k))
+        lines.append(f"{i}. [{r['code']}] {r['title']} ({r['units']} units), score {r['score']:.2f}: {r['why']}{extra}")
     return "\n".join(lines)

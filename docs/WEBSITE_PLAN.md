@@ -10,7 +10,7 @@ Inputs persist across steps, so the student can go back and revise them.
 | --- | --- | --- | --- |
 | 1. Welcome | Shared password | Scope, and a disclaimer that DegreePath is a planning aid, not a degree audit | Password gate |
 | 2. Profile | Major, track, course history or an example student, units, notes | Flags for unknown and retired course codes | Record parser, catalog lookup |
-| 3. Interests | At least 3 interest tiles, a post-graduation goal, optional free text | A tile grid for the major | Tiles from k-means over course descriptions |
+| 3. Interests | At least 3 interest tiles, a post-graduation goal, optional free text | A tile grid for the major | Hand-made tiles with catalog keywords (`data/interest_tiles.json`) |
 | 4. Progress | None | Each requirement as met or missing, with the courses that satisfy it | Rule checker audit |
 | 5. Recommendations | A slider weighing interests against readiness, "Add to plan" buttons | Ranked elective cards with a rationale, prerequisite status and an offering confidence label (`High` / `Medium` / `Low` / `No data`) | Interest matching, ranking forest, offering forest |
 | 6. Plan | Target quarters | One column per quarter, the planner's rationale as it streams, problems, warnings and a plan-level offering confidence summary | Planner, rule checker plan check |
@@ -47,7 +47,7 @@ flowchart TD
 | Interest matching | TF-IDF and cosine similarity | Tile keywords, free text, course text | Interest score and matched terms |
 | Planner | Claude Haiku 5.5 | Catalog, history, ranked candidates, target quarters | Plan and rationale |
 
-Problems are rule violations. Warnings mark a course planned in a season it has recently skipped. Offering confidence labels combine data coverage and probability: `High` (3+ records, ≥ 0.7), `Medium` (3+ records, 0.3–0.7), `Low` (3+ records, < 0.3), and `No data` (fewer than 3 records), with a plan-level summary at the top of Step 6.
+Problems are rule violations. Warnings mark a course planned in a season it has recently skipped. Offering confidence labels combine data coverage and probability: `High` (3+ records, ≥ 0.7), `Medium` (3+ records, 0.3–0.7), `Low` (3+ records, < 0.3), and `No data` (fewer than 3 records), with a plan-level summary at the top of Step 6. For Winter 2027 the published schedule overrides the forest: `Scheduled` or `Not scheduled`, except in subjects whose schedule looks unpublished (ECS among them). The forest learns from that schedule and is right on 80% of held-out courses, against 71% for the checker's rule (`ml/offering_results.md`).
 
 Candidates are untaken courses in the major's dataset whose prerequisites are met or can't be checked automatically. The ranking forest also ranks required courses, because the planner needs them. The recommendations show electives only. In leave-one-student-out evaluation over 11 histories, the ranking forest reaches a Recall@10 of 0.72, against 0.58 for a hand-written rule baseline and 0.42 for a popularity baseline. A bootstrap over students puts the forest's lead over the rules at 0.06 to 0.20 (95% interval), so the gain isn't just noise (`ml/results.md`).
 
@@ -55,9 +55,9 @@ Every stage except the planner works on about 200 courses per major and finishes
 
 ## Interest matching
 
-1. **Tiles.** K-means with k between 8 and 12 groups each major's course vectors into topics. We name each cluster and edit its keywords by hand.
-2. **Course vectors.** A TF-IDF vectoriser, fit per major, turns each course's title and description into a vector.
-3. **Interest score.** The same vectoriser turns the student's tile keywords and free text into a vector. A course's interest score is the cosine similarity between that vector and the course's vector.
+1. **Tiles.** 10 or 11 hand-made tiles per major, each with keywords taken from catalog descriptions, plus 9 post-graduation goals that each point to related tiles.
+2. **Course vectors.** A TF-IDF vectoriser with single words and two-word phrases, fit per major, turns each course's title and description into a vector.
+3. **Interest score.** The same vectoriser turns the student's tile keywords and free text into a vector, with the goal's tiles at half weight. A course's interest score is the cosine similarity between that vector and the course's vector.
 4. **Blend.** Each elective's score is `w × interest + (1 − w) × readiness`, and the slider sets `w`.
 5. **Rationale.** Each card names the best-matching tile and the shared terms, for example "Because you picked AI & machine learning (matched: learning, clustering)".
 
