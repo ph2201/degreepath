@@ -55,3 +55,4 @@ Training data comes from the anonymous histories: each history is cut after ever
 - `docs/DECISIONS.md`: design choices, model comparison numbers, and external constraints that cannot be inferred from the code.
 - `docs/WEBSITE_PLAN.md`: the plan for the final web page and where each algorithm runs in it.
 - `requirements.txt`: Python dependencies for running the app locally.
+- `.github/`: CODEOWNERS and the workflow that tests, reviews and merges pull requests.

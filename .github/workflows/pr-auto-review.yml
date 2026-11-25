@@ -15,6 +15,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.PR_REVIEW_PAT || secrets.GITHUB_TOKEN }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login }}
       PR_TITLE: ${{ github.event.pull_request.title }}
       PR_BODY: ${{ github.event.pull_request.body }}
 
@@ -79,7 +80,10 @@ jobs:
           approve = bool(verdict.get("approve")) and not issues
           summary = verdict.get("summary", "").strip()
 
-          if approve and os.environ.get("HOLD") == "true":
+          if approve and os.environ.get("PR_AUTHOR") == "ph2201":
+              body = f"**Auto-review passed.** Philip's own PR, so he merges it (GitHub won't let him approve it).\n\n{summary}"
+              subprocess.run(["gh", "pr", "comment", pr, "--body", body], check=True)
+          elif approve and os.environ.get("HOLD") == "true":
               body = (f"**Auto-review passed, not merged:** this PR changes `ml/` or Python imports, so Philip merges it"
                       f" and reboots the live app.\n\n{summary}")
               subprocess.run(["gh", "pr", "comment", pr, "--body", body], check=True)
