@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt cursor-sdk==1.5.1
 
       - name: Run unit tests
         id: tests
@@ -57,10 +57,11 @@ jobs:
       - name: Run AI diff review
         id: review
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
           TESTS_PASSED: ${{ steps.tests.outcome == 'success' }}
         run: |
-          gh pr diff "$PR_NUMBER" | python .github/scripts/review_pr.py review_result.json
+          gh pr diff "$PR_NUMBER" > pr.diff
+          env -u GH_TOKEN python .github/scripts/review_pr.py review_result.json < pr.diff
 
       - name: Approve and merge or flag issues
         env:

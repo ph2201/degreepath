@@ -1,12 +1,13 @@
-"""Review a PR diff with Claude and emit a structured JSON verdict."""
+"""Review a PR diff with Claude through the Cursor SDK and emit a structured JSON verdict."""
 
 from __future__ import annotations
 
 import json
 import os
 import sys
-import urllib.error
-import urllib.request
+import tempfile
+
+from cursor_sdk import Agent, AgentOptions, CursorAgentError, LocalAgentOptions
 
 MAX_DIFF_CHARS = 60_000
 DEFAULT_MODEL = "claude-sonnet-5-5"
@@ -30,32 +31,17 @@ Set "approve" to true only when "serious_issues" is empty.
 """
 
 
-def call_anthropic(api_key: str, model: str, prompt: str) -> dict:
-    payload = json.dumps({
-        "model": model,
-        "max_tokens": 1024,
-        "system": SYSTEM_PROMPT,
-        "messages": [{"role": "user", "content": prompt}],
-    }).encode("utf-8")
+def call_cursor(api_key: str, model: str, prompt: str) -> dict:
+    # The diff is untrusted, so the agent gets no tools and an empty folder.
+    with tempfile.TemporaryDirectory() as empty:
+        run = Agent.prompt(
+            f"<instructions>\n{SYSTEM_PROMPT}</instructions>\n\n{prompt}",
+            AgentOptions(api_key=api_key, model=model, tools=[], local=LocalAgentOptions(cwd=empty)),
+        )
+    if run.status != "finished":
+        raise ValueError(f"Cursor run {run.id} ended as {run.status}")
 
-    req = urllib.request.Request(
-        "https://api.anthropic.com/v1/messages",
-        data=payload,
-        headers={
-            "x-api-key": api_key,
-            "anthropic-version": "2023-06-01",
-            "content-type": "application/json",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        body = json.loads(resp.read().decode("utf-8"))
-
-    text = "".join(
-        block.get("text", "")
-        for block in body.get("content", [])
-        if block.get("type") == "text"
-    ).strip()
+    text = (run.result or "").strip()
 
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0].strip()
@@ -69,9 +55,9 @@ def call_anthropic(api_key: str, model: str, prompt: str) -> dict:
 
 
 def main() -> int:
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    api_key = os.environ.get("CURSOR_API_KEY", "").strip()
     if not api_key:
-        print("ANTHROPIC_API_KEY is not set", file=sys.stderr)
+        print("CURSOR_API_KEY is not set", file=sys.stderr)
         return 1
 
     out_path = sys.argv[1] if len(sys.argv) > 1 else "review_result.json"
@@ -92,10 +78,10 @@ def main() -> int:
         f"Diff:\n{diff}"
     )
 
-    model = os.environ.get("ANTHROPIC_MODEL", DEFAULT_MODEL)
+    model = os.environ.get("REVIEW_MODEL", DEFAULT_MODEL)
     try:
-        verdict = call_anthropic(api_key, model, prompt)
-    except (urllib.error.URLError, ValueError, json.JSONDecodeError) as exc:
+        verdict = call_cursor(api_key, model, prompt)
+    except (CursorAgentError, ValueError, json.JSONDecodeError) as exc:
         verdict = {
             "approve": False,
             "serious_issues": [f"Automated review failed to run cleanly: {exc}"],
