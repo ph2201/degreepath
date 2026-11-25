@@ -6,6 +6,9 @@
 !/planner.py
 !/app.py
 !/oasis.py
+!/.streamlit/
+/.streamlit/*
+!/.streamlit/config.toml
 !/data/
 !/tests/
 !/ml/

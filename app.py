@@ -20,6 +20,31 @@ EXAMPLE = """AP/IB/transfer credit: MAT 021A, MAT 021B
 Fall 2025: ECS 036A, MAT 021C, UWP 001
 Winter 2026: ECS 036B, ECS 020, MAT 022A
 Fall 2026 (in progress): ECS 036C, STA 032"""
+OFFERING_COLOR = {"Scheduled": "green", "High": "green", "Medium": "orange", "Low": "red", "Not scheduled": "red",
+                  "No data": "gray"}
+CARDS = 8
+STYLE = """<style>
+h1, h2, h3 { letter-spacing: -0.02em; }
+h1 { line-height: 1.05; }
+.eyebrow {
+  margin: 1.5rem 0 -0.75rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: #6e6e73;
+}
+header[data-testid="stHeader"] {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+.stButton button { transition: transform 100ms ease-out; }
+.stButton button:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .stButton button { transition: none; }
+  .stButton button:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header[data-testid="stHeader"] { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+</style>"""
 
 
 @st.cache_resource
@@ -135,48 +160,48 @@ def offering_labels(chk, code, terms):
     return {t: load_offering().predict(course, t)["label"] for t in terms}
 
 
-st.set_page_config(page_title="DegreePath", layout="wide")
+def badges(labels):
+    return " ".join(f":{OFFERING_COLOR[v]}-badge[{t}: {v}]" for t, v in labels.items())
+
+
+def step(n, title):
+    st.markdown(f'<p class="eyebrow">Step {n} of 5</p>\n\n### {title}', unsafe_allow_html=True)
+
+
+def added(code, key):
+    st.toast(f"{'Added' if st.session_state[key] else 'Removed'} {code}")
+
+
+
+st.set_page_config(page_title="DegreePath", page_icon="🎓", layout="centered", initial_sidebar_state="collapsed")
+st.html(STYLE)
 CHECKERS, EXAMPLES = load()
 load_keys()
 
-st.title("DegreePath")
+st.title("DegreePath", anchor=False)
 st.caption("Plans your next UC Davis quarters from the 2026-27 catalog, then checks the plan against the catalog's rules."
            " A planning aid, not an official degree audit: confirm your plan with an advisor.")
 require_password()
 
-with st.sidebar:
-    major = st.selectbox("Major", list(MAJORS), format_func=MAJORS.get)
-    chk = CHECKERS[major]
-    track = st.selectbox("Track", chk.tracks, key=f"track_{major}") if chk.tracks else None
-    model = st.selectbox("Model", list(MODELS), format_func=MODELS.get)
-    use_ranker = st.checkbox("Rank courses with the random forest first", value=True,
-                             help="A model trained on real student histories ranks catalog courses you can take next;"
-                                  " the plan prompt then includes the top 15.")
-    st.selectbox("Or start from an example student", [""] + [i for i, h in EXAMPLES.items() if h["major"] == major],
-                 key="example", on_change=load_example, help="Anonymous course histories collected for testing.")
-
-with st.expander("Paste from OASIS instead"):
+step(1, "Your record")
+major = st.selectbox("Major", list(MAJORS), format_func=MAJORS.get)
+chk = CHECKERS[major]
+track = st.selectbox("Track", chk.tracks, key=f"track_{major}") if chk.tracks else None
+st.selectbox("Or try an example student", [""] + [i for i, h in EXAMPLES.items() if h["major"] == major],
+             key="example", on_change=load_example, help="Anonymous course histories collected for testing.")
+with st.expander("Paste from OASIS"):
     st.text_area("On OASIS's Courses page, select everything (Cmd+A or Ctrl+A), copy, and paste it here", key="oasis",
                  height=160, help="Read on this page only; names, IDs and grades are dropped and nothing is saved.")
     st.button("Fill in my courses", on_click=load_oasis)
     if st.session_state.get("oasis_error"):
         st.warning("Couldn't find any course rows. Copy the whole Courses page, grouped by term.")
-
-st.text_area("Your courses, one quarter per line", key="record", height=240, placeholder=EXAMPLE,
+st.text_area("Your courses, one quarter per line", key="record", height=200, placeholder=EXAMPLE,
              help='Write "(in progress)" after the current quarter. Course codes like ECS 36A or ECS 036A both work.')
 left, right = st.columns(2)
-units = left.number_input("Units completed so far (optional, from your transcript)", min_value=0.0, value=None,
-                          step=1.0, format="%g", placeholder="e.g. 96", key="units")
+units = left.number_input("Units completed (optional)", min_value=0.0, value=None, step=1.0, format="%g",
+                          placeholder="e.g. 96", key="units", help="From your transcript.")
 notes = right.text_input("Anything the planner should know (optional)",
-                         placeholder="e.g. studying abroad in Spring 2027; want to graduate by Spring 2028")
-matcher = load_matchers()[major]
-st.subheader("Your interests (optional)")
-picked = st.pills("Pick a few topics", list(matcher.tiles), selection_mode="multi", key=f"tiles_{major}")
-left, right = st.columns(2)
-goal = left.selectbox("After graduation", [""] + list(matcher.goals), key="goal")
-interests = right.text_input("Anything else you're into", placeholder="e.g. robotics, neuroscience of memory")
-weight = st.slider("How much your interests count when ranking electives", 0.0, 1.0, 0.5, 0.1, format="%.1f",
-                   help="0 ranks electives by readiness only (the random forest); 1 by your interests only.")
+                         placeholder="e.g. abroad in Spring 2027")
 
 terms, bad = parse_record(st.session_state.get("record", ""))
 if bad:
@@ -188,18 +213,36 @@ done, current = history_courses(hist)
 if unknown := sorted((done | current) - set(chk.courses)):
     st.warning(f"Not in the 2026-27 catalog (a typo, or a retired course): {', '.join(unknown)}")
 
+step(2, "Your interests")
+matcher = load_matchers()[major]
+picked = st.pills("Pick a few topics", list(matcher.tiles), selection_mode="multi", key=f"tiles_{major}")
+left, right = st.columns(2)
+goal = left.selectbox("After graduation", [""] + list(matcher.goals), key="goal")
+interests = right.text_input("Anything else you're into", placeholder="e.g. robotics, memory")
+
+step(3, "Where you stand")
 if terms:
     results = chk.audit(done | current, track)
     met = sum(r.satisfied for r in results)
-    with st.expander(f"Where you stand: {met} of {len(results)} major requirements met, counting courses in progress"):
+    st.progress(met / len(results), text=f"{met} of {len(results)} major requirements met, counting courses in progress")
+    with st.expander("See each requirement"):
         st.markdown(audit_table(results))
+else:
+    st.info("Add your courses in step 1 to see your progress.")
 
+step(4, "Recommended electives")
 seen = [q for t in terms if (q := quarter(t["term"]))]
 choices = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]))
 plan_terms = st.multiselect("Quarters to plan", choices, default=choices[:2])
-
+use_ranker = st.session_state.get("use_ranker", True)
 ranked, chosen = [], []
-if use_ranker and terms and plan_terms:
+if not (use_ranker and terms and plan_terms):
+    st.info("Add your courses and pick at least one quarter to see recommendations." if use_ranker else
+            "Ranking is off (see Advanced in step 5), so there are no recommendations.")
+else:
+    weight = st.slider("Interests vs readiness", 0.0, 1.0, 0.5, 0.1, format="%.1f", disabled=not (picked or goal or
+                       interests.strip()), help="0 ranks electives by readiness only (a random forest trained on real"
+                       " histories); 1 by your interests only.")
     scored = load_ranker().score(chk, hist, plan_terms)
     matches = matcher.match(picked, goal or None, interests)
     electives = blend([r for r in scored if r["elective"]], matches, weight)
@@ -209,21 +252,31 @@ if use_ranker and terms and plan_terms:
     for r in ranked:
         labels = offering_labels(chk, r["code"], plan_terms)
         r["offering"] = "offering: " + ", ".join(f"{t} {v}" for t, v in labels.items())
-    st.subheader("Recommended electives")
-    st.caption("Electives that count toward a requirement you still need, ranked by readiness (a random forest trained"
-               " on real histories) and your interests. Offering confidence comes from a second random forest.")
-    st.dataframe([{"Course": r["code"], "Title": r["title"], "Units": r["units"],
-                   "Interest": r["interest"], "Readiness": r["score"],
-                   **offering_labels(chk, r["code"], plan_terms),
-                   "Why": r["because"] or r["why"]} for r in electives[:10]], hide_index=True, width="stretch")
-    chosen = st.multiselect("Add electives to my plan", [r["code"] for r in electives],
-                            format_func=lambda c: f"{c} {chk.courses[c]['title']}", key=f"chosen_{major}")
+    st.caption("Electives that count toward a requirement you still need. Badges show how likely each course is to"
+               " run, from a second random forest.")
+    with st.grid(2, min_column_width=260, gap="small"):
+        for r in electives[:CARDS]:
+            with st.container(border=True):
+                st.markdown(f"**{r['code']}** · {r['units']} units  \n{r['title']}")
+                st.caption(r["because"] or r["why"].capitalize())
+                st.markdown(badges(offering_labels(chk, r["code"], plan_terms)))
+                key = f"add_{major}_{r['code']}"
+                st.toggle("Add to plan", key=key, on_change=added, args=(r["code"], key))
+    chosen = [r["code"] for r in electives if st.session_state.get(f"add_{major}_{r['code']}")]
     with st.expander(f"All {len(ranked)} courses sent to the planner"):
         st.dataframe([{"Course": r["code"], "Title": r["title"], "Units": r["units"], "Score": r["score"],
                        "Why": r["why"], "Offering": r["offering"].removeprefix("offering: ")} for r in ranked],
                      hide_index=True, width="stretch")
 
-if st.button("Make my plan", type="primary", disabled=not terms or not plan_terms):
+step(5, "Your plan")
+with st.expander("Advanced"):
+    model = st.selectbox("Model", list(MODELS), format_func=MODELS.get)
+    st.toggle("Rank courses with the random forest first", value=True, key="use_ranker",
+              help="A model trained on real student histories ranks catalog courses you can take next; the plan"
+                   " prompt then includes the top 15.")
+if chosen:
+    st.caption(f"Including {', '.join(chosen)}.")
+if st.button("Make my plan", type="primary", disabled=not terms or not plan_terms, width="stretch"):
     key = P.API_KEYS[P.MODELS[model][0]]
     if not os.environ.get(key):
         st.error(f"{key} isn't set. Add it to .env, or to the app's secrets when deployed.")
@@ -242,31 +295,30 @@ if st.button("Make my plan", type="primary", disabled=not terms or not plan_term
                                "reply": reply, "usage": usage}
 
 if (r := st.session_state.get("result")) and r["major"] == major:
-    st.header("Your plan: " + " and ".join(r["terms"]))
+    chk_r = CHECKERS[r["major"]]
     plan = P.parse_plan(r["reply"])
-    left, right = st.columns([3, 2], gap="large")
-    left.markdown(re.sub(r"```json\s*\{.*?\}\s*```", "", r["reply"], flags=re.S))
-    with right:
-        st.subheader("Rule check")
-        if plan is None:
-            st.warning("The reply had no plan in the expected format, so it couldn't be checked.")
-        else:
-            report = CHECKERS[r["major"]].check_plan(r["hist"], plan)
-            for problem in report.problems:
-                st.error(str(problem))
-            if not report.problems:
-                st.success("No rule problems: every course is in the catalog, prerequisites are met, nothing is"
-                           " repeated, and no quarter is over the 19-unit cap.")
-            for warning in report.warnings:
-                st.warning(f"{warning}. Check the registrar's schedule.")
+    st.header(" and ".join(r["terms"]), anchor=False)
+    if plan is None:
+        st.warning("The reply had no plan in the expected format, so it couldn't be checked.")
+    else:
+        report = chk_r.check_plan(r["hist"], plan)
+        for problem in report.problems:
+            st.error(str(problem))
+        if not report.problems:
+            st.success("No rule problems: every course is in the catalog, prerequisites are met, nothing is"
+                       " repeated, and no quarter is over the 19-unit cap.")
+        for warning in report.warnings:
+            st.warning(f"{warning}. Check the registrar's schedule.")
+        rows = [{"Quarter": t, "Course": norm(c), "Offering": offering_labels(chk_r, norm(c), [t])[t]}
+                for t, codes in plan.items() for c in codes]
+        st.markdown(f"**Offering confidence:** {summarise([x['Offering'] for x in rows])}")
+    st.markdown(re.sub(r"```json\s*\{.*?\}\s*```", "", r["reply"], flags=re.S))
+    if plan is not None:
+        with st.expander("Rule check details"):
             st.markdown(report.markdown())
-            chk_r = CHECKERS[r["major"]]
-            rows = [{"Quarter": t, "Course": norm(c), "Offering": offering_labels(chk_r, norm(c), [t])[t]}
-                    for t, codes in plan.items() for c in codes]
-            st.subheader("Offering confidence")
-            st.caption(f"{summarise([x['Offering'] for x in rows])}. Scheduled means it's on the published Winter 2027"
-                       " schedule; High, Medium and Low come from the offering forest; No data means fewer than 3"
-                       " recorded quarters.")
+        with st.expander("Offering confidence per course"):
+            st.caption("Scheduled means it's on the published Winter 2027 schedule; High, Medium and Low come from the"
+                       " offering forest; No data means fewer than 3 recorded quarters.")
             st.dataframe(rows, hide_index=True, width="stretch")
-        u = r["usage"]
-        st.caption(f"{MODELS[r['model']]} took {u['seconds']:.0f}s and cost about ${P.cost(r['model'], u):.3f}.")
+    u = r["usage"]
+    st.caption(f"{MODELS[r['model']]} took {u['seconds']:.0f}s and cost about ${P.cost(r['model'], u):.3f}.")
