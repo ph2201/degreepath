@@ -12,8 +12,8 @@ Inputs persist across steps, so the student can go back and revise them.
 | 2. Profile | Major, track, course history or an example student, units, notes | Flags for unknown and retired course codes | Record parser, catalog lookup |
 | 3. Interests | At least 3 interest tiles, a post-graduation goal, optional free text | A tile grid for the major | Tiles from k-means over course descriptions |
 | 4. Progress | None | Each requirement as met or missing, with the courses that satisfy it | Rule checker audit |
-| 5. Recommendations | A slider weighing interests against readiness, "Add to plan" buttons | Ranked elective cards with a rationale, prerequisite status and offering probability | Interest matching, ranking forest, offering forest |
-| 6. Plan | Target quarters | One column per quarter, the planner's rationale as it streams, problems and warnings | Planner, rule checker plan check |
+| 5. Recommendations | A slider weighing interests against readiness, "Add to plan" buttons | Ranked elective cards with a rationale, prerequisite status and an offering confidence label (`High` / `Medium` / `Low` / `No data`) | Interest matching, ranking forest, offering forest |
+| 6. Plan | Target quarters | One column per quarter, the planner's rationale as it streams, problems, warnings and a plan-level offering confidence summary | Planner, rule checker plan check |
 | 7. Architecture | None | System diagram and model evaluation | None |
 
 ## Pipeline
@@ -42,14 +42,14 @@ flowchart TD
 | --- | --- | --- | --- |
 | Record parser | Rules | Free-text course history | Terms and course codes |
 | Rule checker | Rules over the major's requirement tree | Courses taken, or a plan | The status of each requirement; for a plan, problems and warnings |
-| Offering forest | Random forest | Up to 5 recent offerings of a course from Cattlelog, and the target season | Offering probability |
+| Offering forest | Random forest | Up to 5 recent offerings of a course from Cattlelog, and the target season | Offering probability, a per-course confidence label (`High` / `Medium` / `Low` / `No data`), and a plan-level summary |
 | Ranking forest | Random forest over 15 features, including requirement fit, prerequisite unlocks, offering history, TF-IDF similarity to the student's courses and progress | The student's history and one candidate course | Readiness score |
 | Interest matching | TF-IDF and cosine similarity | Tile keywords, free text, course text | Interest score and matched terms |
 | Planner | Claude Haiku 5.5 | Catalog, history, ranked candidates, target quarters | Plan and rationale |
 
-Problems are rule violations. Warnings mark a course planned in a season it has recently skipped.
+Problems are rule violations. Warnings mark a course planned in a season it has recently skipped. Offering confidence labels combine data coverage and probability: `High` (3+ records, ≥ 0.7), `Medium` (3+ records, 0.3–0.7), `Low` (3+ records, < 0.3), and `No data` (fewer than 3 records), with a plan-level summary at the top of Step 6.
 
-Candidates are untaken courses in the major's dataset whose prerequisites are met or can't be checked automatically. The ranking forest also ranks required courses, because the planner needs them. The recommendations show electives only. In leave-one-student-out evaluation over 8 histories, the ranking forest reaches a Recall@10 of 0.75, against 0.64 for a hand-written rule baseline.
+Candidates are untaken courses in the major's dataset whose prerequisites are met or can't be checked automatically. The ranking forest also ranks required courses, because the planner needs them. The recommendations show electives only. In leave-one-student-out evaluation over 11 histories, the ranking forest reaches a Recall@10 of 0.72, against 0.58 for a hand-written rule baseline and 0.42 for a popularity baseline. A bootstrap over students puts the forest's lead over the rules at 0.06 to 0.20 (95% interval), so the gain isn't just noise (`ml/results.md`).
 
 Every stage except the planner works on about 200 courses per major and finishes in under a second. The app trains the ranking forest once at startup and caches it. The planner takes 40 seconds to 2 minutes, so the app streams its reply.
 
