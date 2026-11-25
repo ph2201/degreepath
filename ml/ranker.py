@@ -19,6 +19,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from checker import CODE_RE, SEASONS, any_match, history_courses, norm, prereq_met
+from ml.interests import because, blend, shortlist
 
 ML = os.path.dirname(os.path.abspath(__file__))
 PARAMS = os.path.join(ML, "params.json")
@@ -201,14 +202,19 @@ def fit_forest(queries, params, seed=0):
     return RandomForestClassifier(**params, random_state=seed, n_jobs=-1).fit(X, y).set_params(n_jobs=1)
 
 
+def without_student(histories, student):
+    """Every history except `student`, so a ranker cannot train on the student it will rank."""
+    return {k: h for k, h in histories.items() if k != student}
+
+
 class Ranker:
-    def __init__(self, forest, index):
-        self.forest, self.index = forest, index
+    def __init__(self, forest, index, students=()):
+        self.forest, self.index, self.students = forest, index, frozenset(students)
 
     @classmethod
     def train(cls, checkers, histories, params=None):
         index = {k: MajorIndex(chk) for k, chk in checkers.items()}
-        return cls(fit_forest(training_queries(index, histories), params or load_params()), index)
+        return cls(fit_forest(training_queries(index, histories), params or load_params()), index, histories)
 
     def score(self, chk, history, terms, interests=""):
         """Every candidate as {code, title, units, score, why, elective}, best first (in-progress courses count as
@@ -261,3 +267,21 @@ def render_ranked(ranked):
         extra = "".join(f"; {r[k]}" for k in ("because", "offering") if r.get(k))
         lines.append(f"{i}. [{r['code']}] {r['title']} ({r['units']} units), score {r['score']:.2f}: {r['why']}{extra}")
     return "\n".join(lines)
+
+
+def recommend(ranker, offering, matcher, chk, hist, terms, picked=(), goal=None, text="", weight=0.5):
+    """The ranked list the app sends to the planner, plus the blended electives it shows.
+
+    Default `picked`, `goal`, `text` and `weight` match a student who left the interest controls empty.
+    """
+    scored = ranker.score(chk, hist, terms)
+    matches = matcher.match(picked, goal, text)
+    electives = blend([r for r in scored if r["elective"]], matches, weight)
+    for r in electives:
+        r["because"] = because(r["match"], picked)
+    ranked = shortlist(scored, electives)
+    for r in ranked:
+        course = chk.courses.get(r["code"], {"code": r["code"]})
+        labels = {t: offering.predict(course, t)["label"] for t in terms}
+        r["offering"] = "offering: " + ", ".join(f"{t} {v}" for t, v in labels.items())
+    return ranked, electives

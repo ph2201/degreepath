@@ -7,9 +7,9 @@ import streamlit as st
 
 import planner as P
 from checker import history_courses, norm
-from ml.interests import MAJOR_KEYS, InterestMatcher, because, blend, shortlist
+from ml.interests import MAJOR_KEYS, InterestMatcher
 from ml.offering import OfferingModel, summarise
-from ml.ranker import Ranker, render_ranked
+from ml.ranker import Ranker, recommend, render_ranked
 from oasis import parse_oasis
 
 MAJORS = {"cs": "Computer Science B.S.", "npb": "Neurobiology, Physiology, and Behavior B.S.",
@@ -269,15 +269,8 @@ else:
     weight = st.slider("Interests vs readiness", 0.0, 1.0, 0.5, 0.1, format="%.1f", disabled=not (picked or goal or
                        interests.strip()), help="0 ranks electives by readiness only (a random forest trained on real"
                        " histories); 1 by your interests only.")
-    scored = load_ranker().score(chk, hist, plan_terms)
-    matches = matcher.match(picked, goal or None, interests)
-    electives = blend([r for r in scored if r["elective"]], matches, weight)
-    for r in electives:
-        r["because"] = because(r["match"], picked)
-    ranked = shortlist(scored, electives)
-    for r in ranked:
-        labels = offering_labels(chk, r["code"], plan_terms)
-        r["offering"] = "offering: " + ", ".join(f"{t} {v}" for t, v in labels.items())
+    ranked, electives = recommend(load_ranker(), load_offering(), matcher, chk, hist, plan_terms,
+                                  picked, goal or None, interests, weight)
     st.caption("Electives that count toward a requirement you still need. Badges show how likely each course is to"
                " run, from a second random forest.")
     with st.grid(2, min_column_width=260, gap="small"):
