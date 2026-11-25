@@ -1,0 +1,97 @@
+name: PR Auto-Review & Merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  review-and-merge:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.PR_REVIEW_PAT || secrets.GITHUB_TOKEN }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      PR_BODY: ${{ github.event.pull_request.body }}
+
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        id: tests
+        continue-on-error: true
+        run: python -m unittest discover -s tests
+
+      - name: Check for workflow edits
+        id: workflow_guard
+        run: |
+          CHANGED=$(gh pr diff "$PR_NUMBER" --name-only)
+          if echo "$CHANGED" | grep -q '^\.github/'; then
+            echo "touched=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "touched=false" >> "$GITHUB_OUTPUT"
+          fi
+          # Streamlit Cloud keeps old modules loaded after a deploy, so these need a manual merge and reboot.
+          if echo "$CHANGED" | grep -qE '^ml/.*\.py$' || gh pr diff "$PR_NUMBER" | grep -qE '^[+-](import |from \S+ import )'; then
+            echo "hold=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "hold=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run AI diff review
+        id: review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TESTS_PASSED: ${{ steps.tests.outcome == 'success' }}
+        run: |
+          gh pr diff "$PR_NUMBER" | python .github/scripts/review_pr.py review_result.json
+
+      - name: Approve and merge or flag issues
+        env:
+          WORKFLOW_TOUCHED: ${{ steps.workflow_guard.outputs.touched }}
+          HOLD: ${{ steps.workflow_guard.outputs.hold }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+
+          with open("review_result.json", encoding="utf-8") as f:
+              verdict = json.load(f)
+
+          pr = os.environ["PR_NUMBER"]
+          issues = list(verdict.get("serious_issues") or [])
+          if os.environ.get("WORKFLOW_TOUCHED") == "true":
+              issues.append("PR modifies `.github/` (the reviewer itself) — requires manual review.")
+          approve = bool(verdict.get("approve")) and not issues
+          summary = verdict.get("summary", "").strip()
+
+          if approve and os.environ.get("HOLD") == "true":
+              body = (f"**Auto-review passed, not merged:** this PR changes `ml/` or Python imports, so Philip merges it"
+                      f" and reboots the live app.\n\n{summary}")
+              subprocess.run(["gh", "pr", "comment", pr, "--body", body], check=True)
+          elif approve:
+              body = f"**Auto-review passed** (tests green, no serious issues).\n\n{summary}"
+              subprocess.run(["gh", "pr", "review", pr, "--approve", "--body", body], check=True)
+              subprocess.run(["gh", "pr", "merge", pr, "--squash", "--delete-branch"], check=True)
+          else:
+              bullets = "\n".join(f"- {item}" for item in issues) or "- Unknown review failure."
+              body = f"**Auto-review flagged issues — not merged:**\n\n{bullets}\n\n{summary}"
+              res = subprocess.run(["gh", "pr", "review", pr, "--request-changes", "--body", body])
+              if res.returncode != 0:
+                  subprocess.run(["gh", "pr", "comment", pr, "--body", body], check=True)
+              sys.exit(1)
+          PY

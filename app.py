@@ -172,16 +172,18 @@ def step(n, title):
 
 def added(code, key):
     st.toast(f"{'Added' if st.session_state[key] else 'Removed'} {code}")
-          
+
+
 def ge_mix(plan_terms, ge_units, quarters_left, workload):
     """How many major courses and GE slots each planned quarter gets, as {term: (major, ge)}."""
+    ordered = sorted(plan_terms, key=lambda t: quarter(t) or (0, 0))
     major, ge = WORKLOAD[workload]
     if ge_units is None:  # not sure how many GE units are left: use the workload's mix as is
-        return {t: (major, ge) for t in plan_terms}
+        return {t: (major, ge) for t in ordered}
     left = math.ceil(ge_units / 4)  # GE courses still to take, at about 4 units each
     pace = math.ceil(left / max(quarters_left, 1))  # GE courses a quarter to finish by graduation
     mix = {}
-    for t in plan_terms:
+    for t in ordered:
         n = min(max(ge, pace), left, 2)  # never more than 2 GEs in one quarter
         mix[t] = (4 - n, n) if n else (3 if workload == "Lighter" else 4, 0)
         left -= n
@@ -249,17 +251,6 @@ step(4, "Recommended electives")
 seen = [q for t in terms if (q := quarter(t["term"]))]
 choices = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]))
 plan_terms = st.multiselect("Quarters to plan", choices, default=choices[:2])
-future = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]), n=15)
-c1, c2, c3 = st.columns(3)
-ge_left = c1.number_input("GE units still needed", min_value=0, value=None, step=1, placeholder="e.g. 24",
-                          key="ge_left", help="From your degree audit. Leave blank if you're not sure.")
-grad = c2.selectbox("Expected graduation", future, index=5, key="grad")
-workload = c3.selectbox("Workload", list(WORKLOAD), index=1, key="workload",
-                        help="Lighter: 2 major courses + 2 GEs a quarter. Normal: 3 + 1. Heavier: 4 major courses.")
-mix = ge_mix(plan_terms, ge_left, future.index(grad) + 1, workload)
-if ge_left and math.ceil(ge_left / 4) > 2 * (future.index(grad) + 1):
-    st.warning("Finishing your GEs by then would take more than 2 GE courses a quarter. The plan uses 2;"
-               " check with an advisor, or pick a later graduation quarter.")
 use_ranker = st.session_state.get("use_ranker", True)
 ranked, chosen = [], []
 if not (use_ranker and terms and plan_terms):
@@ -288,6 +279,20 @@ else:
                      hide_index=True, width="stretch")
 
 step(5, "Your plan")
+future = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]), n=15)
+last_plan = max((future.index(t) for t in plan_terms if t in future), default=0)
+grad_choices = future[last_plan:]
+c1, c2, c3 = st.columns(3)
+ge_left = c1.number_input("GE units still needed", min_value=0, value=None, step=1, placeholder="e.g. 24",
+                          key="ge_left", help="From your degree audit. Leave blank if you're not sure.")
+grad = c2.selectbox("Expected graduation", grad_choices, index=min(max(5 - last_plan, 0), len(grad_choices) - 1),
+                    key="grad")
+workload = c3.selectbox("Workload", list(WORKLOAD), index=1, key="workload",
+                        help="Lighter: 2 major courses + 2 GEs a quarter. Normal: 3 + 1. Heavier: 4 major courses.")
+mix = ge_mix(plan_terms, ge_left, future.index(grad) + 1, workload)
+if ge_left and math.ceil(ge_left / 4) > 2 * (future.index(grad) + 1):
+    st.warning("Finishing your GEs by then would take more than 2 GE courses a quarter. The plan uses 2;"
+               " check with an advisor, or pick a later graduation quarter.")
 with st.expander("Advanced"):
     model = st.selectbox("Model", list(MODELS), format_func=MODELS.get)
     st.toggle("Rank courses with the random forest first", value=True, key="use_ranker",
@@ -304,7 +309,7 @@ if st.button("Make my plan", type="primary", disabled=not terms or not plan_term
     if chosen:
         extra += f"\n\nCourses I've chosen to add: {', '.join(chosen)}."
     extra += "\n\nCourse load for each quarter: " + "; ".join(
-          f"{t}: {m} major courses and {g} GE slot{'' if g == 1 else 's'}" for t, (m, g) in mix.items()) + "."
+        f"{t}: {m} major courses and {g} GE slot{'' if g == 1 else 's'}" for t, (m, g) in mix.items()) + "."
     prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), extra.strip())
     with st.spinner(f"Asking {MODELS[model]}. This takes about a minute, sometimes two."):
         try:
