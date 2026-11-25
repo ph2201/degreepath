@@ -26,6 +26,7 @@ from ml.ranker import DEFAULT_PARAMS, FEATURES, PARAMS, MajorIndex, fit_forest, 
 from planner import load_checkers, load_histories  # noqa: E402
 
 K = 10
+BOOT = 2000
 GRID = {"n_estimators": [200], "max_depth": [4, 8, None], "min_samples_leaf": [1, 5, 15],
         "max_features": ["sqrt", 0.5], "class_weight": ["balanced_subsample"]}
 QUICK = {"n_estimators": [100], "max_depth": [4, None], "min_samples_leaf": [1, 10], "max_features": ["sqrt"],
@@ -49,8 +50,41 @@ def baseline_scores(X):
             + (1 - f["course_number"] / 200))
 
 
+def popularity(train):
+    """Scorer that ranks courses by how often the training students took them next, lower numbers first on ties."""
+    counts = {}
+    for q in train:
+        for code, hit in zip(q["codes"], q["y"]):
+            counts[code] = counts.get(code, 0) + int(hit)
+    number = FEATURES.index("course_number")
+    return lambda q: np.array([counts.get(c, 0) for c in q["codes"]], dtype=float) - q["X"][:, number] / 1e4
+
+
 def average(rows):
     return {m: float(np.mean([r[m] for r in rows])) for m in ("recall", "precision", "ndcg")}
+
+
+def held_out(queries, make_scorer):
+    """Per-query metrics for each student, scored by make_scorer(every other student's queries)."""
+    rows = {}
+    for student in sorted({q["student"] for q in queries}):
+        score = make_scorer([q for q in queries if q["student"] != student])
+        rows[student] = [metrics(score(q), q["y"]) for q in queries if q["student"] == student]
+    return rows
+
+
+def pooled(rows):
+    return average([r for student in rows for r in rows[student]])
+
+
+def interval(rows, metric, minus=None, n=BOOT, seed=0):
+    """95% bootstrap interval for the pooled mean of a metric (or its difference from another ranker's rows),
+    resampling whole students so one student's cuts stay together."""
+    values = {s: np.array([r[metric] for r in rows[s]]) - (np.array([r[metric] for r in minus[s]]) if minus else 0)
+              for s in rows}
+    students, rng = sorted(values), np.random.default_rng(seed)
+    means = [np.concatenate([values[s] for s in rng.choice(students, len(students))]).mean() for _ in range(n)]
+    return np.percentile(means, [2.5, 97.5])
 
 
 def loso(queries, params, seed=0):
@@ -61,13 +95,6 @@ def loso(queries, params, seed=0):
         forest = fit_forest(train, params, seed)
         rows += [metrics(forest.predict_proba(q["X"])[:, 1], q["y"]) for q in queries if q["student"] == student]
     return average(rows)
-
-
-def per_student(queries, scorer):
-    out = {}
-    for student in sorted({q["student"] for q in queries}):
-        out[student] = average([metrics(scorer(q), q["y"]) for q in queries if q["student"] == student])
-    return out
 
 
 def main():
@@ -84,9 +111,12 @@ def main():
     print(f"{len(queries)} queries from {len(students)} students ({', '.join(students)}); "
           f"{rows} candidate rows, {positives} positives")
 
-    base = average([metrics(baseline_scores(q["X"]), q["y"]) for q in queries])
+    rules = held_out(queries, lambda train: lambda q: baseline_scores(q["X"]))
+    popular = held_out(queries, popularity)
+    base, pop = pooled(rules), pooled(popular)
     default = loso(queries, DEFAULT_PARAMS)
     print(f"baseline rules : {base}")
+    print(f"popularity     : {pop}")
     print(f"default forest : {default}")
 
     results, start = [], time.time()
@@ -105,14 +135,16 @@ def main():
         json.dump({"params": best, "loso": best_score, "k": K, "students": students, "queries": len(queries)}, f,
                   indent=1)
 
-    forest_by_student = {}
-    for student in students:
-        forest = fit_forest([q for q in queries if q["student"] != student], best)
-        forest_by_student[student] = forest
-    tuned = per_student(queries, lambda q: forest_by_student[q["student"]].predict_proba(q["X"])[:, 1])
-    rules = per_student(queries, lambda q: baseline_scores(q["X"]))
+    def forest_scorer(train):
+        forest = fit_forest(train, best)
+        return lambda q: forest.predict_proba(q["X"])[:, 1]
+
+    tuned = held_out(queries, forest_scorer)
 
     fmt = lambda m: f"{m['recall']:.2f} | {m['precision']:.2f} | {m['ndcg']:.2f}"  # noqa: E731
+    ci = lambda rows, metric, minus=None: "{:.2f} to {:.2f}".format(*interval(rows, metric, minus))  # noqa: E731
+    gaps = [("Forest", tuned, None), ("Rules", rules, None), ("Popularity", popular, None),
+            ("Forest minus rules", tuned, rules), ("Forest minus popularity", tuned, popular)]
     lines = [
         "# Course-ranking random forest: results",
         "",
@@ -123,21 +155,27 @@ def main():
         "",
         "| Ranker | Recall@10 | Precision@10 | NDCG@10 |", "| --- | --- | --- | --- |",
         f"| Hand-written rules (baseline) | {fmt(base)} |",
+        f"| Popularity: what other students took next (baseline) | {fmt(pop)} |",
         f"| Random forest, default settings | {fmt(default)} |",
         f"| Random forest, tuned | {fmt(best_score)} |",
         "",
         f"The tuned score is the best of {len(grid)} settings scored on the same students, so it is a little "
-        "optimistic; with this few histories, treat differences under about 0.05 as noise.",
+        "optimistic.",
+        "",
+        f"## How sure we can be ({BOOT} bootstrap resamples of whole students, 95% intervals)", "",
+        "A difference whose interval includes 0 could be noise from having so few students.", "",
+        f"| Ranker | Recall@{K} | NDCG@{K} |", "| --- | --- | --- |",
+        *[f"| {name} | {ci(a, 'recall', b)} | {ci(a, 'ndcg', b)} |" for name, a, b in gaps],
         "",
         f"**Chosen settings:** `{json.dumps(best)}`",
         "",
         "## Top settings", "", "| NDCG@10 | Recall@10 | Settings |", "| --- | --- | --- |",
         *[f"| {s['ndcg']:.3f} | {s['recall']:.3f} | `{json.dumps(p)}` |" for s, p in results[:8]],
         "",
-        "## Per student (tuned forest vs rules)", "",
-        "| Student | Forest recall | Forest precision | Forest NDCG | Rules recall | Rules precision | Rules NDCG |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-        *[f"| {s} | {fmt(tuned[s])} | {fmt(rules[s])} |" for s in students],
+        "## Per student: recall | precision | NDCG", "",
+        "| Student | Forest | Rules | Popularity |", "| --- | --- | --- | --- |",
+        *[f"| {s} | " + " | ".join(fmt(average(r[s])).replace(" | ", " / ") for r in (tuned, rules, popular)) + " |"
+          for s in students],
         "",
         "## Feature importance (forest trained on every history)", "",
         "| Feature | Importance |", "| --- | --- |",
