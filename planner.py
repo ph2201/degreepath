@@ -136,7 +136,7 @@ def plan_prompt(test, record, ranked=""):
 {record}
 {ranked}
 Propose my schedule for {terms}. I'd like 12-17 units per quarter and steady progress toward graduation.
-Consider my completed courses, remaining major requirements, prerequisites, unit limits, and a logical course sequence. You may include general education courses, but only real UC Davis courses.
+Consider my completed courses, remaining major requirements, prerequisites, credit limitations, unit limits, and a logical course sequence. Do not name general education courses; use a "GE course (student's choice)" placeholder instead.
 Give one short table per quarter (course, units, requirement it satisfies).
 Finish with the plan as JSON in a ```json block, exactly in this shape: {{{shape}}}"""
 
