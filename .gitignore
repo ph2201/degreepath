@@ -16,6 +16,7 @@
 /docs/*
 !/docs/DECISIONS.md
 !/docs/WEBSITE_PLAN.md
+!/docs/system-diagram.png
 data/.cache/
 data/histories/raw/
 __pycache__/

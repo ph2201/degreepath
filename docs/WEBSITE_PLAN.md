@@ -18,24 +18,32 @@ Inputs persist across steps, so the student can go back and revise them.
 
 ## Pipeline
 
+White shapes are inputs and outputs, grey boxes are rules, blue boxes are machine learning, and orange is the language model. `docs/system-diagram.png` is the same diagram for slides.
+
 ```mermaid
 flowchart TD
-    A[Major, track, history] --> B[Record parser]
-    B --> C[Rule checker audit]
-    C --> D[Eligible untaken courses]
-    D --> R[Ranking forest readiness score]
-    D --> M[Interest matching]
-    I[Interest tiles, free text] --> M
-    R --> S[Blended score]
-    M --> S
-    S --> F[Recommendations]
-    D --> O[Offering forest]
-    O --> F
-    F --> P[Planner, Claude Haiku 5.5]
-    C --> P
-    P --> V[Rule checker plan check]
-    O --> V
-    V --> W[Plan, problems, warnings]
+    IN[/"Major and courses, typed or pasted from OASIS"/] --> PARSE[Record parser]
+    PARSE --> AUDIT["Rule checker: requirements met or missing"]
+    AUDIT --> CAND[Eligible courses not yet taken]
+    TILES[/Interest tiles, goal, free text/] --> INT
+    CAND --> RANK["Ranking forest: readiness"]
+    CAND --> INT["Interest matching: TF-IDF"]
+    CAT[(Cattlelog offerings, Winter 2027 schedule)] --> OFF["Offering forest: chance a course runs each quarter"]
+    RANK --> SHORT[Shortlist: required courses and blended electives]
+    INT --> SHORT
+    OFF --> SHORT
+    SHORT --> LLM["Planner: Claude Haiku 5.5"]
+    LLM --> CHECK["Rule checker: plan check"]
+    CHECK --> OUT[/"Plan, problems, warnings, offering labels"/]
+
+    classDef rules fill:#f5f5f7,stroke:#86868b,color:#1d1d1f
+    classDef ml fill:#e8f2fd,stroke:#0071e3,color:#1d1d1f
+    classDef llm fill:#fff4e5,stroke:#ff9500,color:#1d1d1f
+    classDef io fill:#ffffff,stroke:#d2d2d7,color:#1d1d1f
+    class IN,TILES,CAT,OUT io
+    class PARSE,AUDIT,CAND,SHORT,CHECK rules
+    class RANK,INT,OFF ml
+    class LLM llm
 ```
 
 | Component | Method | Input | Output |
@@ -49,7 +57,7 @@ flowchart TD
 
 Problems are rule violations. Warnings mark a course planned in a season it has recently skipped. Offering confidence labels combine data coverage and probability: `High` (3+ records, ≥ 0.7), `Medium` (3+ records, 0.3–0.7), `Low` (3+ records, < 0.3), and `No data` (fewer than 3 records), with a plan-level summary at the top of Step 6. For Winter 2027 the published schedule overrides the forest: `Scheduled` or `Not scheduled`, except in subjects whose schedule looks unpublished (ECS among them). The forest learns from that schedule and is right on 80% of held-out courses, against 71% for the checker's rule (`ml/offering_results.md`).
 
-Candidates are untaken courses in the major's dataset whose prerequisites are met or can't be checked automatically. The ranking forest also ranks required courses, because the planner needs them. The recommendations show electives only. In leave-one-student-out evaluation over 11 histories, the ranking forest reaches a Recall@10 of 0.72, against 0.58 for a hand-written rule baseline and 0.42 for a popularity baseline. A bootstrap over students puts the forest's lead over the rules at 0.06 to 0.20 (95% interval), so the gain isn't just noise (`ml/results.md`).
+Candidates are untaken courses in the major's dataset whose prerequisites are met or can't be checked automatically. The ranking forest also ranks required courses, because the planner needs them. The recommendations show electives only. In leave-one-student-out evaluation over 11 histories, the ranking forest reaches a Recall@10 of 0.73, against 0.56 for a hand-written rule baseline and 0.42 for a popularity baseline. A bootstrap over students puts the forest's lead over the rules at 0.07 to 0.29 (95% interval), so the gain isn't just noise (`ml/results.md`).
 
 Every stage except the planner works on about 200 courses per major and finishes in under a second. The app trains the ranking forest once at startup and caches it. The planner takes 40 seconds to 2 minutes, so the app streams its reply.
 
