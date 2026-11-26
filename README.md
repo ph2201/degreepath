@@ -40,7 +40,7 @@ Training data comes from the anonymous histories: each history is cut after ever
 
 ## Model comparison
 
-[eval/harness.py](eval/harness.py) compares models on the same tests: plan tests that hide the end of a real history and ask for the next quarters (scored by the checker, and against what the student actually took), plus the red-team prompts in [eval/redteam.json](eval/redteam.json), graded by Claude Sonnet 5.5 against a rubric. `python3 eval/harness.py gemini-3-flash haiku-5.5` runs both; replies are saved in `eval/results/raw/` and reused, and [eval/results/summary.md](eval/results/summary.md) has the table. It needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in `.env`.
+[eval/harness.py](eval/harness.py) compares models on the same tests: plan tests that hide the end of a real history and ask for the next quarters (scored by the checker, and against what the student actually took), plus the red-team prompts in [eval/redteam.json](eval/redteam.json), graded by Claude Sonnet 5.5 against a rubric. `python3 eval/harness.py gemini-3-flash haiku-5.5` runs both; replies are saved in `eval/results/raw/` and reused (that folder stays local, so a fresh clone calls the APIs again), and [eval/results/summary.md](eval/results/summary.md) has the table. It needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in `.env`.
 
 [data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one JSON file per student. `major` is the dataset key (`cs`, `npb`, or `ds`), `track` is the NPB track or Data Science track, and `equivalents` maps transfer or petitioned courses to catalog codes.
 

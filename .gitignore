@@ -13,6 +13,13 @@
 !/data/
 !/tests/
 !/ml/
+!/eval/
+/eval/*
+!/eval/harness.py
+!/eval/redteam.json
+!/eval/results/
+/eval/results/*
+!/eval/results/summary.md
 !/docs/
 /docs/*
 !/docs/DECISIONS.md
