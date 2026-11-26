@@ -6,6 +6,7 @@ import urllib.error
 import urllib.request
 
 from checker import Checker, norm
+from ml.interests import MAJOR_KEYS, InterestMatcher
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
@@ -47,9 +48,17 @@ def load_checkers():
 
 
 def load_histories():
+    """Every anonymous history whose major has a dataset."""
     folder = os.path.join(DATA, "histories")
-    return {h["id"]: h for h in (load_json(folder, f) for f in sorted(os.listdir(folder))
-                                 if f.endswith(".json") and f != "TEMPLATE.json")}
+    files = [f for f in sorted(os.listdir(folder)) if f.endswith(".json") and f != "TEMPLATE.json"]
+    histories = (load_json(folder, f) for f in files)
+    return {h["id"]: h for h in histories if h["major"] in DATASETS}
+
+
+def load_matchers(checkers):
+    tiles = load_json(DATA, "interest_tiles.json")
+    return {k: InterestMatcher(checkers[k].data["courses"], tiles["majors"][K], tiles["goals"])
+            for k, K in MAJOR_KEYS.items() if k in checkers}
 
 
 def render_catalog(d):

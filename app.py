@@ -7,7 +7,6 @@ import streamlit as st
 
 import planner as P
 from checker import history_courses, norm
-from ml.interests import MAJOR_KEYS, InterestMatcher
 from ml.offering import OfferingModel, summarise
 from ml.ranker import Ranker, recommend, render_ranked
 from oasis import parse_oasis
@@ -51,8 +50,7 @@ header[data-testid="stHeader"] {
 
 @st.cache_resource
 def load():
-    checkers = P.load_checkers()
-    return checkers, {i: h for i, h in P.load_histories().items() if h["major"] in checkers}
+    return P.load_checkers(), P.load_histories()
 
 
 @st.cache_resource
@@ -69,9 +67,7 @@ def load_offering():
 
 @st.cache_resource
 def load_matchers():
-    tiles = P.load_json(P.DATA, "interest_tiles.json")
-    return {k: InterestMatcher(CHECKERS[k].data["courses"], tiles["majors"][K], tiles["goals"])
-            for k, K in MAJOR_KEYS.items() if k in CHECKERS}
+    return P.load_matchers(CHECKERS)
 
 
 def load_keys():

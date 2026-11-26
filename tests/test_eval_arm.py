@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "eval"))
 
 import harness  # noqa: E402
 from ml.ranker import Ranker, recommend, render_ranked, training_queries, without_student  # noqa: E402
-from planner import load_checkers, load_histories, plan_prompt, render_history  # noqa: E402
+from planner import load_checkers, load_histories, load_matchers, plan_prompt, render_history  # noqa: E402
 
 FAST = {"n_estimators": 20, "max_depth": 6, "min_samples_leaf": 2, "max_features": "sqrt",
         "class_weight": "balanced_subsample"}
@@ -35,7 +35,7 @@ class TestHeldOutRanker(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.checkers = load_checkers()
-        cls.histories = {i: h for i, h in load_histories().items() if h["major"] in cls.checkers}
+        cls.histories = load_histories()
         cls.ranker = Ranker.train(cls.checkers, without_student(cls.histories, "cs-01"), FAST)
 
     def test_held_out_student_is_absent_from_training_data(self):
@@ -45,11 +45,11 @@ class TestHeldOutRanker(unittest.TestCase):
         self.assertNotIn("cs-01", {q["student"] for q in queries})
         self.assertIn("cs-02", {q["student"] for q in queries})
 
-    def test_cache_reuses_one_ranker_per_student(self):
-        cache = {}
-        a = harness.get_ranker(cache, self.checkers, self.histories, "cs-01", FAST)
-        b = harness.get_ranker(cache, self.checkers, self.histories, "cs-01", FAST)
-        c = harness.get_ranker(cache, self.checkers, self.histories, "npb-01", FAST)
+    def test_ranked_arm_reuses_one_ranker_per_student(self):
+        arm = harness.Ranked(self.checkers, self.histories, StubOffering(), {}, FAST)
+        a = arm.ranker("cs-01")
+        b = arm.ranker("cs-01")
+        c = arm.ranker("npb-01")
         self.assertIs(a, b)
         self.assertIsNot(a, c)
         self.assertNotIn("cs-01", a.students)
@@ -60,9 +60,9 @@ class TestRankedPrompt(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.checkers = load_checkers()
-        cls.histories = {i: h for i, h in load_histories().items() if h["major"] in cls.checkers}
+        cls.histories = load_histories()
         cls.ranker = Ranker.train(cls.checkers, without_student(cls.histories, "cs-01"), FAST)
-        cls.matchers = harness.load_matchers(cls.checkers)
+        cls.matchers = load_matchers(cls.checkers)
         cls.hist = harness.truncate(cls.histories["cs-01"], TEST["cut"])
 
     def test_ranked_prompt_contains_ranked_block(self):
@@ -86,8 +86,8 @@ class TestHarnessArms(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.checkers = load_checkers()
-        cls.histories = {i: h for i, h in load_histories().items() if h["major"] in cls.checkers}
-        cls.matchers = harness.load_matchers(cls.checkers)
+        cls.histories = load_histories()
+        cls.matchers = load_matchers(cls.checkers)
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -112,7 +112,7 @@ class TestHarnessArms(unittest.TestCase):
             return fake_ask(model, system, turns)
 
         with patch.object(harness, "ask", ask):
-            harness.run_plan("haiku-5.5", self.checkers, self.histories, False, 1, "plain", [TEST])
+            harness.run_plan("haiku-5.5", "plain", harness.plain, self.checkers, self.histories, [TEST], 1, False)
         expected = plan_prompt(TEST, render_history(harness.truncate(self.histories["cs-01"], TEST["cut"])))
         self.assertEqual(captured[0], expected)
         self.assertNotIn("ranked for this student", captured[0])
@@ -122,17 +122,17 @@ class TestHarnessArms(unittest.TestCase):
         self.assertNotIn("ranked", rec)
 
     def test_ranked_arm_prompt_includes_block_and_holds_student_out(self):
-        captured, cache = [], {}
+        captured = []
+        arm = harness.Ranked(self.checkers, self.histories, StubOffering(), self.matchers, FAST)
 
         def ask(model, system, turns):
             captured.append(turns[0])
             return fake_ask(model, system, turns)
 
         with patch.object(harness, "ask", ask):
-            harness.run_plan("haiku-5.5", self.checkers, self.histories, False, 1, "ranked", [TEST],
-                             cache, StubOffering(), self.matchers, FAST)
+            harness.run_plan("haiku-5.5", "ranked", arm, self.checkers, self.histories, [TEST], 1, False)
         self.assertIn("ranked for this student", captured[0])
-        self.assertNotIn("cs-01", cache["cs-01"].students)
+        self.assertNotIn("cs-01", arm.rankers["cs-01"].students)
         path, rec = harness.saved("haiku-5.5", TEST["id"], 1, "ranked")
         self.assertTrue(os.path.exists(path))
         self.assertEqual(rec["arm"], "ranked")

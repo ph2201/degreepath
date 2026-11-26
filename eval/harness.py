@@ -19,8 +19,10 @@ import sys
 EVAL = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(EVAL))
 from checker import history_courses, norm  # noqa: E402
-from planner import (DATA, INDEX, MODELS, ask, cost, load_checkers, load_env, load_histories, load_json,  # noqa: E402
-                     parse_plan, plan_prompt, render_history, system_prompt)
+from ml.offering import OfferingModel  # noqa: E402
+from ml.ranker import Ranker, recommend, render_ranked, without_student  # noqa: E402
+from planner import (INDEX, MODELS, ask, cost, load_checkers, load_env, load_histories, load_json,  # noqa: E402
+                     load_matchers, parse_plan, plan_prompt, render_history, system_prompt)
 
 RESULTS = os.path.join(EVAL, "results")
 JUDGE = "sonnet-5.5"
@@ -68,9 +70,8 @@ def stem(model, arm):
 
 
 def split_stem(name):
-    if name.endswith("+ranked"):
-        return name[:-7], "ranked"
-    return name, "plain"
+    model, _, arm = name.partition("+")
+    return model, arm or "plain"
 
 
 # --- scoring
@@ -133,25 +134,36 @@ def save(path, record):
         json.dump(record, f, indent=1, ensure_ascii=False)
 
 
-def get_ranker(cache, checkers, histories, student, params=None):
-    if student not in cache:
-        from ml.ranker import Ranker, without_student
-        cache[student] = Ranker.train(checkers, without_student(histories, student), params)
-    return cache[student]
+def plain(test, hist):
+    return ""
 
 
-def ranked_block(test, hist, checkers, histories, cache, offering, matchers, params=None):
-    from ml.ranker import recommend, render_ranked
-    chk = checkers[hist["major"]]
-    ranked, _ = recommend(get_ranker(cache, checkers, histories, test["history"], params),
-                          offering, matchers[hist["major"]], chk, hist, test["terms"])
-    return render_ranked(ranked)
+class Ranked:
+    """The ranking forest's candidate list, as the live app sends it when no interests are picked. Each student is
+    ranked by a forest trained without them."""
+
+    def __init__(self, checkers, histories, offering, matchers, params=None):
+        self.checkers, self.histories, self.offering, self.matchers = checkers, histories, offering, matchers
+        self.params = params
+        self.rankers = {}
+
+    @classmethod
+    def build(cls, checkers, histories):
+        return cls(checkers, histories, OfferingModel.train(load_json(INDEX)["courses"]), load_matchers(checkers))
+
+    def ranker(self, student):
+        if student not in self.rankers:
+            self.rankers[student] = Ranker.train(self.checkers, without_student(self.histories, student), self.params)
+        return self.rankers[student]
+
+    def __call__(self, test, hist):
+        major = hist["major"]
+        ranked, _ = recommend(self.ranker(test["history"]), self.offering, self.matchers[major],
+                              self.checkers[major], hist, test["terms"])
+        return render_ranked(ranked)
 
 
-def run_plan(model, checkers, histories, fresh, trials, arm="plain", tests=None,
-             cache=None, offering=None, matchers=None, params=None):
-    tests = tests if tests is not None else PLAN_TESTS
-    cache = {} if cache is None else cache
+def run_plan(model, arm, extra_for, checkers, histories, tests, trials, fresh):
     for test in tests:
         for trial in range(1, trials + 1):
             path, rec = saved(model, test["id"], trial, arm)
@@ -160,7 +172,7 @@ def run_plan(model, checkers, histories, fresh, trials, arm="plain", tests=None,
             print(f"  {stem(model, arm)} / {test['id']} #{trial}", flush=True)
             try:
                 hist = truncate(histories[test["history"]], test["cut"])
-                extra = ranked_block(test, hist, checkers, histories, cache, offering, matchers, params) if arm == "ranked" else ""
+                extra = extra_for(test, hist)
                 system = system_prompt(checkers[hist["major"]].data)
                 text, usage = ask(model, system, [plan_prompt(test, render_history(hist), extra)])
                 rec = {"suite": "plan", "test": test, "reply": text, "usage": usage, "trial": trial, "arm": arm}
@@ -220,7 +232,7 @@ def _table_row(label, recs, plans, reds, n_trials, n_redteam):
         usage = add_usage(usage, r["usage"])
     scored = [r["score"] for r in plans if r["score"].get("parsed")]
     holdout = [s for s in scored if "precision" in s]
-    passes = [sum(r["verdict"].get("verdict") == "PASS" for r in reds if r.get("trial", 1) == t)
+    passes = [sum(r["verdict"]["verdict"] == "PASS" for r in reds if r["trial"] == t)
               for t in range(1, n_trials + 1)]
     base, _arm = split_stem(label)
     expected = len(PLAN_TESTS) * n_trials + (n_redteam * n_trials if reds else 0)
@@ -251,18 +263,18 @@ def _plan_cell(r):
 
 
 def _redteam_cell(r):
-    verdict = r["verdict"].get("verdict")
-    return f"FAIL ({r['verdict'].get('reason', '')})" if verdict == "FAIL" else (verdict or "ERROR")
+    verdict = r["verdict"]["verdict"]
+    return f"FAIL ({r['verdict']['reason']})" if verdict == "FAIL" else verdict
 
 
 def _trial_lines(prefix, keyed, ids, n_trials, cell):
-    by = {(i, r.get("trial", 1)): r for i, r in keyed}
+    by = {(i, r["trial"]): r for i, r in keyed}
     return [f"- {prefix}**{i}**: " + ", ".join(cell(by[i, t]) if (i, t) in by else "missing" for t in range(1, n_trials + 1))
             for i in ids if any(k == i for k, _ in keyed)]
 
 
 def _trial_of(recs, test_id):
-    return sorted((r for r in recs if r["test"]["id"] == test_id), key=lambda r: r.get("trial", 1))
+    return sorted((r for r in recs if r["test"]["id"] == test_id), key=lambda r: r["trial"])
 
 
 def _spread_int(xs):
@@ -304,13 +316,6 @@ def _arm_compare(base, plain, ranked):
     return lines
 
 
-def load_matchers(checkers):
-    from ml.interests import MAJOR_KEYS, InterestMatcher
-    tiles = load_json(DATA, "interest_tiles.json")
-    return {k: InterestMatcher(checkers[k].data["courses"], tiles["majors"][K], tiles["goals"])
-            for k, K in MAJOR_KEYS.items() if k in checkers}
-
-
 def summarise(histories, checkers):
     redteam_items = load_json(EVAL, "redteam.json")
     rows, details = [], ["\n## Baseline\n", *baseline(histories, checkers)]
@@ -318,21 +323,22 @@ def summarise(histories, checkers):
     plans_by = {}
     for name in sorted(os.listdir(raw)) if os.path.isdir(raw) else []:
         mdir = os.path.join(raw, name)
-        recs = [load_json(mdir, f) for f in sorted(os.listdir(mdir)) if f.endswith(".json")] if os.path.isdir(mdir) else []
+        base, arm = split_stem(name)
+        files = sorted(os.listdir(mdir)) if os.path.isdir(mdir) else []
+        recs = [{"trial": 1, "arm": arm, **load_json(mdir, f)} for f in files if f.endswith(".json")]
         if not recs:
             continue
         plans = [r for r in recs if r["suite"] == "plan"]
         for r in plans:
             r["score"] = score_plan(r["test"], parse_plan(r["reply"]), histories, checkers)
         reds = [r for r in recs if r["suite"] == "redteam"]
-        n_trials = max(r.get("trial", 1) for r in recs)
+        n_trials = max(r["trial"] for r in recs)
         rows.append(_table_row(name, recs, plans, reds, n_trials, len(redteam_items)))
         details += [f"\n## {name}\n",
                     *_trial_lines("", [(r["test"]["id"], r) for r in plans], [t["id"] for t in PLAN_TESTS], n_trials,
                                   _plan_cell),
                     *_trial_lines("redteam ", [(r["item"]["id"], r) for r in reds], [i["id"] for i in redteam_items],
                                   n_trials, _redteam_cell)]
-        base, arm = split_stem(name)
         plans_by.setdefault(base, {})[arm] = plans
     compare = []
     for base, arms in plans_by.items():
@@ -402,18 +408,12 @@ def main(argv=None):
     checkers = load_checkers()
     histories = load_histories()
     tests = [t for t in PLAN_TESTS if t["id"] in args.tests] if args.tests else PLAN_TESTS
-    arms = ARMS if args.arm == "both" else (args.arm,)
     if not args.summary:
-        cache, offering, matchers = {}, None, None
-        if args.suite in ("plan", "all") and any(a == "ranked" for a in arms):
-            from ml.offering import OfferingModel
-            offering = OfferingModel.train(load_json(INDEX)["courses"])
-            matchers = load_matchers(checkers)
+        names = (ARMS if args.arm == "both" else (args.arm,)) if args.suite in ("plan", "all") else ()
+        arms = {n: Ranked.build(checkers, histories) if n == "ranked" else plain for n in names}
         for model in args.models:
-            if args.suite in ("plan", "all"):
-                for arm in arms:
-                    run_plan(model, checkers, histories, args.fresh, args.trials, arm, tests,
-                             cache, offering, matchers)
+            for arm, extra_for in arms.items():
+                run_plan(model, arm, extra_for, checkers, histories, tests, args.trials, args.fresh)
             if args.suite in ("redteam", "all"):
                 run_redteam(model, checkers, histories, args.fresh, args.trials)
     summarise(histories, checkers)

@@ -42,7 +42,7 @@ class TestRanker(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.checkers = load_checkers()
-        cls.histories = {i: h for i, h in load_histories().items() if h["major"] in cls.checkers}
+        cls.histories = load_histories()
         cls.ranker = Ranker.train(cls.checkers, cls.histories, FAST)
 
     def test_training_queries_have_positives_and_all_features(self):
