@@ -1,0 +1,656 @@
+Class Search Tool
+The Class Search Tool is for class schedule planning purposes only. To register for classes, please use Schedule Builder
+
+Future term class schedule information will be available prior to the beginning of Pass I Registration for the term. Please check the Academic Calendar for registration dates.
+
+See our help page for details about the Class Search Tool.
+
+IMPORTANT: Classes are subject to change. The course information on this site is "live" and includes changed and canceled course information. Students should verify course schedule information on Schedule Builder or this site prior to attending class. For Fall term, the number of "Open" seats includes both seats available to all students and any reserved seats that may be available during the Pass One registration.
+
+Be sure to review with your advisor all GE requirements, Notes and Additional Conditions before choosing courses to fulfill your General Education unit requirements, especially those related to Entry Level Writing and English Composition requirements.
+
+Term:
+ 
+Course or CRN: (e.g., ASA, ASA 001 or 52970)
+ multi course search
+Course Title:
+	Instructor (First or Last Name):
+
+Subject Area:
+
+Start Time:
+Starting    	End Time:
+Ending    
+Day(s):
+ Mon   Tue   Wed   Thu   Fri   Sat
+Open Only:
+	Level:
+	Units:
+	Virtual Classes:
+
+GE Courses:
+Topical Breadth:
+ AH (Arts & Hum)	 SE (Sci & Eng)	 SS (Social Sci)	 
+Core Literacies:
+ ACGH (Amer Cultr,Gov,Hist)	 DD (Domestic Diversity)	 OL (Oral Lit)	 QL (Quantitative Lit)
+ SL (Scientific Lit)	 VL (Visual Lit)	 WC (World Cultr)	 WE (Writing Exp)
+  
+
+--->
+Search Results: 87 CRN's found.  (column headers with buttons are sortable).
+CRN
+Time/Days	Course
+Section
+Open/Waitlist	Title
+GE Credit	Instructor
+Course Units	Detail
+38111
+2:10 - 3:00 PM, MWF	ECS 011
+001
+90/0	AI for All
+SE SL	The Staff
+4.0	view
+38111
+38111
+3:10 - 4:00 PM, W	ECS 011
+001
+90/0	AI for All
+SE SL	The Staff
+4.0	view
+38111
+38112
+8:00 - 8:50 AM, M	ECS 020
+A01
+50/0	Discrete Math for CS
+QL SE	The Staff
+4.0	view
+38112
+38112
+4:10 - 5:00 PM, MWF	ECS 020
+A01
+50/0	Discrete Math for CS
+QL SE	The Staff
+4.0	view
+38112
+38113
+8:00 - 8:50 AM, F	ECS 020
+A02
+50/0	Discrete Math for CS
+QL SE	The Staff
+4.0	view
+38113
+38113
+4:10 - 5:00 PM, MWF	ECS 020
+A02
+50/0	Discrete Math for CS
+QL SE	The Staff
+4.0	view
+38113
+38114
+10:00 - 10:50 AM, W	ECS 020
+A03
+50/0	Discrete Math for CS
+QL SE	The Staff
+4.0	view
+38114
+38114
+4:10 - 5:00 PM, MWF	ECS 020
+A03
+50/0	Discrete Math for CS
+QL SE	The Staff
+4.0	view
+38114
+38115
+10:00 - 10:50 AM, M	ECS 032A
+B01
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38115
+38115
+9:00 - 9:50 AM, MWF	ECS 032A
+B01
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38115
+38116
+6:10 - 7:00 PM, M	ECS 032A
+B02
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38116
+38116
+9:00 - 9:50 AM, MWF	ECS 032A
+B02
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38116
+38117
+9:00 - 9:50 AM, MWF	ECS 032A
+B03
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38117
+38117
+12:10 - 1:00 PM, M	ECS 032A
+B03
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38117
+38118
+1:10 - 2:00 PM, M	ECS 032A
+B04
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38118
+38118
+9:00 - 9:50 AM, MWF	ECS 032A
+B04
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38118
+38119
+2:10 - 3:00 PM, M	ECS 032A
+B05
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38119
+38119
+9:00 - 9:50 AM, MWF	ECS 032A
+B05
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38119
+38120
+3:10 - 4:00 PM, M	ECS 032A
+B06
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38120
+38120
+9:00 - 9:50 AM, MWF	ECS 032A
+B06
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+38120
+54166
+11:00 - 11:50 AM, M	ECS 032A
+B07
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+54166
+54166
+9:00 - 9:50 AM, MWF	ECS 032A
+B07
+50/0	Intro to Programming
+SE	Stevens, K
+4.0	view
+54166
+38121
+12:10 - 1:00 PM, F	ECS 032B
+A01
+50/0	Intro to Data Structures
+SE	The Staff
+4.0	view
+38121
+38121
+9:00 - 9:50 AM, MWF	ECS 032B
+A01
+50/0	Intro to Data Structures
+SE	The Staff
+4.0	view
+38121
+38122
+12:10 - 1:00 PM, W	ECS 032B
+A02
+50/0	Intro to Data Structures
+SE	The Staff
+4.0	view
+38122
+38122
+9:00 - 9:50 AM, MWF	ECS 032B
+A02
+50/0	Intro to Data Structures
+SE	The Staff
+4.0	view
+38122
+54167
+8:00 - 8:50 AM, T	ECS 032B
+A03
+50/0	Intro to Data Structures
+SE	The Staff
+4.0	view
+54167
+54167
+9:00 - 9:50 AM, MWF	ECS 032B
+A03
+50/0	Intro to Data Structures
+SE	The Staff
+4.0	view
+54167
+38124
+2:10 - 3:00 PM, MWF	ECS 036B
+001
+150/0	Object-Oriented Program
+SE	The Staff
+4.0	view
+38124
+38124
+12:10 - 3:00 PM, R	ECS 036B
+001
+150/0	Object-Oriented Program
+SE	The Staff
+4.0	view
+38124
+38125
+12:10 - 3:00 PM, W	ECS 036C
+001
+175/0	Data Structures
+SE	The Staff
+4.0	view
+38125
+38125
+11:00 - 11:50 AM, MWF	ECS 036C
+001
+175/0	Data Structures
+SE	The Staff
+4.0	view
+38125
+38127
+3:10 - 4:30 PM, TR	ECS 050
+001
+125/0	Machine Dependent Prog
+SE	The Staff
+4.0	view
+38127
+38127
+2:10 - 3:00 PM, R	ECS 050
+001
+125/0	Machine Dependent Prog
+SE	The Staff
+4.0	view
+38127
+54162
+3:10 - 4:00 PM, T	ECS 116
+001
+90/0	Databases for Non-Majors
+SE	The Staff
+4.0	view
+54162
+54162
+1:40 - 3:00 PM, TR	ECS 116
+001
+90/0	Databases for Non-Majors
+SE	The Staff
+4.0	view
+54162
+38245
+6:10 - 7:30 PM, TR	ECS 120
+001
+115/0	Theory of Computation
+SE	Frid, Y
+4.0	view
+38245
+38245
+5:10 - 6:00 PM, M	ECS 120
+001
+115/0	Theory of Computation
+SE	Frid, Y
+4.0	view
+38245
+38247
+1:40 - 3:00 PM, TR	ECS 122A
+A01
+62/0	Algorithm Design & Anyls
+SE	The Staff
+4.0	view
+38247
+38247
+8:00 - 8:50 AM, R	ECS 122A
+A01
+62/0	Algorithm Design & Anyls
+SE	The Staff
+4.0	view
+38247
+38248
+8:00 - 8:50 AM, T	ECS 122A
+A02
+63/0	Algorithm Design & Anyls
+SE	The Staff
+4.0	view
+38248
+38248
+1:40 - 3:00 PM, TR	ECS 122A
+A02
+63/0	Algorithm Design & Anyls
+SE	The Staff
+4.0	view
+38248
+38250
+1:40 - 3:00 PM, TR	ECS 122B
+001
+75/0	Algorithm Design & Anlys
+SE	The Staff
+4.0	view
+38250
+38250
+5:10 - 6:00 PM, M	ECS 122B
+001
+75/0	Algorithm Design & Anlys
+SE	The Staff
+4.0	view
+38250
+38252
+12:10 - 1:30 PM, TR	ECS 132
+001
+110/0	Prob & Sta Model for CS
+SE	The Staff
+4.0	view
+38252
+38252
+10:00 - 10:50 AM, M	ECS 132
+001
+110/0	Prob & Sta Model for CS
+SE	The Staff
+4.0	view
+38252
+38253
+10:00 - 10:50 AM, W	ECS 140A
+001
+125/0	Programming Languages
+SE	The Staff
+4.0	view
+38253
+38253
+1:10 - 2:00 PM, MWF	ECS 140A
+001
+125/0	Programming Languages
+SE	The Staff
+4.0	view
+38253
+54163
+9:00 - 10:20 AM, TR	ECS 142
+001
+65/0	Compilers
+SE	The Staff
+4.0	view
+54163
+54163
+3:10 - 4:00 PM, T	ECS 142
+001
+65/0	Compilers
+SE	The Staff
+4.0	view
+54163
+38254
+10:00 - 10:50 AM, F	ECS 150
+001
+198/0	Operating Systems
+SE	The Staff
+4.0	view
+38254
+38254
+11:00 - 11:50 AM, MWF	ECS 150
+001
+198/0	Operating Systems
+SE	The Staff
+4.0	view
+38254
+54548
+3:10 - 4:30 PM, TR	ECS 152A
+A01
+60/0	Computer Networks
+SE	Chuah, C
+4.0	view
+54548
+54548
+4:10 - 5:00 PM, M	ECS 152A
+A01
+60/0	Computer Networks
+SE	Chuah, C
+4.0	view
+54548
+54550
+9:00 - 9:50 AM, M	ECS 152A
+A02
+60/0	Computer Networks
+SE	Chuah, C
+4.0	view
+54550
+54550
+3:10 - 4:30 PM, TR	ECS 152A
+A02
+60/0	Computer Networks
+SE	Chuah, C
+4.0	view
+54550
+54658
+3:10 - 4:30 PM, TR	ECS 152A
+A03
+60/0	Computer Networks
+SE	Chuah, C
+4.0	view
+54658
+54658
+6:10 - 7:00 PM, M	ECS 152A
+A03
+60/0	Computer Networks
+SE	Chuah, C
+4.0	view
+54658
+38258
+11:00 - 11:50 AM, MWF	ECS 153A
+001
+150/0	Security & Privacy I
+SE	The Staff
+4.0	view
+38258
+38258
+10:00 - 10:50 AM, F	ECS 153A
+001
+150/0	Security & Privacy I
+SE	The Staff
+4.0	view
+38258
+38259
+2:10 - 3:00 PM, T	ECS 154A
+001
+125/0	Computer Architecture
+SE	The Staff
+4.0	view
+38259
+38259
+4:40 - 6:00 PM, TR	ECS 154A
+001
+125/0	Computer Architecture
+SE	The Staff
+4.0	view
+38259
+38260
+11:00 - 11:50 AM, T	ECS 154B
+001
+60/0	Computer Architecture
+SE	Farrens, M
+4.0	view
+38260
+38260
+12:10 - 1:00 PM, MWF	ECS 154B
+001
+60/0	Computer Architecture
+SE	Farrens, M
+4.0	view
+38260
+38262
+6:10 - 7:30 PM, TR	ECS 163
+001
+150/0	Info Visualization
+SE VL	The Staff
+4.0	view
+38262
+38262
+4:10 - 5:00 PM, W	ECS 163
+001
+150/0	Info Visualization
+SE VL	The Staff
+4.0	view
+38262
+38263
+2:10 - 3:00 PM, MWF	ECS 170
+001
+175/0	Artificial Intelligence
+SE	The Staff
+4.0	view
+38263
+38263
+6:10 - 7:00 PM, W	ECS 170
+001
+175/0	Artificial Intelligence
+SE	The Staff
+4.0	view
+38263
+38264
+1:10 - 2:00 PM, F	ECS 171
+001
+150/0	Machine Learning
+SE	The Staff
+4.0	view
+38264
+38264
+3:10 - 4:00 PM, MWF	ECS 171
+001
+150/0	Machine Learning
+SE	The Staff
+4.0	view
+38264
+54164
+4:10 - 5:00 PM, M	ECS 188
+001
+30/0	Ethics in an Age of Tech
+SS WE	The Staff
+4.0	view
+54164
+54164
+12:10 - 1:30 PM, TR	ECS 188
+001
+30/0	Ethics in an Age of Tech
+SS WE	The Staff
+4.0	view
+54164
+38275
+4:10 - 7:00 PM, T	ECS 193B
+001
+99/0	Capstone Project
+SE	Liu, X
+3.0	view
+38275
+38407
+7:40 - 9:00 PM, TR	ECS 222A
+001
+65/0	Des & Anlys of Algorithm
+No GE Credit	Frid, Y
+4.0	view
+38407
+38407
+4:10 - 5:00 PM, F	ECS 222A
+001
+65/0	Des & Anlys of Algorithm
+No GE Credit	Frid, Y
+4.0	view
+38407
+38410
+3:10 - 4:00 PM, MWF	ECS 252
+001
+50/0	Computer Networks
+No GE Credit	Gamero Garrido, A
+4.0	view
+38410
+38410
+TBA	ECS 252
+001
+50/0	Computer Networks
+No GE Credit	Gamero Garrido, A
+4.0	view
+38410
+38411
+4:10 - 5:00 PM, MWF	ECS 270
+001
+50/0	Artificial Intelligence
+No GE Credit	Zhang, J
+4.0	view
+38411
+38411
+TBA	ECS 270
+001
+50/0	Artificial Intelligence
+No GE Credit	Zhang, J
+4.0	view
+38411
+38412
+TBA	ECS 271
+001
+50/0	Machine Learn & Discover
+No GE Credit	Chen, M
+4.0	view
+38412
+38412
+10:30 - 11:50 AM, TR	ECS 271
+001
+50/0	Machine Learn & Discover
+No GE Credit	Chen, M
+4.0	view
+38412
+38413
+TBA	ECS 273
+001
+50/0	Visual Analytics
+No GE Credit	Liu, D
+4.0	view
+38413
+38413
+12:10 - 1:30 PM, TR	ECS 273
+001
+50/0	Visual Analytics
+No GE Credit	Liu, D
+4.0	view
+38413
+38414
+TBA	ECS 281
+001
+50/0	Rsrch Methods for HCI
+No GE Credit	Wang, H
+4.0	view
+38414
+38414
+5:10 - 6:00 PM, MWF	ECS 281
+001
+50/0	Rsrch Methods for HCI
+No GE Credit	Wang, H
+4.0	view
+38414
+@
+2:10 - 5:00 PM, R	ECS 289A
+001
+40/0	Computer Science Theory
+No GE Credit	Lee, J
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+38415
+1:10 - 2:00 PM, M	ECS 290
+001
+25/0	Seminar In Cs
+No GE Credit	Lee, J
+1.0	view
+38415

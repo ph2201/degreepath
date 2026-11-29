@@ -1,0 +1,632 @@
+Class Search Tool
+The Class Search Tool is for class schedule planning purposes only. To register for classes, please use Schedule Builder
+
+Future term class schedule information will be available prior to the beginning of Pass I Registration for the term. Please check the Academic Calendar for registration dates.
+
+See our help page for details about the Class Search Tool.
+
+IMPORTANT: Classes are subject to change. The course information on this site is "live" and includes changed and canceled course information. Students should verify course schedule information on Schedule Builder or this site prior to attending class. For Fall term, the number of "Open" seats includes both seats available to all students and any reserved seats that may be available during the Pass One registration.
+
+Be sure to review with your advisor all GE requirements, Notes and Additional Conditions before choosing courses to fulfill your General Education unit requirements, especially those related to Entry Level Writing and English Composition requirements.
+
+Term:
+ 
+Course or CRN: (e.g., ASA, ASA 001 or 52970)
+ multi course search
+Course Title:
+	Instructor (First or Last Name):
+
+Subject Area:
+
+Start Time:
+Starting    	End Time:
+Ending    
+Day(s):
+ Mon   Tue   Wed   Thu   Fri   Sat
+Open Only:
+	Level:
+	Units:
+	Virtual Classes:
+
+GE Courses:
+Topical Breadth:
+ AH (Arts & Hum)	 SE (Sci & Eng)	 SS (Social Sci)	 
+Core Literacies:
+ ACGH (Amer Cultr,Gov,Hist)	 DD (Domestic Diversity)	 OL (Oral Lit)	 QL (Quantitative Lit)
+ SL (Scientific Lit)	 VL (Visual Lit)	 WC (World Cultr)	 WE (Writing Exp)
+  
+
+--->
+Search Results: 82 CRN's found.  (column headers with buttons are sortable).
+CRN
+Time/Days	Course
+Section
+Open/Waitlist	Title
+GE Credit	Instructor
+Course Units	Detail
+39941
+9:00 - 9:50 AM, MWF	NPB 010
+001
+68/0	Elem Human Physiology
+SE	Tripp, B
+3.0	view
+39941
+39942
+6:10 - 7:30 PM, MW	NPB 012
+001
+84/0	Human Brain & Disease
+SE SL	Fioravante, D
+3.0	view
+39942
+30097
+2:10 - 3:00 PM, MWF	NPB 014
+001
+84/0	Illusions and the Brain
+QL SE SL	Ditterich, J
+3.0	view
+30097
+@
+TBA	NPB 091C
+-
+0/0	Research Conference
+No GE Credit	The Staff
+1.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 092
+-
+0/0	Internship
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 098
+-
+0/0	Directed Group Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 099
+-
+0/0	Special Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+30168
+10:30 - 11:50 AM, TR	NPB 100
+A02
+0/4	Neurobiology
+QL SE	Caporale, N
+4.0	view
+30168
+30168
+10:00 - 10:50 AM, F	NPB 100
+A02
+0/4	Neurobiology
+QL SE	Caporale, N
+4.0	view
+30168
+40609
+9:00 - 9:50 AM, F	NPB 100
+A01
+0/5	Neurobiology
+QL SE	Caporale, N
+4.0	view
+40609
+40609
+10:30 - 11:50 AM, TR	NPB 100
+A01
+0/5	Neurobiology
+QL SE	Caporale, N
+4.0	view
+40609
+40610
+11:00 - 11:50 AM, F	NPB 100
+A03
+0/5	Neurobiology
+QL SE	Caporale, N
+4.0	view
+40610
+40610
+10:30 - 11:50 AM, TR	NPB 100
+A03
+0/5	Neurobiology
+QL SE	Caporale, N
+4.0	view
+40610
+40661
+1:10 - 2:00 PM, F	NPB 100
+A04
+0/3	Neurobiology
+QL SE	Caporale, N
+4.0	view
+40661
+40661
+10:30 - 11:50 AM, TR	NPB 100
+A04
+0/3	Neurobiology
+QL SE	Caporale, N
+4.0	view
+40661
+30170
+3:10 - 4:00 PM, MTWRF	NPB 101
+001
+0/22	Systemic Physiology
+SE	Caporale,Usrey
+5.0	view
+30170
+30180
+9:00 - 11:50 AM, W	NPB 101L
+001
+0/9	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30180
+30180
+9:00 - 10:50 AM, F	NPB 101L
+001
+0/9	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30180
+30181
+1:10 - 3:00 PM, F	NPB 101L
+002
+0/8	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30181
+30181
+1:10 - 4:00 PM, W	NPB 101L
+002
+0/8	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30181
+30182
+9:00 - 10:50 AM, R	NPB 101L
+003
+0/8	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30182
+30182
+9:00 - 11:50 AM, T	NPB 101L
+003
+0/8	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30182
+30183
+1:10 - 3:00 PM, R	NPB 101L
+004
+0/9	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30183
+30183
+1:10 - 4:00 PM, T	NPB 101L
+004
+0/9	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30183
+30184
+9:00 - 11:50 AM, R	NPB 101L
+005
+0/8	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30184
+30184
+9:00 - 10:50 AM, T	NPB 101L
+005
+0/8	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30184
+30185
+1:10 - 4:00 PM, R	NPB 101L
+006
+0/10	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30185
+30185
+1:10 - 3:00 PM, T	NPB 101L
+006
+0/10	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30185
+30186
+5:10 - 8:00 PM, T	NPB 101L
+007
+0/9	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30186
+30186
+5:10 - 7:00 PM, R	NPB 101L
+007
+0/9	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30186
+30188
+9:00 - 10:50 AM, W	NPB 101L
+008
+0/10	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30188
+30188
+9:00 - 11:50 AM, F	NPB 101L
+008
+0/10	Systemic Physiology Lab
+No GE Credit	Bautista, E
+3.0	view
+30188
+30192
+1:40 - 3:00 PM, TR	NPB 107
+001
+93/0	Signaling Health/Disease
+SL	Furlow,Kuo
+3.0	view
+30192
+30193
+9:00 - 9:50 AM, F	NPB 110A
+A01
+0/1	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30193
+30193
+3:10 - 4:00 PM, MTWR	NPB 110A
+A01
+0/1	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30193
+30194
+3:10 - 4:00 PM, MTWR	NPB 110A
+A02
+4/0	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30194
+30194
+11:00 - 11:50 AM, F	NPB 110A
+A02
+4/0	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30194
+30195
+3:10 - 4:00 PM, MTWR	NPB 110A
+A03
+8/0	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30195
+30195
+1:10 - 2:00 PM, F	NPB 110A
+A03
+8/0	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30195
+30197
+3:10 - 4:00 PM, MTWR	NPB 110A
+A05
+18/0	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30197
+30197
+12:10 - 1:00 PM, F	NPB 110A
+A05
+18/0	Molecules to Individuals
+SE	Furlow,Van Der Meulen
+5.0	view
+30197
+30198
+6:10 - 7:00 PM, MTWR	NPB 110B
+A01
+0/9	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30198
+30198
+1:10 - 2:00 PM, F	NPB 110B
+A01
+0/9	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30198
+30199
+9:00 - 9:50 AM, F	NPB 110B
+A02
+0/11	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30199
+30199
+6:10 - 7:00 PM, MTWR	NPB 110B
+A02
+0/11	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30199
+30200
+3:10 - 4:00 PM, F	NPB 110B
+A03
+0/9	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30200
+30200
+6:10 - 7:00 PM, MTWR	NPB 110B
+A03
+0/9	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30200
+30202
+12:10 - 1:00 PM, F	NPB 110B
+A04
+0/10	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30202
+30202
+6:10 - 7:00 PM, MTWR	NPB 110B
+A04
+0/10	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30202
+30204
+4:10 - 5:00 PM, F	NPB 110B
+A07
+0/7	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30204
+30204
+6:10 - 7:00 PM, MTWR	NPB 110B
+A07
+0/7	Neurobiology Foundations
+SE	Sutter,Usrey
+5.0	view
+30204
+30206
+12:10 - 2:00 PM, MW	NPB 110C
+A02
+0/3	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30206
+30206
+11:00 - 11:50 AM, F	NPB 110C
+A02
+0/3	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30206
+30207
+12:10 - 2:00 PM, MW	NPB 110C
+A03
+0/3	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30207
+30207
+9:00 - 9:50 AM, F	NPB 110C
+A03
+0/3	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30207
+30208
+1:10 - 2:00 PM, F	NPB 110C
+A04
+0/3	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30208
+30208
+12:10 - 2:00 PM, MW	NPB 110C
+A04
+0/3	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30208
+30209
+12:10 - 1:00 PM, F	NPB 110C
+A05
+0/2	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30209
+30209
+12:10 - 2:00 PM, MW	NPB 110C
+A05
+0/2	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30209
+30210
+12:10 - 2:00 PM, MW	NPB 110C
+A01
+0/1	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30210
+30210
+2:10 - 3:00 PM, F	NPB 110C
+A01
+0/1	Physiology Foundations
+SE	Bautista, E
+5.0	view
+30210
+41435
+12:10 - 2:00 PM, MW	NPB 110C
+A06
+22/0	Physiology Foundations
+SE	Bautista, E
+5.0	view
+41435
+41435
+10:00 - 10:50 AM, F	NPB 110C
+A06
+22/0	Physiology Foundations
+SE	Bautista, E
+5.0	view
+41435
+30213
+1:40 - 3:00 PM, TR	NPB 143
+001
+0/26	Neurobiol Mental Illness
+SE	Tripp, B
+3.0	view
+30213
+30214
+9:00 - 10:20 AM, TR	NPB 152
+001
+75/0	Hormones & Behavior
+No GE Credit	Ryan, K
+3.0	view
+30214
+39944
+9:00 - 9:50 AM, MWF	NPB 154
+001
+0/21	Diabetes: Physio & Mgmt
+SE SL VL	Van Der Meulen, T
+4.0	view
+39944
+39944
+10:00 - 10:50 AM, F	NPB 154
+001
+0/21	Diabetes: Physio & Mgmt
+SE SL VL	Van Der Meulen, T
+4.0	view
+39944
+40579
+2:10 - 4:00 PM, MW	NPB 168
+001
+0/38	Neurobiol Addict Drugs
+SL VL	Oehrn, C
+4.0	view
+40579
+@
+TBA	NPB 190C
+-
+0/0	Research Conference
+No GE Credit	The Staff
+1.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+30221
+9:30 - 10:50 AM, F	NPB 190C
+001
+22/0	Research Conference
+No GE Credit	Muth, F
+1.0	view
+30221
+@
+TBA	NPB 192
+-
+0/0	Internship
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 194HA
+-
+0/0	NPB: Honors
+No GE Credit	The Staff
+1.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 194HB
+-
+0/0	NPB: Honors
+No GE Credit	The Staff
+4.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 194HC
+-
+0/0	NPB: Honors
+No GE Credit	The Staff
+2.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 197T
+-
+0/0	Tutoring
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 198
+-
+0/0	Directed Group Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	NPB 199
+-
+0/0	Special Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+40865
+10:00 - 11:20 AM, TR	NPB 222
+001
+28/0	Systems Neuroscience
+No GE Credit	Debello,Ditterich,Usrey
+5.0	view
+40865
+40865
+11:00 - 12:30 PM, W	NPB 222
+001
+28/0	Systems Neuroscience
+No GE Credit	Debello,Ditterich,Usrey
+5.0	view
+40865
+40865
+10:00 - 10:50 AM, W	NPB 222
+001
+28/0	Systems Neuroscience
+No GE Credit	Debello,Ditterich,Usrey
+5.0	view
+40865
+30334
+12:10 - 2:00 PM, M	NPB 271B
+001
+15/0	Memory & Plasticity II
+No GE Credit	Wiltgen, B
+2.0	view
+30334
+40862
+12:10 - 2:00 PM, MW	NPB 271B
+003
+13/0	Memory & Plasticity II
+No GE Credit	Wiltgen, B
+2.0	view
+40862

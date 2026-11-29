@@ -1,0 +1,1298 @@
+Search Results: 183 CRN's found.  (column headers with buttons are sortable).
+CRN
+Time/Days	Course
+Section
+Open/Waitlist	Title
+GE Credit	Instructor
+Course Units	Detail
+37705
+8:00 - 8:50 AM, MWF	STA 013
+A01
+1/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37705
+37705
+11:00 - 11:50 AM, T	STA 013
+A01
+1/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37705
+37706
+8:00 - 8:50 AM, MWF	STA 013
+A02
+8/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37706
+37706
+12:10 - 1:00 PM, T	STA 013
+A02
+8/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37706
+37707
+8:00 - 8:50 AM, MWF	STA 013
+A03
+33/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37707
+37707
+1:10 - 2:00 PM, T	STA 013
+A03
+33/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37707
+37708
+8:00 - 8:50 AM, MWF	STA 013
+A04
+28/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37708
+37708
+2:10 - 3:00 PM, T	STA 013
+A04
+28/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37708
+37709
+8:00 - 8:50 AM, MWF	STA 013
+A05
+40/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37709
+37709
+3:10 - 4:00 PM, T	STA 013
+A05
+40/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37709
+37710
+8:00 - 8:50 AM, MWF	STA 013
+A06
+1/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37710
+37710
+4:10 - 5:00 PM, T	STA 013
+A06
+1/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37710
+37711
+8:00 - 8:50 AM, MWF	STA 013
+A07
+0/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37711
+37711
+6:10 - 7:00 PM, T	STA 013
+A07
+0/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37711
+37712
+8:00 - 8:50 AM, MWF	STA 013
+A08
+37/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37712
+37712
+10:00 - 10:50 AM, T	STA 013
+A08
+37/0	Elementary Statistics
+QL SE	Farris, A
+4.0	view
+37712
+37713
+10:00 - 10:50 AM, F	STA 013
+B01
+0/13	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37713
+37713
+11:00 - 11:50 AM, MWF	STA 013
+B01
+0/13	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37713
+37714
+9:00 - 9:50 AM, F	STA 013
+B02
+0/12	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37714
+37714
+11:00 - 11:50 AM, MWF	STA 013
+B02
+0/12	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37714
+37715
+11:00 - 11:50 AM, MWF	STA 013
+B03
+0/14	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37715
+37715
+12:10 - 1:00 PM, F	STA 013
+B03
+0/14	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37715
+37716
+11:00 - 11:50 AM, MWF	STA 013
+B04
+0/15	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37716
+37716
+1:10 - 2:00 PM, F	STA 013
+B04
+0/15	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37716
+37717
+2:10 - 3:00 PM, F	STA 013
+B05
+0/13	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37717
+37717
+11:00 - 11:50 AM, MWF	STA 013
+B05
+0/13	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37717
+37718
+3:10 - 4:00 PM, F	STA 013
+B06
+0/14	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37718
+37718
+11:00 - 11:50 AM, MWF	STA 013
+B06
+0/14	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37718
+37719
+4:10 - 5:00 PM, F	STA 013
+B07
+0/13	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37719
+37719
+11:00 - 11:50 AM, MWF	STA 013
+B07
+0/13	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37719
+37720
+5:10 - 6:00 PM, F	STA 013
+B08
+0/14	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37720
+37720
+11:00 - 11:50 AM, MWF	STA 013
+B08
+0/14	Elementary Statistics
+QL SE	Whitener, J
+4.0	view
+37720
+37721
+10:00 - 10:50 AM, T	STA 032
+A01
+29/0	Gateway to Data Science
+QL SE	Kim, A
+4.0	view
+37721
+37721
+10:00 - 10:50 AM, MWF	STA 032
+A01
+29/0	Gateway to Data Science
+QL SE	Kim, A
+4.0	view
+37721
+37722
+11:00 - 11:50 AM, T	STA 032
+A02
+16/0	Gateway to Data Science
+QL SE	Kim, A
+4.0	view
+37722
+37722
+10:00 - 10:50 AM, MWF	STA 032
+A02
+16/0	Gateway to Data Science
+QL SE	Kim, A
+4.0	view
+37722
+37723
+12:10 - 1:30 PM, TR	STA 035A
+001
+0/4	Stat Data Science I
+QL SE	Tai, X
+4.0	view
+37723
+37723
+9:00 - 9:50 AM, R	STA 035A
+001
+0/4	Stat Data Science I
+QL SE	Tai, X
+4.0	view
+37723
+37724
+10:00 - 10:50 AM, R	STA 035B
+A01
+26/0	Stat Data Science II
+QL SE VL	Kim, A
+4.0	view
+37724
+37724
+1:10 - 2:00 PM, MWF	STA 035B
+A01
+26/0	Stat Data Science II
+QL SE VL	Kim, A
+4.0	view
+37724
+37725
+11:00 - 11:50 AM, R	STA 035B
+A02
+0/8	Stat Data Science II
+QL SE VL	Kim, A
+4.0	view
+37725
+37725
+1:10 - 2:00 PM, MWF	STA 035B
+A02
+0/8	Stat Data Science II
+QL SE VL	Kim, A
+4.0	view
+37725
+@
+TBA	STA 098
+-
+0/0	Directed Grp Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+37733
+8:00 - 8:50 AM, MWF	STA 100
+A01
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37733
+37733
+9:00 - 9:50 AM, T	STA 100
+A01
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37733
+37734
+8:00 - 8:50 AM, MWF	STA 100
+A02
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37734
+37734
+10:00 - 10:50 AM, T	STA 100
+A02
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37734
+37735
+8:00 - 8:50 AM, MWF	STA 100
+A03
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37735
+37735
+11:00 - 11:50 AM, T	STA 100
+A03
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37735
+37736
+8:00 - 8:50 AM, MWF	STA 100
+A04
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37736
+37736
+12:10 - 1:00 PM, T	STA 100
+A04
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37736
+37737
+8:00 - 8:50 AM, MWF	STA 100
+A05
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37737
+37737
+1:10 - 2:00 PM, T	STA 100
+A05
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37737
+37738
+8:00 - 8:50 AM, MWF	STA 100
+A06
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37738
+37738
+2:10 - 3:00 PM, T	STA 100
+A06
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37738
+37739
+3:10 - 4:00 PM, T	STA 100
+A07
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37739
+37739
+8:00 - 8:50 AM, MWF	STA 100
+A07
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37739
+37740
+5:10 - 6:00 PM, MWF	STA 100
+B01
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37740
+37740
+9:00 - 9:50 AM, R	STA 100
+B01
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37740
+37741
+5:10 - 6:00 PM, MWF	STA 100
+B02
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37741
+37741
+10:00 - 10:50 AM, R	STA 100
+B02
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37741
+37742
+5:10 - 6:00 PM, MWF	STA 100
+B03
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37742
+37742
+11:00 - 11:50 AM, R	STA 100
+B03
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37742
+37743
+5:10 - 6:00 PM, MWF	STA 100
+B04
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37743
+37743
+12:10 - 1:00 PM, R	STA 100
+B04
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37743
+37744
+5:10 - 6:00 PM, MWF	STA 100
+B05
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37744
+37744
+1:10 - 2:00 PM, R	STA 100
+B05
+0/9	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37744
+37745
+5:10 - 6:00 PM, MWF	STA 100
+B06
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37745
+37745
+2:10 - 3:00 PM, R	STA 100
+B06
+0/8	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37745
+37746
+5:10 - 6:00 PM, MWF	STA 100
+B07
+0/10	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37746
+37746
+3:10 - 4:00 PM, R	STA 100
+B07
+0/10	Applied Stat for Bio Sci
+QL SE	Bissell, M
+4.0	view
+37746
+37747
+3:10 - 4:00 PM, T	STA 103
+A01
+0/9	Applied Statistics
+QL SE	Whitener, J
+4.0	view
+37747
+37747
+9:00 - 9:50 AM, MWF	STA 103
+A01
+0/9	Applied Statistics
+QL SE	Whitener, J
+4.0	view
+37747
+37748
+4:10 - 5:00 PM, T	STA 103
+A02
+0/4	Applied Statistics
+QL SE	Whitener, J
+4.0	view
+37748
+37748
+9:00 - 9:50 AM, MWF	STA 103
+A02
+0/4	Applied Statistics
+QL SE	Whitener, J
+4.0	view
+37748
+37749
+9:00 - 9:50 AM, MWF	STA 103
+A03
+0/2	Applied Statistics
+QL SE	Whitener, J
+4.0	view
+37749
+37749
+5:10 - 6:00 PM, T	STA 103
+A03
+0/2	Applied Statistics
+QL SE	Whitener, J
+4.0	view
+37749
+37750
+3:10 - 4:00 PM, R	STA 103
+B01
+0/1	Applied Statistics
+QL SE	Rivera, O
+4.0	view
+37750
+37750
+4:10 - 5:00 PM, MWF	STA 103
+B01
+0/1	Applied Statistics
+QL SE	Rivera, O
+4.0	view
+37750
+37751
+4:10 - 5:00 PM, R	STA 103
+B02
+31/0	Applied Statistics
+QL SE	Rivera, O
+4.0	view
+37751
+37751
+4:10 - 5:00 PM, MWF	STA 103
+B02
+31/0	Applied Statistics
+QL SE	Rivera, O
+4.0	view
+37751
+37752
+5:10 - 6:00 PM, R	STA 103
+B03
+26/0	Applied Statistics
+QL SE	Rivera, O
+4.0	view
+37752
+37752
+4:10 - 5:00 PM, MWF	STA 103
+B03
+26/0	Applied Statistics
+QL SE	Rivera, O
+4.0	view
+37752
+37753
+2:10 - 3:00 PM, T	STA 104
+A01
+7/0	Nonparametric Statistics
+QL SE	Pouokam, M
+4.0	view
+37753
+37753
+4:10 - 5:00 PM, MWF	STA 104
+A01
+7/0	Nonparametric Statistics
+QL SE	Pouokam, M
+4.0	view
+37753
+37754
+3:10 - 4:00 PM, T	STA 104
+A02
+32/0	Nonparametric Statistics
+QL SE	Pouokam, M
+4.0	view
+37754
+37754
+4:10 - 5:00 PM, MWF	STA 104
+A02
+32/0	Nonparametric Statistics
+QL SE	Pouokam, M
+4.0	view
+37754
+37755
+2:10 - 3:00 PM, MWF	STA 106
+A01
+29/0	Analysis of Variance
+SE	Pouokam, M
+4.0	view
+37755
+37755
+3:10 - 4:00 PM, T	STA 106
+A01
+29/0	Analysis of Variance
+SE	Pouokam, M
+4.0	view
+37755
+37756
+2:10 - 3:00 PM, MWF	STA 106
+A02
+41/0	Analysis of Variance
+SE	Pouokam, M
+4.0	view
+37756
+37756
+4:10 - 5:00 PM, T	STA 106
+A02
+41/0	Analysis of Variance
+SE	Pouokam, M
+4.0	view
+37756
+37757
+10:00 - 10:50 AM, MWF	STA 106
+B01
+35/0	Analysis of Variance
+SE	Quan, Z
+4.0	view
+37757
+37757
+1:10 - 2:00 PM, R	STA 106
+B01
+35/0	Analysis of Variance
+SE	Quan, Z
+4.0	view
+37757
+37758
+10:00 - 10:50 AM, MWF	STA 106
+B02
+40/0	Analysis of Variance
+SE	Quan, Z
+4.0	view
+37758
+37758
+2:10 - 3:00 PM, R	STA 106
+B02
+40/0	Analysis of Variance
+SE	Quan, Z
+4.0	view
+37758
+37759
+11:00 - 11:50 AM, MWF	STA 108
+A01
+40/0	Regression Analysis
+QL SE SL	Farris, A
+4.0	view
+37759
+37759
+3:10 - 4:00 PM, T	STA 108
+A01
+40/0	Regression Analysis
+QL SE SL	Farris, A
+4.0	view
+37759
+37760
+11:00 - 11:50 AM, MWF	STA 108
+A02
+50/0	Regression Analysis
+QL SE SL	Farris, A
+4.0	view
+37760
+37760
+4:10 - 5:00 PM, T	STA 108
+A02
+50/0	Regression Analysis
+QL SE SL	Farris, A
+4.0	view
+37760
+37761
+9:00 - 9:50 AM, MWF	STA 108
+B01
+3/0	Regression Analysis
+QL SE SL	Fuquene Patino, J
+4.0	view
+37761
+37761
+2:10 - 3:00 PM, R	STA 108
+B01
+3/0	Regression Analysis
+QL SE SL	Fuquene Patino, J
+4.0	view
+37761
+37762
+9:00 - 9:50 AM, MWF	STA 108
+B02
+37/0	Regression Analysis
+QL SE SL	Fuquene Patino, J
+4.0	view
+37762
+37762
+3:10 - 4:00 PM, R	STA 108
+B02
+37/0	Regression Analysis
+QL SE SL	Fuquene Patino, J
+4.0	view
+37762
+37763
+3:10 - 4:00 PM, MWF	STA 130A
+A01
+29/0	Brief Math Statistics
+QL SE	Li, X
+4.0	view
+37763
+37763
+12:10 - 1:00 PM, T	STA 130A
+A01
+29/0	Brief Math Statistics
+QL SE	Li, X
+4.0	view
+37763
+37764
+2:10 - 3:00 PM, T	STA 130A
+A02
+39/0	Brief Math Statistics
+QL SE	Li, X
+4.0	view
+37764
+37764
+3:10 - 4:00 PM, MWF	STA 130A
+A02
+39/0	Brief Math Statistics
+QL SE	Li, X
+4.0	view
+37764
+37765
+4:10 - 5:00 PM, W	STA 130B
+A01
+0/5	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37765
+37765
+12:10 - 1:00 PM, MWF	STA 130B
+A01
+0/5	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37765
+37766
+5:10 - 6:00 PM, W	STA 130B
+A02
+9/0	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37766
+37766
+12:10 - 1:00 PM, MWF	STA 130B
+A02
+9/0	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37766
+37767
+12:10 - 1:00 PM, R	STA 130B
+B01
+0/3	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37767
+37767
+3:10 - 4:00 PM, MWF	STA 130B
+B01
+0/3	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37767
+37768
+1:10 - 2:00 PM, R	STA 130B
+B02
+10/0	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37768
+37768
+3:10 - 4:00 PM, MWF	STA 130B
+B02
+10/0	Math Stat: Brief Course
+QL SE	Rajaratnam, B
+4.0	view
+37768
+37769
+3:10 - 4:00 PM, R	STA 131A
+A01
+9/0	Probability Theory
+QL SE	Li, X
+4.0	view
+37769
+37769
+12:10 - 1:00 PM, MWF	STA 131A
+A01
+9/0	Probability Theory
+QL SE	Li, X
+4.0	view
+37769
+37770
+12:10 - 1:00 PM, MWF	STA 131A
+A02
+20/0	Probability Theory
+QL SE	Li, X
+4.0	view
+37770
+37770
+4:10 - 5:00 PM, R	STA 131A
+A02
+20/0	Probability Theory
+QL SE	Li, X
+4.0	view
+37770
+37771
+3:10 - 4:00 PM, R	STA 131B
+A01
+0/4	Math Statistics
+SE	Polonik, W
+4.0	view
+37771
+37771
+3:10 - 4:00 PM, MWF	STA 131B
+A01
+0/4	Math Statistics
+SE	Polonik, W
+4.0	view
+37771
+37772
+3:10 - 4:00 PM, MWF	STA 131B
+A02
+2/0	Math Statistics
+SE	Polonik, W
+4.0	view
+37772
+37772
+4:10 - 5:00 PM, R	STA 131B
+A02
+2/0	Math Statistics
+SE	Polonik, W
+4.0	view
+37772
+37773
+3:10 - 4:00 PM, W	STA 135
+A01
+36/0	Multivar Data Analysis
+QL SE	Masini, R
+4.0	view
+37773
+37773
+12:10 - 1:30 PM, TR	STA 135
+A01
+36/0	Multivar Data Analysis
+QL SE	Masini, R
+4.0	view
+37773
+37774
+12:10 - 1:30 PM, TR	STA 135
+A02
+44/0	Multivar Data Analysis
+QL SE	Masini, R
+4.0	view
+37774
+37774
+4:10 - 5:00 PM, W	STA 135
+A02
+44/0	Multivar Data Analysis
+QL SE	Masini, R
+4.0	view
+37774
+37775
+2:10 - 3:00 PM, MWF	STA 137
+A01
+33/0	Applied Time Ser Anlysis
+QL SE	Aue, A
+4.0	view
+37775
+37775
+8:00 - 8:50 AM, R	STA 137
+A01
+33/0	Applied Time Ser Anlysis
+QL SE	Aue, A
+4.0	view
+37775
+37776
+9:00 - 9:50 AM, R	STA 137
+A02
+10/0	Applied Time Ser Anlysis
+QL SE	Aue, A
+4.0	view
+37776
+37776
+2:10 - 3:00 PM, MWF	STA 137
+A02
+10/0	Applied Time Ser Anlysis
+QL SE	Aue, A
+4.0	view
+37776
+37777
+1:10 - 2:00 PM, MWF	STA 138
+A01
+24/0	Anly Categor Data
+QL SE	Cui, L
+4.0	view
+37777
+37777
+8:00 - 8:50 AM, T	STA 138
+A01
+24/0	Anly Categor Data
+QL SE	Cui, L
+4.0	view
+37777
+37778
+9:00 - 9:50 AM, T	STA 138
+A02
+0/0	Anly Categor Data
+QL SE	Cui, L
+4.0	view
+37778
+37778
+1:10 - 2:00 PM, MWF	STA 138
+A02
+0/0	Anly Categor Data
+QL SE	Cui, L
+4.0	view
+37778
+37779
+2:10 - 3:00 PM, MWF	STA 141A
+A01
+33/0	Statistical Data Science
+No GE Credit	Chen, S
+4.0	view
+37779
+37779
+9:00 - 9:50 AM, R	STA 141A
+A01
+33/0	Statistical Data Science
+No GE Credit	Chen, S
+4.0	view
+37779
+37780
+10:00 - 10:50 AM, R	STA 141A
+A02
+19/0	Statistical Data Science
+No GE Credit	Chen, S
+4.0	view
+37780
+37780
+2:10 - 3:00 PM, MWF	STA 141A
+A02
+19/0	Statistical Data Science
+No GE Credit	Chen, S
+4.0	view
+37780
+37781
+1:40 - 3:00 PM, TR	STA 141B
+A01
+0/7	Stat Data Technologies
+No GE Credit	Gupta, S
+4.0	view
+37781
+37781
+4:10 - 5:00 PM, M	STA 141B
+A01
+0/7	Stat Data Technologies
+No GE Credit	Gupta, S
+4.0	view
+37781
+37782
+1:40 - 3:00 PM, TR	STA 141B
+A02
+0/4	Stat Data Technologies
+No GE Credit	Gupta, S
+4.0	view
+37782
+37782
+5:10 - 6:00 PM, M	STA 141B
+A02
+0/4	Stat Data Technologies
+No GE Credit	Gupta, S
+4.0	view
+37782
+37783
+9:00 - 10:20 AM, TR	STA 141C
+A01
+1/0	Adv Stat Computing
+No GE Credit	Jiang, Q
+4.0	view
+37783
+37783
+5:10 - 6:00 PM, R	STA 141C
+A01
+1/0	Adv Stat Computing
+No GE Credit	Jiang, Q
+4.0	view
+37783
+37784
+9:00 - 10:20 AM, TR	STA 141C
+A02
+38/0	Adv Stat Computing
+No GE Credit	Jiang, Q
+4.0	view
+37784
+37784
+6:10 - 7:00 PM, R	STA 141C
+A02
+38/0	Adv Stat Computing
+No GE Credit	Jiang, Q
+4.0	view
+37784
+37785
+5:10 - 6:00 PM, W	STA 142A
+A01
+0/5	Statistical Learning I
+No GE Credit	Cui, L
+4.0	view
+37785
+37785
+10:00 - 10:50 AM, MWF	STA 142A
+A01
+0/5	Statistical Learning I
+No GE Credit	Cui, L
+4.0	view
+37785
+37786
+6:10 - 7:00 PM, W	STA 142A
+A02
+0/2	Statistical Learning I
+No GE Credit	Cui, L
+4.0	view
+37786
+37786
+10:00 - 10:50 AM, MWF	STA 142A
+A02
+0/2	Statistical Learning I
+No GE Credit	Cui, L
+4.0	view
+37786
+37787
+2:10 - 3:00 PM, R	STA 145
+A01
+0/4	Bayesian Stat Infer
+QL SE	Fuquene Patino, J
+4.0	view
+37787
+37787
+12:10 - 1:00 PM, MWF	STA 145
+A01
+0/4	Bayesian Stat Infer
+QL SE	Fuquene Patino, J
+4.0	view
+37787
+37788
+12:10 - 1:00 PM, MWF	STA 145
+A02
+0/6	Bayesian Stat Infer
+QL SE	Fuquene Patino, J
+4.0	view
+37788
+37788
+3:10 - 4:00 PM, R	STA 145
+A02
+0/6	Bayesian Stat Infer
+QL SE	Fuquene Patino, J
+4.0	view
+37788
+37789
+9:00 - 9:50 AM, W	STA 160
+001
+7/0	Practice in Data Science
+No GE Credit	Tai, X
+4.0	view
+37789
+37789
+10:30 - 11:50 AM, TR	STA 160
+001
+7/0	Practice in Data Science
+No GE Credit	Tai, X
+4.0	view
+37789
+@
+TBA	STA 192
+-
+0/0	Statistics Intern
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	STA 194HA
+-
+0/0	Honors Studies
+SE	The Staff
+4.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	STA 194HB
+-
+0/0	Honors Studies
+SE	The Staff
+4.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	STA 198
+-
+0/0	Directed Group Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	STA 199
+-
+0/0	Undergrad Adv Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+37826
+3:40 - 4:00 PM, MW	STA 200B
+001
+31/0	Math Statistics
+No GE Credit	Le, C
+4.0	view
+37826
+37826
+2:10 - 3:30 PM, MW	STA 200B
+001
+31/0	Math Statistics
+No GE Credit	Le, C
+4.0	view
+37826
+37827
+10:00 - 11:20 AM, MW	STA 207
+001
+32/0	Stat Methods for Resch 2
+No GE Credit	Chen, S
+4.0	view
+37827
+37827
+11:30 - 11:50 AM, MW	STA 207
+001
+32/0	Stat Methods for Resch 2
+No GE Credit	Chen, S
+4.0	view
+37827
+37828
+4:10 - 5:30 PM, TR	STA 220
+001
+29/0	Stat Data Technologies
+No GE Credit	Gupta, S
+4.0	view
+37828
+37828
+5:40 - 6:00 PM, TR	STA 220
+001
+29/0	Stat Data Technologies
+No GE Credit	Gupta, S
+4.0	view
+37828
+37829
+12:30 - 12:50 PM, TR	STA 223
+001
+10/0	Generalized Lin Models
+No GE Credit	Li, H
+4.0	view
+37829
+37829
+11:00 - 12:20 PM, TR	STA 223
+001
+10/0	Generalized Lin Models
+No GE Credit	Li, H
+4.0	view
+37829
+37830
+10:00 - 11:20 AM, MW	STA 231B
+001
+14/0	Math Stats II
+No GE Credit	Le, C
+4.0	view
+37830
+37830
+11:30 - 11:50 AM, MW	STA 231B
+001
+14/0	Math Stats II
+No GE Credit	Le, C
+4.0	view
+37830
+37831
+3:40 - 4:00 PM, MW	STA 232B
+001
+14/0	Applied Statistics II
+No GE Credit	Jiang, J
+4.0	view
+37831
+37831
+2:10 - 3:30 PM, MW	STA 232B
+001
+14/0	Applied Statistics II
+No GE Credit	Jiang, J
+4.0	view
+37831
+37832
+TBA	STA 235B
+001
+15/0	Probability Theory
+No GE Credit	Masini, R
+4.0	view
+37832
+37832
+9:00 - 10:20 AM, TR	STA 235B
+001
+15/0	Probability Theory
+No GE Credit	Masini, R
+4.0	view
+37832
+37834
+5:40 - 6:00 PM, MW	STA 250
+001
+4/0	Appl & Comp Statistics
+No GE Credit	Mueller, H
+4.0	view
+37834
+37834
+4:10 - 5:30 PM, MW	STA 250
+001
+4/0	Appl & Comp Statistics
+No GE Credit	Mueller, H
+4.0	view
+37834
+37835
+12:10 - 1:30 PM, MW	STA 260
+001
+14/0	Stat Practice & Data Anl
+No GE Credit	Mueller, H
+3.0	view
+37835
+@
+4:10 - 5:30 PM, R	STA 290
+001
+41/0	Stat Seminar
+No GE Credit	Le, C
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	STA 298
+-
+0/0	Directed Group Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	STA 299
+-
+0/0	Indiv Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	STA 299D
+-
+0/0	Dissertation Res
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.

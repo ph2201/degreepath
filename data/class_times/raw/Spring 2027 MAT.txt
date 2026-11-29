@@ -1,0 +1,2317 @@
+Class Search Tool
+The Class Search Tool is for class schedule planning purposes only. To register for classes, please use Schedule Builder
+
+Future term class schedule information will be available prior to the beginning of Pass I Registration for the term. Please check the Academic Calendar for registration dates.
+
+See our help page for details about the Class Search Tool.
+
+IMPORTANT: Classes are subject to change. The course information on this site is "live" and includes changed and canceled course information. Students should verify course schedule information on Schedule Builder or this site prior to attending class. For Fall term, the number of "Open" seats includes both seats available to all students and any reserved seats that may be available during the Pass One registration.
+
+Be sure to review with your advisor all GE requirements, Notes and Additional Conditions before choosing courses to fulfill your General Education unit requirements, especially those related to Entry Level Writing and English Composition requirements.
+
+Term:
+ 
+Course or CRN: (e.g., ASA, ASA 001 or 52970)
+ multi course search
+Course Title:
+	Instructor (First or Last Name):
+
+Subject Area:
+
+Start Time:
+Starting    	End Time:
+Ending    
+Day(s):
+ Mon   Tue   Wed   Thu   Fri   Sat
+Open Only:
+	Level:
+	Units:
+	Virtual Classes:
+
+GE Courses:
+Topical Breadth:
+ AH (Arts & Hum)	 SE (Sci & Eng)	 SS (Social Sci)	 
+Core Literacies:
+ ACGH (Amer Cultr,Gov,Hist)	 DD (Domestic Diversity)	 OL (Oral Lit)	 QL (Quantitative Lit)
+ SL (Scientific Lit)	 VL (Visual Lit)	 WC (World Cultr)	 WE (Writing Exp)
+  
+
+--->
+Search Results: 323 CRN's found.  (column headers with buttons are sortable).
+CRN
+Time/Days	Course
+Section
+Open/Waitlist	Title
+GE Credit	Instructor
+Course Units	Detail
+44437
+12:10 - 1:00 PM, MWF	MAT 012
+A01
+33/0	Precalculus
+SE	Burke, K
+5.0	view
+44437
+44437
+5:10 - 6:00 PM, TR	MAT 012
+A01
+33/0	Precalculus
+SE	Burke, K
+5.0	view
+44437
+53981
+12:10 - 1:00 PM, MWF	MAT 012
+A02
+33/0	Precalculus
+SE	Burke, K
+5.0	view
+53981
+53981
+6:10 - 7:00 PM, TR	MAT 012
+A02
+33/0	Precalculus
+SE	Burke, K
+5.0	view
+53981
+53982
+7:10 - 8:00 PM, TR	MAT 012
+A03
+33/0	Precalculus
+SE	Burke, K
+5.0	view
+53982
+53982
+12:10 - 1:00 PM, MWF	MAT 012
+A03
+33/0	Precalculus
+SE	Burke, K
+5.0	view
+53982
+44438
+5:10 - 6:00 PM, R	MAT 017A
+A01
+47/0	Calculus for BioSci
+QL SE SL	Chan, A
+4.0	view
+44438
+44438
+10:00 - 10:50 AM, MWF	MAT 017A
+A01
+47/0	Calculus for BioSci
+QL SE SL	Chan, A
+4.0	view
+44438
+44439
+6:10 - 7:00 PM, R	MAT 017A
+A02
+48/0	Calculus for BioSci
+QL SE SL	Chan, A
+4.0	view
+44439
+44439
+10:00 - 10:50 AM, MWF	MAT 017A
+A02
+48/0	Calculus for BioSci
+QL SE SL	Chan, A
+4.0	view
+44439
+44440
+6:10 - 7:00 PM, T	MAT 017A
+B01
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44440
+44440
+9:00 - 9:50 AM, MWF	MAT 017A
+B01
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44440
+44441
+5:10 - 6:00 PM, T	MAT 017A
+B02
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44441
+44441
+9:00 - 9:50 AM, MWF	MAT 017A
+B02
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44441
+44442
+9:00 - 9:50 AM, MWF	MAT 017A
+B03
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44442
+44442
+4:10 - 5:00 PM, T	MAT 017A
+B03
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44442
+44443
+7:10 - 8:00 PM, T	MAT 017A
+B04
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44443
+44443
+9:00 - 9:50 AM, MWF	MAT 017A
+B04
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44443
+44444
+9:00 - 9:50 AM, MWF	MAT 017A
+B05
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44444
+44444
+6:10 - 7:00 PM, T	MAT 017A
+B05
+50/0	Calculus for BioSci
+QL SE SL	Zhao, C
+4.0	view
+44444
+44448
+6:10 - 7:00 PM, R	MAT 017B
+A01
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44448
+44448
+4:10 - 5:00 PM, MWF	MAT 017B
+A01
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44448
+44449
+4:10 - 5:00 PM, MWF	MAT 017B
+A02
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44449
+44449
+5:10 - 6:00 PM, R	MAT 017B
+A02
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44449
+44450
+4:10 - 5:00 PM, MWF	MAT 017B
+A03
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44450
+44450
+7:10 - 8:00 PM, R	MAT 017B
+A03
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44450
+44451
+4:10 - 5:00 PM, MWF	MAT 017B
+A04
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44451
+44451
+6:10 - 7:00 PM, R	MAT 017B
+A04
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44451
+44452
+4:10 - 5:00 PM, R	MAT 017B
+A05
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44452
+44452
+4:10 - 5:00 PM, MWF	MAT 017B
+A05
+50/0	Calculus for BioSci
+QL SE SL	Alameda, A
+4.0	view
+44452
+44456
+4:10 - 5:00 PM, T	MAT 017B
+B01
+47/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+44456
+44456
+9:00 - 9:50 AM, MWF	MAT 017B
+B01
+47/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+44456
+44457
+5:10 - 6:00 PM, T	MAT 017B
+B02
+48/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+44457
+44457
+9:00 - 9:50 AM, MWF	MAT 017B
+B02
+48/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+44457
+53965
+6:10 - 7:00 PM, T	MAT 017B
+C03
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53965
+53965
+12:10 - 1:00 PM, MWF	MAT 017B
+C03
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53965
+53966
+6:10 - 7:00 PM, T	MAT 017B
+C04
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53966
+53966
+12:10 - 1:00 PM, MWF	MAT 017B
+C04
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53966
+53967
+7:10 - 8:00 PM, T	MAT 017B
+C05
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53967
+53967
+12:10 - 1:00 PM, MWF	MAT 017B
+C05
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53967
+53968
+7:10 - 8:00 PM, T	MAT 017B
+C06
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53968
+53968
+12:10 - 1:00 PM, MWF	MAT 017B
+C06
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53968
+53983
+4:10 - 5:00 PM, T	MAT 017B
+C01
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53983
+53983
+12:10 - 1:00 PM, MWF	MAT 017B
+C01
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53983
+53984
+5:10 - 6:00 PM, T	MAT 017B
+C02
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53984
+53984
+12:10 - 1:00 PM, MWF	MAT 017B
+C02
+50/0	Calculus for BioSci
+QL SE SL	Daddel, A
+4.0	view
+53984
+44461
+10:00 - 10:50 AM, MWF	MAT 017C
+B01
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44461
+44461
+7:10 - 8:00 PM, T	MAT 017C
+B01
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44461
+44462
+10:00 - 10:50 AM, MWF	MAT 017C
+B02
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44462
+44462
+8:10 - 9:00 PM, T	MAT 017C
+B02
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44462
+44463
+10:00 - 10:50 AM, MWF	MAT 017C
+B03
+49/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44463
+44463
+4:10 - 5:00 PM, T	MAT 017C
+B03
+49/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44463
+44464
+10:00 - 10:50 AM, MWF	MAT 017C
+B04
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44464
+44464
+5:10 - 6:00 PM, T	MAT 017C
+B04
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44464
+44465
+10:00 - 10:50 AM, MWF	MAT 017C
+B05
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44465
+44465
+5:10 - 6:00 PM, T	MAT 017C
+B05
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44465
+44466
+10:00 - 10:50 AM, MWF	MAT 017C
+B06
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44466
+44466
+6:10 - 7:00 PM, T	MAT 017C
+B06
+50/0	Calculus for BioSci
+SE SL	Chaudhuri, R
+4.0	view
+44466
+44468
+2:10 - 3:00 PM, MWF	MAT 017C
+C01
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44468
+44468
+5:10 - 6:00 PM, R	MAT 017C
+C01
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44468
+44469
+2:10 - 3:00 PM, MWF	MAT 017C
+C02
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44469
+44469
+6:10 - 7:00 PM, R	MAT 017C
+C02
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44469
+44470
+2:10 - 3:00 PM, MWF	MAT 017C
+C03
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44470
+44470
+7:10 - 8:00 PM, R	MAT 017C
+C03
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44470
+44472
+4:10 - 5:00 PM, R	MAT 017C
+C05
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44472
+44472
+2:10 - 3:00 PM, MWF	MAT 017C
+C05
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44472
+44473
+2:10 - 3:00 PM, MWF	MAT 017C
+C06
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44473
+44473
+6:10 - 7:00 PM, R	MAT 017C
+C06
+50/0	Calculus for BioSci
+SE SL	Burke, K
+4.0	view
+44473
+44475
+1:10 - 2:00 PM, MWF	MAT 017C
+D01
+49/0	Calculus for BioSci
+SE SL	Lee, Y
+4.0	view
+44475
+44475
+4:10 - 5:00 PM, T	MAT 017C
+D01
+49/0	Calculus for BioSci
+SE SL	Lee, Y
+4.0	view
+44475
+44476
+1:10 - 2:00 PM, MWF	MAT 017C
+D02
+50/0	Calculus for BioSci
+SE SL	Lee, Y
+4.0	view
+44476
+44476
+5:10 - 6:00 PM, T	MAT 017C
+D02
+50/0	Calculus for BioSci
+SE SL	Lee, Y
+4.0	view
+44476
+53985
+5:10 - 6:00 PM, MWF	MAT 017C
+E01
+47/0	Calculus for BioSci
+SE SL	Schwartz, A
+4.0	view
+53985
+53985
+6:10 - 7:00 PM, R	MAT 017C
+E01
+47/0	Calculus for BioSci
+SE SL	Schwartz, A
+4.0	view
+53985
+53986
+5:10 - 6:00 PM, MWF	MAT 017C
+E02
+48/0	Calculus for BioSci
+SE SL	Schwartz, A
+4.0	view
+53986
+53986
+7:10 - 8:00 PM, R	MAT 017C
+E02
+48/0	Calculus for BioSci
+SE SL	Schwartz, A
+4.0	view
+53986
+44477
+10:00 - 10:50 AM, MWF	MAT 019A
+A01
+47/0	Calculus & Data
+QL SE SL	Lopez Campos, G
+4.0	view
+44477
+44477
+12:10 - 2:00 PM, T	MAT 019A
+A01
+47/0	Calculus & Data
+QL SE SL	Lopez Campos, G
+4.0	view
+44477
+44478
+10:00 - 10:50 AM, MWF	MAT 019A
+A02
+48/0	Calculus & Data
+QL SE SL	Lopez Campos, G
+4.0	view
+44478
+44478
+6:10 - 8:00 PM, W	MAT 019A
+A02
+48/0	Calculus & Data
+QL SE SL	Lopez Campos, G
+4.0	view
+44478
+44483
+4:10 - 6:00 PM, R	MAT 019B
+A01
+48/0	Calculus & Data
+QL SE SL	Tavernetti, W
+4.0	view
+44483
+44483
+10:00 - 10:50 AM, MWF	MAT 019B
+A01
+48/0	Calculus & Data
+QL SE SL	Tavernetti, W
+4.0	view
+44483
+44484
+2:10 - 4:00 PM, R	MAT 019B
+A02
+47/0	Calculus & Data
+QL SE SL	Tavernetti, W
+4.0	view
+44484
+44484
+10:00 - 10:50 AM, MWF	MAT 019B
+A02
+47/0	Calculus & Data
+QL SE SL	Tavernetti, W
+4.0	view
+44484
+44486
+5:10 - 7:00 PM, W	MAT 019B
+B01
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44486
+44486
+1:10 - 2:00 PM, MWF	MAT 019B
+B01
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44486
+44487
+1:10 - 2:00 PM, MWF	MAT 019B
+B02
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44487
+44487
+12:10 - 2:00 PM, R	MAT 019B
+B02
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44487
+44488
+2:10 - 4:00 PM, R	MAT 019B
+B03
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44488
+44488
+1:10 - 2:00 PM, MWF	MAT 019B
+B03
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44488
+44489
+1:10 - 2:00 PM, MWF	MAT 019B
+B04
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44489
+44489
+6:10 - 8:00 PM, R	MAT 019B
+B04
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44489
+44490
+1:10 - 2:00 PM, MWF	MAT 019B
+B05
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44490
+44490
+8:00 - 9:50 AM, R	MAT 019B
+B05
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44490
+44491
+5:10 - 7:00 PM, W	MAT 019B
+B06
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44491
+44491
+1:10 - 2:00 PM, MWF	MAT 019B
+B06
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44491
+44499
+8:00 - 8:50 AM, MWF	MAT 019C
+B01
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44499
+44499
+9:00 - 10:50 AM, T	MAT 019C
+B01
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44499
+44500
+8:00 - 8:50 AM, MWF	MAT 019C
+B02
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44500
+44500
+5:10 - 7:00 PM, W	MAT 019C
+B02
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44500
+44501
+8:00 - 8:50 AM, MWF	MAT 019C
+B03
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44501
+44501
+9:00 - 10:50 AM, R	MAT 019C
+B03
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44501
+44502
+6:10 - 8:00 PM, T	MAT 019C
+B04
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44502
+44502
+8:00 - 8:50 AM, MWF	MAT 019C
+B04
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44502
+44503
+8:00 - 9:50 AM, T	MAT 019C
+B05
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44503
+44503
+8:00 - 8:50 AM, MWF	MAT 019C
+B05
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44503
+44504
+2:10 - 4:00 PM, T	MAT 019C
+B06
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44504
+44504
+8:00 - 8:50 AM, MWF	MAT 019C
+B06
+50/0	Calculus & Data
+QL SE SL	Thomas, R
+4.0	view
+44504
+44505
+5:10 - 6:00 PM, T	MAT 021A
+A01
+47/0	Calculus
+QL SE SL	Challenor, J
+4.0	view
+44505
+44505
+10:00 - 10:50 AM, MWF	MAT 021A
+A01
+47/0	Calculus
+QL SE SL	Challenor, J
+4.0	view
+44505
+44506
+6:10 - 7:00 PM, T	MAT 021A
+A02
+48/0	Calculus
+QL SE SL	Challenor, J
+4.0	view
+44506
+44506
+10:00 - 10:50 AM, MWF	MAT 021A
+A02
+48/0	Calculus
+QL SE SL	Challenor, J
+4.0	view
+44506
+44508
+1:10 - 2:00 PM, MWF	MAT 021B
+A01
+47/0	Calculus
+QL SE	Chan, A
+4.0	view
+44508
+44508
+5:10 - 6:00 PM, R	MAT 021B
+A01
+47/0	Calculus
+QL SE	Chan, A
+4.0	view
+44508
+44509
+6:10 - 7:00 PM, R	MAT 021B
+A02
+48/0	Calculus
+QL SE	Chan, A
+4.0	view
+44509
+44509
+1:10 - 2:00 PM, MWF	MAT 021B
+A02
+48/0	Calculus
+QL SE	Chan, A
+4.0	view
+44509
+44510
+5:10 - 6:00 PM, T	MAT 021B
+B01
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44510
+44510
+9:00 - 9:50 AM, MWF	MAT 021B
+B01
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44510
+44511
+9:00 - 9:50 AM, MWF	MAT 021B
+B02
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44511
+44511
+6:10 - 7:00 PM, T	MAT 021B
+B02
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44511
+44512
+9:00 - 9:50 AM, MWF	MAT 021B
+B03
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44512
+44512
+5:10 - 6:00 PM, T	MAT 021B
+B03
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44512
+44513
+9:00 - 9:50 AM, MWF	MAT 021B
+B04
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44513
+44513
+6:10 - 7:00 PM, T	MAT 021B
+B04
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44513
+44514
+9:00 - 9:50 AM, MWF	MAT 021B
+B05
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44514
+44514
+7:10 - 8:00 PM, T	MAT 021B
+B05
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44514
+44515
+9:00 - 9:50 AM, MWF	MAT 021B
+B06
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44515
+44515
+8:10 - 9:00 PM, T	MAT 021B
+B06
+54/0	Calculus
+QL SE	Babson, E
+4.0	view
+44515
+44519
+3:10 - 4:00 PM, MWF	MAT 021C
+A01
+47/0	Calculus
+QL SE	Trnkova, M
+4.0	view
+44519
+44519
+4:10 - 5:00 PM, T	MAT 021C
+A01
+47/0	Calculus
+QL SE	Trnkova, M
+4.0	view
+44519
+44520
+3:10 - 4:00 PM, MWF	MAT 021C
+A02
+48/0	Calculus
+QL SE	Trnkova, M
+4.0	view
+44520
+44520
+5:10 - 6:00 PM, T	MAT 021C
+A02
+48/0	Calculus
+QL SE	Trnkova, M
+4.0	view
+44520
+44521
+9:00 - 9:50 AM, MWF	MAT 021C
+B01
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44521
+44521
+6:10 - 7:00 PM, T	MAT 021C
+B01
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44521
+44522
+9:00 - 9:50 AM, MWF	MAT 021C
+B02
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44522
+44522
+7:10 - 8:00 PM, T	MAT 021C
+B02
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44522
+44523
+9:00 - 9:50 AM, MWF	MAT 021C
+B03
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44523
+44523
+8:10 - 9:00 PM, T	MAT 021C
+B03
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44523
+44524
+9:00 - 9:50 AM, MWF	MAT 021C
+B04
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44524
+44524
+5:10 - 6:00 PM, T	MAT 021C
+B04
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44524
+44525
+9:00 - 9:50 AM, MWF	MAT 021C
+B05
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44525
+44525
+4:10 - 5:00 PM, T	MAT 021C
+B05
+55/0	Calculus
+QL SE	Kumar, A
+4.0	view
+44525
+44528
+1:10 - 2:00 PM, MWF	MAT 021C
+C01
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44528
+44528
+7:10 - 8:00 PM, R	MAT 021C
+C01
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44528
+44529
+1:10 - 2:00 PM, MWF	MAT 021C
+C02
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44529
+44529
+6:10 - 7:00 PM, R	MAT 021C
+C02
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44529
+44530
+1:10 - 2:00 PM, MWF	MAT 021C
+C03
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44530
+44530
+4:10 - 5:00 PM, R	MAT 021C
+C03
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44530
+44531
+1:10 - 2:00 PM, MWF	MAT 021C
+C04
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44531
+44531
+5:10 - 6:00 PM, R	MAT 021C
+C04
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44531
+44532
+6:10 - 7:00 PM, R	MAT 021C
+C05
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44532
+44532
+1:10 - 2:00 PM, MWF	MAT 021C
+C05
+55/0	Calculus
+QL SE	Carlsson, E
+4.0	view
+44532
+44535
+12:10 - 1:00 PM, MWF	MAT 021C
+D01
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44535
+44535
+4:10 - 5:00 PM, R	MAT 021C
+D01
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44535
+44536
+12:10 - 1:00 PM, MWF	MAT 021C
+D02
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44536
+44536
+5:10 - 6:00 PM, R	MAT 021C
+D02
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44536
+44537
+12:10 - 1:00 PM, MWF	MAT 021C
+D03
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44537
+44537
+6:10 - 7:00 PM, R	MAT 021C
+D03
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44537
+44538
+12:10 - 1:00 PM, MWF	MAT 021C
+D04
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44538
+44538
+7:10 - 8:00 PM, R	MAT 021C
+D04
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44538
+44539
+12:10 - 1:00 PM, MWF	MAT 021C
+D05
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44539
+44539
+4:10 - 5:00 PM, R	MAT 021C
+D05
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44539
+44540
+12:10 - 1:00 PM, MWF	MAT 021C
+D06
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44540
+44540
+5:10 - 6:00 PM, R	MAT 021C
+D06
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44540
+44541
+12:10 - 1:00 PM, MWF	MAT 021C
+D07
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44541
+44541
+6:10 - 7:00 PM, R	MAT 021C
+D07
+50/0	Calculus
+QL SE	Soshnikov, A
+4.0	view
+44541
+44544
+3:10 - 4:00 PM, MWF	MAT 021D
+A01
+47/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44544
+44544
+6:10 - 7:00 PM, T	MAT 021D
+A01
+47/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44544
+44545
+3:10 - 4:00 PM, MWF	MAT 021D
+A02
+48/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44545
+44545
+5:10 - 6:00 PM, T	MAT 021D
+A02
+48/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44545
+44546
+5:10 - 6:00 PM, R	MAT 021D
+B01
+47/0	Vector Analysis
+QL SE	Biello, J
+4.0	view
+44546
+44546
+9:00 - 9:50 AM, MWF	MAT 021D
+B01
+47/0	Vector Analysis
+QL SE	Biello, J
+4.0	view
+44546
+44547
+4:10 - 5:00 PM, R	MAT 021D
+B02
+48/0	Vector Analysis
+QL SE	Biello, J
+4.0	view
+44547
+44547
+9:00 - 9:50 AM, MWF	MAT 021D
+B02
+48/0	Vector Analysis
+QL SE	Biello, J
+4.0	view
+44547
+44552
+4:10 - 5:00 PM, T	MAT 021D
+C01
+49/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44552
+44552
+2:10 - 3:00 PM, MWF	MAT 021D
+C01
+49/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44552
+44553
+5:10 - 6:00 PM, T	MAT 021D
+C02
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44553
+44553
+2:10 - 3:00 PM, MWF	MAT 021D
+C02
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+44553
+53987
+7:10 - 8:00 PM, T	MAT 021D
+C04
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+53987
+53987
+2:10 - 3:00 PM, MWF	MAT 021D
+C04
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+53987
+54003
+6:10 - 7:00 PM, T	MAT 021D
+C03
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+54003
+54003
+2:10 - 3:00 PM, MWF	MAT 021D
+C03
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+54003
+54004
+2:10 - 3:00 PM, MWF	MAT 021D
+C05
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+54004
+54004
+6:10 - 7:00 PM, T	MAT 021D
+C05
+50/0	Vector Analysis
+QL SE	The Staff
+4.0	view
+54004
+44554
+4:10 - 5:00 PM, T	MAT 022A
+A01
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+44554
+44554
+3:10 - 4:00 PM, MWF	MAT 022A
+A01
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+44554
+44555
+5:10 - 6:00 PM, R	MAT 022A
+B01
+47/0	Linear Algebra
+QL SE	Varn, D
+4.0	view
+44555
+44555
+4:10 - 5:00 PM, MWF	MAT 022A
+B01
+47/0	Linear Algebra
+QL SE	Varn, D
+4.0	view
+44555
+44556
+6:10 - 7:00 PM, R	MAT 022A
+C01
+47/0	Linear Algebra
+QL SE	The Staff
+4.0	view
+44556
+44556
+9:00 - 9:50 AM, MWF	MAT 022A
+C01
+47/0	Linear Algebra
+QL SE	The Staff
+4.0	view
+44556
+53988
+5:10 - 6:00 PM, T	MAT 022A
+A02
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53988
+53988
+3:10 - 4:00 PM, MWF	MAT 022A
+A02
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53988
+53989
+6:10 - 7:00 PM, T	MAT 022A
+A03
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53989
+53989
+3:10 - 4:00 PM, MWF	MAT 022A
+A03
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53989
+53990
+7:10 - 8:00 PM, T	MAT 022A
+A04
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53990
+53990
+3:10 - 4:00 PM, MWF	MAT 022A
+A04
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53990
+53991
+6:10 - 7:00 PM, T	MAT 022A
+A05
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53991
+53991
+3:10 - 4:00 PM, MWF	MAT 022A
+A05
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53991
+53992
+3:10 - 4:00 PM, MWF	MAT 022A
+A06
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53992
+53992
+7:10 - 8:00 PM, T	MAT 022A
+A06
+54/0	Linear Algebra
+QL SE	Tavernetti, W
+4.0	view
+53992
+53993
+6:10 - 7:00 PM, R	MAT 022A
+B02
+48/0	Linear Algebra
+QL SE	Varn, D
+4.0	view
+53993
+53993
+4:10 - 5:00 PM, MWF	MAT 022A
+B02
+48/0	Linear Algebra
+QL SE	Varn, D
+4.0	view
+53993
+53994
+7:10 - 8:00 PM, R	MAT 022A
+C02
+48/0	Linear Algebra
+QL SE	The Staff
+4.0	view
+53994
+53994
+9:00 - 9:50 AM, MWF	MAT 022A
+C02
+48/0	Linear Algebra
+QL SE	The Staff
+4.0	view
+53994
+44564
+10:00 - 10:50 AM, MWF	MAT 022B
+A01
+47/0	Differential Equations
+QL SE	Siebert, O
+4.0	view
+44564
+44564
+5:10 - 6:00 PM, T	MAT 022B
+A01
+47/0	Differential Equations
+QL SE	Siebert, O
+4.0	view
+44564
+44565
+3:10 - 4:00 PM, MWF	MAT 022B
+B01
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+44565
+44565
+4:10 - 5:00 PM, R	MAT 022B
+B01
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+44565
+53995
+10:00 - 10:50 AM, MWF	MAT 022B
+A02
+48/0	Differential Equations
+QL SE	Siebert, O
+4.0	view
+53995
+53995
+6:10 - 7:00 PM, T	MAT 022B
+A02
+48/0	Differential Equations
+QL SE	Siebert, O
+4.0	view
+53995
+53996
+3:10 - 4:00 PM, MWF	MAT 022B
+B02
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53996
+53996
+5:10 - 6:00 PM, R	MAT 022B
+B02
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53996
+53997
+3:10 - 4:00 PM, MWF	MAT 022B
+B03
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53997
+53997
+6:10 - 7:00 PM, R	MAT 022B
+B03
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53997
+53998
+3:10 - 4:00 PM, MWF	MAT 022B
+B04
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53998
+53998
+7:10 - 8:00 PM, R	MAT 022B
+B04
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53998
+53999
+5:10 - 6:00 PM, R	MAT 022B
+B06
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53999
+53999
+3:10 - 4:00 PM, MWF	MAT 022B
+B06
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+53999
+54000
+6:10 - 7:00 PM, R	MAT 022B
+B07
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+54000
+54000
+3:10 - 4:00 PM, MWF	MAT 022B
+B07
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+54000
+54005
+4:10 - 5:00 PM, R	MAT 022B
+B05
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+54005
+54005
+3:10 - 4:00 PM, MWF	MAT 022B
+B05
+50/0	Differential Equations
+QL SE	Challenor, J
+4.0	view
+54005
+44566
+9:00 - 9:50 AM, MWF	MAT 027B
+001
+50/0	Diff Eqns Appl to Bio
+SE	Alameda, A
+4.0	view
+44566
+44566
+2:10 - 4:00 PM, T	MAT 027B
+001
+50/0	Diff Eqns Appl to Bio
+SE	Alameda, A
+4.0	view
+44566
+44567
+3:10 - 4:00 PM, MWF	MAT 067
+A01
+25/0	Modern Linear Algebra
+SE	Shen, W
+4.0	view
+44567
+44567
+4:10 - 5:00 PM, T	MAT 067
+A01
+25/0	Modern Linear Algebra
+SE	Shen, W
+4.0	view
+44567
+44568
+5:10 - 6:00 PM, T	MAT 067
+A02
+25/0	Modern Linear Algebra
+SE	Shen, W
+4.0	view
+44568
+44568
+3:10 - 4:00 PM, MWF	MAT 067
+A02
+25/0	Modern Linear Algebra
+SE	Shen, W
+4.0	view
+44568
+@
+TBA	MAT 099
+-
+0/0	Special Study Undergrad
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+44581
+9:00 - 10:50 AM, F	MAT 107
+A01
+25/0	Probability w/App to Bio
+SE	Goldman, M
+4.0	view
+44581
+44581
+11:00 - 11:50 AM, MWF	MAT 107
+A01
+25/0	Probability w/App to Bio
+SE	Goldman, M
+4.0	view
+44581
+44582
+11:00 - 11:50 AM, MWF	MAT 107
+A02
+25/0	Probability w/App to Bio
+SE	Goldman, M
+4.0	view
+44582
+44582
+12:10 - 2:00 PM, F	MAT 107
+A02
+25/0	Probability w/App to Bio
+SE	Goldman, M
+4.0	view
+44582
+44583
+5:10 - 6:00 PM, R	MAT 108
+B01
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+44583
+44583
+3:10 - 4:00 PM, MWF	MAT 108
+B01
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+44583
+44584
+6:10 - 7:00 PM, R	MAT 108
+B02
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+44584
+44584
+3:10 - 4:00 PM, MWF	MAT 108
+B02
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+44584
+53969
+5:10 - 6:00 PM, T	MAT 108
+A01
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+53969
+53969
+9:00 - 9:50 AM, MWF	MAT 108
+A01
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+53969
+53970
+9:00 - 9:50 AM, MWF	MAT 108
+A02
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+53970
+53970
+6:10 - 7:00 PM, T	MAT 108
+A02
+35/0	Intro Abstract Math
+SE	Schultens, J
+4.0	view
+53970
+53971
+2:10 - 3:00 PM, MWF	MAT 114
+001
+30/0	Convex Geometry
+SE	Lopez Campos, G
+4.0	view
+53971
+53971
+6:10 - 7:00 PM, T	MAT 114
+001
+30/0	Convex Geometry
+SE	Lopez Campos, G
+4.0	view
+53971
+53972
+10:00 - 10:50 AM, MWF	MAT 119B
+001
+50/0	Ordinary Diff Equations
+QL SE	Waldron, A
+4.0	view
+53972
+44588
+3:10 - 4:00 PM, MWF	MAT 127A
+A01
+35/0	Real Analysis
+No GE Credit	Krandel, J
+4.0	view
+44588
+44588
+6:10 - 7:00 PM, T	MAT 127A
+A01
+35/0	Real Analysis
+No GE Credit	Krandel, J
+4.0	view
+44588
+44589
+3:10 - 4:00 PM, MWF	MAT 127A
+A02
+35/0	Real Analysis
+No GE Credit	Krandel, J
+4.0	view
+44589
+44589
+7:10 - 8:00 PM, T	MAT 127A
+A02
+35/0	Real Analysis
+No GE Credit	Krandel, J
+4.0	view
+44589
+44592
+7:10 - 8:00 PM, R	MAT 127B
+B01
+40/0	Real Analysis
+No GE Credit	Yeon, K
+4.0	view
+44592
+44592
+1:10 - 2:00 PM, MWF	MAT 127B
+B01
+40/0	Real Analysis
+No GE Credit	Yeon, K
+4.0	view
+44592
+44593
+1:10 - 2:00 PM, MWF	MAT 127B
+B02
+40/0	Real Analysis
+No GE Credit	Yeon, K
+4.0	view
+44593
+44593
+6:10 - 7:00 PM, R	MAT 127B
+B02
+40/0	Real Analysis
+No GE Credit	Yeon, K
+4.0	view
+44593
+44594
+9:00 - 9:50 AM, MWF	MAT 127C
+A01
+35/0	Real Analysis
+No GE Credit	Siebert, O
+4.0	view
+44594
+44594
+3:10 - 4:00 PM, R	MAT 127C
+A01
+35/0	Real Analysis
+No GE Credit	Siebert, O
+4.0	view
+44594
+44595
+4:10 - 5:00 PM, R	MAT 127C
+A02
+35/0	Real Analysis
+No GE Credit	Siebert, O
+4.0	view
+44595
+44595
+9:00 - 9:50 AM, MWF	MAT 127C
+A02
+35/0	Real Analysis
+No GE Credit	Siebert, O
+4.0	view
+44595
+44596
+12:10 - 1:00 PM, MWF	MAT 128B
+001
+70/0	Numerical Analysis
+SE	Shi, Y
+4.0	view
+44596
+44596
+TBA	MAT 128B
+001
+70/0	Numerical Analysis
+SE	Shi, Y
+4.0	view
+44596
+44597
+11:00 - 11:50 AM, MWF	MAT 128C
+001
+75/0	Numerical Analysis
+SE	De Loera, J
+4.0	view
+44597
+44598
+4:10 - 5:00 PM, MWF	MAT 133
+001
+60/0	Mathematical Finance
+QL SE SL	Koeppe, M
+4.0	view
+44598
+44599
+11:00 - 11:50 AM, MWF	MAT 135A
+A01
+35/0	Probability
+SE	Morris, B
+4.0	view
+44599
+44599
+5:10 - 6:00 PM, T	MAT 135A
+A01
+35/0	Probability
+SE	Morris, B
+4.0	view
+44599
+44600
+6:10 - 7:00 PM, T	MAT 135A
+A02
+35/0	Probability
+SE	Morris, B
+4.0	view
+44600
+44600
+11:00 - 11:50 AM, MWF	MAT 135A
+A02
+35/0	Probability
+SE	Morris, B
+4.0	view
+44600
+44601
+4:10 - 5:00 PM, MWF	MAT 135A
+B01
+35/0	Probability
+SE	Wein, A
+4.0	view
+44601
+44601
+6:10 - 7:00 PM, R	MAT 135A
+B01
+35/0	Probability
+SE	Wein, A
+4.0	view
+44601
+44602
+7:10 - 8:00 PM, R	MAT 135A
+B02
+35/0	Probability
+SE	Wein, A
+4.0	view
+44602
+44602
+4:10 - 5:00 PM, MWF	MAT 135A
+B02
+35/0	Probability
+SE	Wein, A
+4.0	view
+44602
+44603
+5:10 - 6:00 PM, R	MAT 135B
+A01
+35/0	Stochastic Processes
+SE	Fraas, M
+4.0	view
+44603
+44603
+9:00 - 9:50 AM, MWF	MAT 135B
+A01
+35/0	Stochastic Processes
+SE	Fraas, M
+4.0	view
+44603
+44604
+9:00 - 9:50 AM, MWF	MAT 135B
+A02
+35/0	Stochastic Processes
+SE	Fraas, M
+4.0	view
+44604
+44604
+4:10 - 5:00 PM, R	MAT 135B
+A02
+35/0	Stochastic Processes
+SE	Fraas, M
+4.0	view
+44604
+44605
+11:00 - 11:50 AM, MWF	MAT 141
+A01
+35/0	Euclidean Geometry
+SE	Babson, E
+4.0	view
+44605
+44605
+5:10 - 6:00 PM, T	MAT 141
+A01
+35/0	Euclidean Geometry
+SE	Babson, E
+4.0	view
+44605
+44606
+11:00 - 11:50 AM, MWF	MAT 141
+A02
+35/0	Euclidean Geometry
+SE	Babson, E
+4.0	view
+44606
+44606
+6:10 - 7:00 PM, T	MAT 141
+A02
+35/0	Euclidean Geometry
+SE	Babson, E
+4.0	view
+44606
+44607
+12:10 - 1:00 PM, MWF	MAT 145
+A01
+35/0	Combinatorics
+QL SE	Robichaux, C
+4.0	view
+44607
+44607
+5:10 - 6:00 PM, R	MAT 145
+A01
+35/0	Combinatorics
+QL SE	Robichaux, C
+4.0	view
+44607
+44608
+12:10 - 1:00 PM, MWF	MAT 145
+A02
+35/0	Combinatorics
+QL SE	Robichaux, C
+4.0	view
+44608
+44608
+6:10 - 7:00 PM, R	MAT 145
+A02
+35/0	Combinatorics
+QL SE	Robichaux, C
+4.0	view
+44608
+53973
+2:10 - 3:00 PM, MWF	MAT 146
+001
+40/0	Algebraic Combinatorics
+SE	Kuperberg, G
+4.0	view
+53973
+53973
+6:10 - 7:00 PM, T	MAT 146
+001
+40/0	Algebraic Combinatorics
+SE	Kuperberg, G
+4.0	view
+53973
+44609
+7:10 - 8:00 PM, R	MAT 150C
+A01
+25/0	Modern Algebra
+SE	Carlsson, E
+4.0	view
+44609
+44609
+11:00 - 11:50 AM, MWF	MAT 150C
+A01
+25/0	Modern Algebra
+SE	Carlsson, E
+4.0	view
+44609
+44610
+6:10 - 7:00 PM, R	MAT 150C
+A02
+25/0	Modern Algebra
+SE	Carlsson, E
+4.0	view
+44610
+44610
+11:00 - 11:50 AM, MWF	MAT 150C
+A02
+25/0	Modern Algebra
+SE	Carlsson, E
+4.0	view
+44610
+54637
+10:00 - 10:50 AM, T	MAT 168V
+001
+70/0	Optimization
+SE	Koeppe, M
+4.0	view
+54637
+54637
+10:00 - 10:50 AM, MWF	MAT 168V
+001
+70/0	Optimization
+SE	Koeppe, M
+4.0	view
+54637
+44613
+TBA	MAT 170
+001
+70/0	Math for Data Analytics
+SE	Strohmer, T
+4.0	view
+44613
+44613
+1:10 - 2:30 PM, TR	MAT 170
+001
+70/0	Math for Data Analytics
+SE	Strohmer, T
+4.0	view
+44613
+44614
+1:40 - 3:00 PM, TR	MAT 180
+001
+40/0	Special Topics
+SE	Vazirani, M
+3.0	view
+44614
+44616
+12:10 - 1:00 PM, MWF	MAT 185A
+001
+70/0	Complex Variables
+SE	Fannjiang, A
+4.0	view
+44616
+@
+TBA	MAT 192
+-
+0/0	Intern in Applied Math
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	MAT 194
+-
+0/0	Undergraduate Thesis
+SE	The Staff
+3.0	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	MAT 197TC
+-
+0/0	Tutoring Math
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	MAT 199
+-
+0/0	Special Study
+SE	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+44679
+3:10 - 4:30 PM, TR	MAT 201C
+001
+40/0	Analysis
+No GE Credit	Shkoller, S
+4.0	view
+44679
+44679
+1:10 - 2:00 PM, T	MAT 201C
+001
+40/0	Analysis
+No GE Credit	Shkoller, S
+4.0	view
+44679
+53974
+3:10 - 4:00 PM, MWF	MAT 206
+001
+20/0	Measure Theory
+No GE Credit	Xia, Q
+4.0	view
+53974
+44680
+11:00 - 11:50 AM, MWF	MAT 207C
+001
+30/0	Applied Mathematics
+No GE Credit	Gopal, A
+4.0	view
+44680
+44680
+11:00 - 11:50 AM, T	MAT 207C
+001
+30/0	Applied Mathematics
+No GE Credit	Gopal, A
+4.0	view
+44680
+53975
+2:10 - 3:00 PM, MWF	MAT 215C
+001
+20/0	Topology
+No GE Credit	Babson, E
+4.0	view
+53975
+53975
+10:00 - 10:50 AM, T	MAT 215C
+001
+20/0	Topology
+No GE Credit	Babson, E
+4.0	view
+53975
+53976
+9:00 - 9:50 AM, T	MAT 227
+001
+20/0	Mathematical Biology
+No GE Credit	Arsuaga, F
+4.0	view
+53976
+53976
+9:00 - 9:50 AM, MWF	MAT 227
+001
+20/0	Mathematical Biology
+No GE Credit	Arsuaga, F
+4.0	view
+53976
+53977
+12:10 - 1:00 PM, T	MAT 228C
+001
+20/0	Numerical Soln Diff Eqn
+No GE Credit	Kumar, A
+4.0	view
+53977
+53977
+12:10 - 1:00 PM, MWF	MAT 228C
+001
+20/0	Numerical Soln Diff Eqn
+No GE Credit	Kumar, A
+4.0	view
+53977
+44684
+10:00 - 10:50 AM, R	MAT 239
+001
+30/0	Differential Topology
+No GE Credit	Gorskiy, E
+4.0	view
+44684
+44684
+10:00 - 10:50 AM, MWF	MAT 239
+001
+30/0	Differential Topology
+No GE Credit	Gorskiy, E
+4.0	view
+44684
+53978
+3:10 - 4:00 PM, MWF	MAT 240B
+001
+20/0	Differential Geometry
+No GE Credit	Waldron, A
+4.0	view
+53978
+53978
+TBA	MAT 240B
+001
+20/0	Differential Geometry
+No GE Credit	Waldron, A
+4.0	view
+53978
+44686
+11:00 - 11:50 AM, R	MAT 250B
+001
+25/0	Algebra
+No GE Credit	Zhang, M
+4.0	view
+44686
+44686
+11:00 - 11:50 AM, MWF	MAT 250B
+001
+25/0	Algebra
+No GE Credit	Zhang, M
+4.0	view
+44686
+44687
+1:10 - 2:00 PM, MWF	MAT 261
+001
+20/0	Lie Groups Lie Algebras
+No GE Credit	Gorskiy, E
+4.0	view
+44687
+53979
+9:00 - 9:50 AM, MWF	MAT 265
+001
+20/0	Math Quantum Mechanics
+No GE Credit	Romik, D
+4.0	view
+53979
+53979
+TBA	MAT 265
+001
+20/0	Math Quantum Mechanics
+No GE Credit	Romik, D
+4.0	view
+53979
+53980
+4:10 - 5:30 PM, TR	MAT 271
+001
+20/0	Appl/Comp Harmonic Anal
+No GE Credit	Strohmer, T
+4.0	view
+53980
+44690
+11:00 - 11:50 AM, MWF	MAT 280
+001
+20/0	Topics In Math
+No GE Credit	Nachtergaele, B
+3.0	view
+44690
+@
+TBA	MAT 290
+-
+0/0	Seminar
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	MAT 298
+-
+0/0	Group Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	MAT 299
+-
+0/0	Individual Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	MAT 299D
+-
+0/0	Dissert Research
+No GE Credit	Valdovinos, F
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.
+@
+TBA	MAT 399
+-
+0/0	Individual Study
+No GE Credit	The Staff
+V	view
+course
+@ Denotes consent of instructor required. Contact department for CRN.

@@ -1,0 +1,8972 @@
+{
+ "source": "UC Davis Class Search Tool (registrar-apps.ucdavis.edu/courses/search), copied by hand",
+ "times": {
+  "Spring 2027": {
+   "ECS 011": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "W",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "ECS 020": {
+    "A01": [
+     {
+      "days": "M",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "F",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A03": [
+     {
+      "days": "W",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 032A": {
+    "B01": [
+     {
+      "days": "M",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "M",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "M",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B04": [
+     {
+      "days": "M",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B05": [
+     {
+      "days": "M",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B06": [
+     {
+      "days": "M",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B07": [
+     {
+      "days": "M",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "ECS 032B": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "W",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A03": [
+     {
+      "days": "T",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "ECS 036B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 730
+     }
+    ]
+   },
+   "ECS 036C": {
+    "001": [
+     {
+      "days": "W",
+      "end": 900,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "ECS 050": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "ECS 116": {
+    "001": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "ECS 120": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1170,
+      "start": 1090
+     },
+     {
+      "days": "M",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "ECS 122A": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "R",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "ECS 122B": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "M",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "ECS 132": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "M",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "ECS 140A": {
+    "001": [
+     {
+      "days": "W",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "ECS 142": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "ECS 150": {
+    "001": [
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "ECS 152A": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "M",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "M",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ],
+    "A03": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "M",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "ECS 153A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "ECS 154A": {
+    "001": [
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "TR",
+      "end": 1080,
+      "start": 1000
+     }
+    ]
+   },
+   "ECS 154B": {
+    "001": [
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "ECS 163": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1170,
+      "start": 1090
+     },
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 170": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "ECS 171": {
+    "001": [
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "ECS 188": {
+    "001": [
+     {
+      "days": "M",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     }
+    ]
+   },
+   "ECS 193B": {
+    "001": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 222A": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1260,
+      "start": 1180
+     },
+     {
+      "days": "F",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 252": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "ECS 270": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 271": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ]
+   },
+   "ECS 273": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     }
+    ]
+   },
+   "ECS 281": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "ECS 289A": {
+    "001": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 850
+     }
+    ]
+   },
+   "ECS 290": {
+    "001": [
+     {
+      "days": "M",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 012": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "TR",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "TR",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A03": [
+     {
+      "days": "TR",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 017A": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B01": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B04": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 017B": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A05": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B01": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "C01": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "C02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "C03": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "C04": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "C05": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "C06": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 017C": {
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1260,
+      "start": 1210
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "C01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "C02": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "C03": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "C05": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "C06": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "D01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "D02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "E01": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "E02": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "MAT 019A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 840,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "W",
+      "end": 1200,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 019B": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B01": [
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 840,
+      "start": 730
+     }
+    ],
+    "B03": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1090
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 590,
+      "start": 480
+     }
+    ],
+    "B06": [
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 019C": {
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 650,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1030
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "R",
+      "end": 650,
+      "start": 540
+     }
+    ],
+    "B04": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "B05": [
+     {
+      "days": "T",
+      "end": 590,
+      "start": 480
+     },
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "B06": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     }
+    ]
+   },
+   "MAT 021A": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "MAT 021B": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B01": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1260,
+      "start": 1210
+     }
+    ]
+   },
+   "MAT 021C": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1260,
+      "start": 1210
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "C01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "C02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "C03": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "C04": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "C05": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "D01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "D02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "D03": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "D04": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "D05": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "D06": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "D07": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 021D": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "C01": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "C02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "C03": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "C04": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "C05": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 022A": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A03": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A04": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A05": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "C01": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "C02": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "MAT 022B": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B05": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "B06": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "B07": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "MAT 027B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 850
+     }
+    ]
+   },
+   "MAT 067": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "MAT 099": {
+    "-": []
+   },
+   "MAT 107": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 650,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 108": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "MAT 114": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 119B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "MAT 127A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "MAT 127B": {
+    "B01": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 127C": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "MAT 128B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 128C": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 133": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 135A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 135B": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 141": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 145": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 146": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 150C": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 168V": {
+    "001": [
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "MAT 170": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 870,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 180": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "MAT 185A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 192": {
+    "-": []
+   },
+   "MAT 194": {
+    "-": []
+   },
+   "MAT 197TC": {
+    "-": []
+   },
+   "MAT 199": {
+    "-": []
+   },
+   "MAT 201C": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 206": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "MAT 207C": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 215C": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "MAT 227": {
+    "001": [
+     {
+      "days": "T",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "MAT 228C": {
+    "001": [
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 239": {
+    "001": [
+     {
+      "days": "R",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "MAT 240B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "MAT 250B": {
+    "001": [
+     {
+      "days": "R",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 261": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 265": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "MAT 271": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1050,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 280": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 290": {
+    "-": []
+   },
+   "MAT 298": {
+    "-": []
+   },
+   "MAT 299": {
+    "-": []
+   },
+   "MAT 299D": {
+    "-": []
+   },
+   "MAT 399": {
+    "-": []
+   },
+   "NPB 011": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ]
+   },
+   "NPB 091C": {
+    "-": []
+   },
+   "NPB 092": {
+    "-": []
+   },
+   "NPB 098": {
+    "-": []
+   },
+   "NPB 099": {
+    "-": []
+   },
+   "NPB 100": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ],
+    "A03": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ],
+    "A04": [
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ],
+    "A05": [
+     {
+      "days": "F",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ],
+    "A06": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "F",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "NPB 100L": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 770,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 990,
+      "start": 820
+     }
+    ],
+    "A03": [
+     {
+      "days": "R",
+      "end": 1230,
+      "start": 1060
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "NPB 101": {
+    "001": [
+     {
+      "days": "MTWRF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "NPB 101L": {
+    "001": [
+     {
+      "days": "T",
+      "end": 710,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 650,
+      "start": 540
+     }
+    ],
+    "002": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 790
+     }
+    ],
+    "003": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1030
+     }
+    ],
+    "004": [
+     {
+      "days": "W",
+      "end": 710,
+      "start": 540
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 540
+     }
+    ],
+    "005": [
+     {
+      "days": "W",
+      "end": 960,
+      "start": 790
+     },
+     {
+      "days": "F",
+      "end": 900,
+      "start": 790
+     }
+    ],
+    "006": [
+     {
+      "days": "T",
+      "end": 650,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 710,
+      "start": 540
+     }
+    ],
+    "007": [
+     {
+      "days": "T",
+      "end": 900,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 790
+     }
+    ],
+    "008": [
+     {
+      "days": "F",
+      "end": 710,
+      "start": 540
+     },
+     {
+      "days": "W",
+      "end": 650,
+      "start": 540
+     }
+    ],
+    "009": [
+     {
+      "days": "W",
+      "end": 1200,
+      "start": 1030
+     },
+     {
+      "days": "F",
+      "end": 1140,
+      "start": 1030
+     }
+    ],
+    "010": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1030
+     }
+    ]
+   },
+   "NPB 102": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ]
+   },
+   "NPB 110A": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A03": [
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     }
+    ],
+    "A04": [
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "NPB 110B": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 850
+     }
+    ],
+    "A03": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 850
+     }
+    ],
+    "A04": [
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 850
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A05": [
+     {
+      "days": "F",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 850
+     }
+    ]
+   },
+   "NPB 110C": {
+    "A01": [
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A03": [
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A04": [
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A05": [
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A06": [
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A07": [
+     {
+      "days": "F",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A08": [
+     {
+      "days": "F",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MTWR",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "NPB 116": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     }
+    ]
+   },
+   "NPB 121": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "NPB 163": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 930,
+      "start": 850
+     },
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 940
+     }
+    ]
+   },
+   "NPB 173": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 590,
+      "start": 510
+     }
+    ]
+   },
+   "NPB 190C": {
+    "-": [],
+    "001": [
+     {
+      "days": "F",
+      "end": 650,
+      "start": 570
+     }
+    ]
+   },
+   "NPB 192": {
+    "-": []
+   },
+   "NPB 194HA": {
+    "-": []
+   },
+   "NPB 194HB": {
+    "-": []
+   },
+   "NPB 194HC": {
+    "-": []
+   },
+   "NPB 197T": {
+    "-": []
+   },
+   "NPB 198": {
+    "-": []
+   },
+   "NPB 199": {
+    "-": []
+   },
+   "NPB 270": {
+    "001": [
+     {
+      "days": "M",
+      "end": 1020,
+      "start": 910
+     }
+    ]
+   },
+   "NPB 271C": {
+    "001": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 850
+     }
+    ]
+   },
+   "STA 013": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A05": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "F",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B01": [
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B07": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B08": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "STA 032": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "STA 035B": {
+    "001": [
+     {
+      "days": "T",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "STA 035C": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "STA 098": {
+    "-": []
+   },
+   "STA 099": {
+    "-": []
+   },
+   "STA 100": {
+    "A01": [
+     {
+      "days": "W",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "W",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A03": [
+     {
+      "days": "W",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A04": [
+     {
+      "days": "W",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A05": [
+     {
+      "days": "W",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A06": [
+     {
+      "days": "W",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B03": [
+     {
+      "days": "R",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "B06": [
+     {
+      "days": "R",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "STA 101": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "STA 103": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "W",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "STA 104": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     },
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     },
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "STA 106": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "STA 108": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B01": [
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B02": [
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "STA 130B": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "STA 131A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "STA 131B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "STA 131C": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 135": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "STA 137": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 141A": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "STA 141B": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "STA 141C": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 142A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "R",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "STA 142B": {
+    "A01": [
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     }
+    ]
+   },
+   "STA 160": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "STA 192": {
+    "-": []
+   },
+   "STA 194HA": {
+    "-": []
+   },
+   "STA 194HB": {
+    "-": []
+   },
+   "STA 198": {
+    "-": []
+   },
+   "STA 199": {
+    "-": []
+   },
+   "STA 200C": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "STA 208": {
+    "001": [
+     {
+      "days": "W",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     }
+    ]
+   },
+   "STA 224": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "TR",
+      "end": 1020,
+      "start": 1000
+     }
+    ]
+   },
+   "STA 225": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 930,
+      "start": 850
+     },
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 940
+     }
+    ]
+   },
+   "STA 231C": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 820
+     }
+    ]
+   },
+   "STA 232C": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 710,
+      "start": 690
+     },
+     {
+      "days": "MW",
+      "end": 680,
+      "start": 600
+     }
+    ]
+   },
+   "STA 243": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "W",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "STA 250": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 680,
+      "start": 600
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 690
+     }
+    ]
+   },
+   "STA 290": {
+    "001": [
+     {
+      "days": "R",
+      "end": 1050,
+      "start": 970
+     }
+    ]
+   },
+   "STA 298": {
+    "-": []
+   },
+   "STA 299": {
+    "-": []
+   },
+   "STA 299D": {
+    "-": []
+   }
+  },
+  "Winter 2027": {
+   "ECS 012": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A03": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A04": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "ECS 017": {
+    "A01": [
+     {
+      "days": "W",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     },
+     {
+      "days": "W",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "ECS 020": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "TR",
+      "end": 1080,
+      "start": 1000
+     }
+    ],
+    "A02": [
+     {
+      "days": "F",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "TR",
+      "end": 1080,
+      "start": 1000
+     }
+    ]
+   },
+   "ECS 032AV": {
+    "B01": [
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "F",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "F",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "ECS 032B": {
+    "A01": [
+     {
+      "days": "M",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A03": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "M",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "A04": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 530,
+      "start": 480
+     }
+    ]
+   },
+   "ECS 034": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "M",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "ECS 036A": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 540
+     }
+    ]
+   },
+   "ECS 036B": {
+    "001": [
+     {
+      "days": "F",
+      "end": 830,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 092": {
+    "-": []
+   },
+   "ECS 099": {
+    "-": []
+   },
+   "ECS 111": {
+    "001": [
+     {
+      "days": "M",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MW",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "ECS 117": {
+    "001": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "ECS 120": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     },
+     {
+      "days": "T",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ]
+   },
+   "ECS 122A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "M",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "ECS 122B": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "M",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "ECS 124": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "ECS 132": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1260,
+      "start": 1180
+     },
+     {
+      "days": "M",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "ECS 140A": {
+    "001": [
+     {
+      "days": "F",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "ECS 150": {
+    "001": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "ECS 152A": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "F",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A03": [
+     {
+      "days": "F",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "ECS 154A": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 990,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "ECS 154B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "ECS 160": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "W",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "ECS 162": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1170,
+      "start": 1090
+     },
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "ECS 164": {
+    "001": [
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     }
+    ]
+   },
+   "ECS 170": {
+    "001": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "ECS 171": {
+    "001": [
+     {
+      "days": "F",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MW",
+      "end": 1050,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 175": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1080,
+      "start": 1000
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "ECS 189G": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "ECS 193A": {
+    "001": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 201A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "ECS 232": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ]
+   },
+   "ECS 251": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "M",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "ECS 260": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     }
+    ]
+   },
+   "ECS 261": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "ECS 272": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     }
+    ]
+   },
+   "ECS 289G": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "ECS 298": {
+    "033": [
+     {
+      "days": "M",
+      "end": 530,
+      "start": 480
+     }
+    ]
+   },
+   "MAT 012": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A03": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A04": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A05": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "A07": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A08": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 017A": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A03": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A04": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A05": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A06": [
+     {
+      "days": "R",
+      "end": 1260,
+      "start": 1210
+     },
+     {
+      "days": "MWF",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A07": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B01": [
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "B02": [
+     {
+      "days": "W",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "B03": [
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "B04": [
+     {
+      "days": "W",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "B05": [
+     {
+      "days": "W",
+      "end": 1260,
+      "start": 1210
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "B06": [
+     {
+      "days": "W",
+      "end": 1260,
+      "start": 1210
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "C01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "C02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "D01": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "D02": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "MAT 017B": {
+    "0U1": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A05": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "A07": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "C01": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "C02": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "D01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "D02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "D03": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "D04": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "D05": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "D06": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "D07": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "MAT 017C": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A03": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A04": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 019A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1090
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 970
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B03": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B04": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 019B": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B01": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B03": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B04": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B05": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B06": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 019C": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 021A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "MAT 021B": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A05": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1260,
+      "start": 1210
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "C01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "C02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "C03": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "C05": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "C06": [
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "C07": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "D01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "D02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "E01": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "E02": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "E03": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "E04": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "E05": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "E06": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 021C": {
+    "0U1": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A05": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A07": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "MAT 021D": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B03": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B04": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B05": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 022A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A05": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A06": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A07": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B03": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "C01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "C02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 022AL": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1170,
+      "start": 1090
+     }
+    ]
+   },
+   "MAT 022B": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A03": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A04": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A05": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A06": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A07": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "MAT 027A": {
+    "001": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 098": {
+    "-": []
+   },
+   "MAT 099": {
+    "-": []
+   },
+   "MAT 108": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "C01": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "C02": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 111": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "MAT 115B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 119A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 127A": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1260,
+      "start": 1210
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 127B": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B01": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B02": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 127C": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 128A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "MAT 128B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 135A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "MAT 135B": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 145": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "MAT 150A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "MAT 150B": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "R",
+      "end": 1200,
+      "start": 1150
+     }
+    ]
+   },
+   "MAT 167": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "MAT 168": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1150
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "MAT 180": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 185A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "MAT 192": {
+    "-": []
+   },
+   "MAT 194": {
+    "-": []
+   },
+   "MAT 197TC": {
+    "-": []
+   },
+   "MAT 198": {
+    "-": []
+   },
+   "MAT 199": {
+    "-": []
+   },
+   "MAT 201B": {
+    "001": [
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "MAT 202": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "MAT 205A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "MAT 207B": {
+    "001": [
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 215B": {
+    "001": [
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 228B": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "MAT 235B": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     }
+    ]
+   },
+   "MAT 240A": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "MAT 250A": {
+    "001": [
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "MAT 267": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "MAT 280": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "MAT 290": {
+    "-": []
+   },
+   "MAT 298": {
+    "-": []
+   },
+   "MAT 299": {
+    "-": []
+   },
+   "MAT 299D": {
+    "-": []
+   },
+   "MAT 399": {
+    "-": []
+   },
+   "NPB 010": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "NPB 012": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 1170,
+      "start": 1090
+     }
+    ]
+   },
+   "NPB 014": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "NPB 091C": {
+    "-": []
+   },
+   "NPB 092": {
+    "-": []
+   },
+   "NPB 098": {
+    "-": []
+   },
+   "NPB 099": {
+    "-": []
+   },
+   "NPB 100": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A03": [
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ],
+    "A04": [
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ]
+   },
+   "NPB 101": {
+    "001": [
+     {
+      "days": "MTWRF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "NPB 101L": {
+    "001": [
+     {
+      "days": "W",
+      "end": 710,
+      "start": 540
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 540
+     }
+    ],
+    "002": [
+     {
+      "days": "F",
+      "end": 900,
+      "start": 790
+     },
+     {
+      "days": "W",
+      "end": 960,
+      "start": 790
+     }
+    ],
+    "003": [
+     {
+      "days": "R",
+      "end": 650,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 710,
+      "start": 540
+     }
+    ],
+    "004": [
+     {
+      "days": "R",
+      "end": 900,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 790
+     }
+    ],
+    "005": [
+     {
+      "days": "R",
+      "end": 710,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 650,
+      "start": 540
+     }
+    ],
+    "006": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 900,
+      "start": 790
+     }
+    ],
+    "007": [
+     {
+      "days": "T",
+      "end": 1200,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1030
+     }
+    ],
+    "008": [
+     {
+      "days": "W",
+      "end": 650,
+      "start": 540
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 540
+     }
+    ]
+   },
+   "NPB 107": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "NPB 110A": {
+    "A01": [
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MTWR",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "MTWR",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A03": [
+     {
+      "days": "MTWR",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A05": [
+     {
+      "days": "MTWR",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     }
+    ]
+   },
+   "NPB 110B": {
+    "A01": [
+     {
+      "days": "MTWR",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A02": [
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MTWR",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A03": [
+     {
+      "days": "F",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MTWR",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A04": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MTWR",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A07": [
+     {
+      "days": "F",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MTWR",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "NPB 110C": {
+    "A01": [
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A02": [
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A03": [
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A04": [
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     }
+    ],
+    "A05": [
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     }
+    ],
+    "A06": [
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "NPB 143": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     }
+    ]
+   },
+   "NPB 152": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     }
+    ]
+   },
+   "NPB 154": {
+    "001": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "NPB 168": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 850
+     }
+    ]
+   },
+   "NPB 190C": {
+    "-": [],
+    "001": [
+     {
+      "days": "F",
+      "end": 650,
+      "start": 570
+     }
+    ]
+   },
+   "NPB 192": {
+    "-": []
+   },
+   "NPB 194HA": {
+    "-": []
+   },
+   "NPB 194HB": {
+    "-": []
+   },
+   "NPB 194HC": {
+    "-": []
+   },
+   "NPB 197T": {
+    "-": []
+   },
+   "NPB 198": {
+    "-": []
+   },
+   "NPB 199": {
+    "-": []
+   },
+   "NPB 222": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 680,
+      "start": 600
+     },
+     {
+      "days": "W",
+      "end": 750,
+      "start": 660
+     },
+     {
+      "days": "W",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "NPB 271B": {
+    "001": [
+     {
+      "days": "M",
+      "end": 840,
+      "start": 730
+     }
+    ],
+    "003": [
+     {
+      "days": "MW",
+      "end": 840,
+      "start": 730
+     }
+    ]
+   },
+   "STA 013": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A05": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A07": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 1140,
+      "start": 1090
+     }
+    ],
+    "A08": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B01": [
+     {
+      "days": "F",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B02": [
+     {
+      "days": "F",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "F",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "F",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B05": [
+     {
+      "days": "F",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B06": [
+     {
+      "days": "F",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B07": [
+     {
+      "days": "F",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B08": [
+     {
+      "days": "F",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     }
+    ]
+   },
+   "STA 032": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "STA 035A": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 590,
+      "start": 540
+     }
+    ]
+   },
+   "STA 035B": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "STA 098": {
+    "-": []
+   },
+   "STA 100": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "A04": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A05": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "A06": [
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     },
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "A07": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "B03": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 710,
+      "start": 660
+     }
+    ],
+    "B04": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B05": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B06": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B07": [
+     {
+      "days": "MWF",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 103": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A03": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "T",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B03": [
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "STA 104": {
+    "A01": [
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "STA 106": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "R",
+      "end": 840,
+      "start": 790
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "STA 108": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 710,
+      "start": 660
+     },
+     {
+      "days": "T",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "B01": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     }
+    ],
+    "B02": [
+     {
+      "days": "MWF",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 130A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "T",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 130B": {
+    "A01": [
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "B01": [
+     {
+      "days": "R",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "B02": [
+     {
+      "days": "R",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 131A": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "STA 131B": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "R",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "STA 135": {
+    "A01": [
+     {
+      "days": "W",
+      "end": 960,
+      "start": 910
+     },
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 810,
+      "start": 730
+     },
+     {
+      "days": "W",
+      "end": 1020,
+      "start": 970
+     }
+    ]
+   },
+   "STA 137": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "STA 138": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     },
+     {
+      "days": "T",
+      "end": 530,
+      "start": 480
+     }
+    ],
+    "A02": [
+     {
+      "days": "T",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "MWF",
+      "end": 840,
+      "start": 790
+     }
+    ]
+   },
+   "STA 141A": {
+    "A01": [
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "R",
+      "end": 590,
+      "start": 540
+     }
+    ],
+    "A02": [
+     {
+      "days": "R",
+      "end": 650,
+      "start": 600
+     },
+     {
+      "days": "MWF",
+      "end": 900,
+      "start": 850
+     }
+    ]
+   },
+   "STA 141B": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "M",
+      "end": 1020,
+      "start": 970
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 900,
+      "start": 820
+     },
+     {
+      "days": "M",
+      "end": 1080,
+      "start": 1030
+     }
+    ]
+   },
+   "STA 141C": {
+    "A01": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1080,
+      "start": 1030
+     }
+    ],
+    "A02": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     },
+     {
+      "days": "R",
+      "end": 1140,
+      "start": 1090
+     }
+    ]
+   },
+   "STA 142A": {
+    "A01": [
+     {
+      "days": "W",
+      "end": 1080,
+      "start": 1030
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ],
+    "A02": [
+     {
+      "days": "W",
+      "end": 1140,
+      "start": 1090
+     },
+     {
+      "days": "MWF",
+      "end": 650,
+      "start": 600
+     }
+    ]
+   },
+   "STA 145": {
+    "A01": [
+     {
+      "days": "R",
+      "end": 900,
+      "start": 850
+     },
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     }
+    ],
+    "A02": [
+     {
+      "days": "MWF",
+      "end": 780,
+      "start": 730
+     },
+     {
+      "days": "R",
+      "end": 960,
+      "start": 910
+     }
+    ]
+   },
+   "STA 160": {
+    "001": [
+     {
+      "days": "W",
+      "end": 590,
+      "start": 540
+     },
+     {
+      "days": "TR",
+      "end": 710,
+      "start": 630
+     }
+    ]
+   },
+   "STA 192": {
+    "-": []
+   },
+   "STA 194HA": {
+    "-": []
+   },
+   "STA 194HB": {
+    "-": []
+   },
+   "STA 198": {
+    "-": []
+   },
+   "STA 199": {
+    "-": []
+   },
+   "STA 200B": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 940
+     },
+     {
+      "days": "MW",
+      "end": 930,
+      "start": 850
+     }
+    ]
+   },
+   "STA 207": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 680,
+      "start": 600
+     },
+     {
+      "days": "MW",
+      "end": 710,
+      "start": 690
+     }
+    ]
+   },
+   "STA 220": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 1050,
+      "start": 970
+     },
+     {
+      "days": "TR",
+      "end": 1080,
+      "start": 1060
+     }
+    ]
+   },
+   "STA 223": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 770,
+      "start": 750
+     },
+     {
+      "days": "TR",
+      "end": 740,
+      "start": 660
+     }
+    ]
+   },
+   "STA 231B": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 680,
+      "start": 600
+     },
+     {
+      "days": "MW",
+      "end": 710,
+      "start": 690
+     }
+    ]
+   },
+   "STA 232B": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 960,
+      "start": 940
+     },
+     {
+      "days": "MW",
+      "end": 930,
+      "start": 850
+     }
+    ]
+   },
+   "STA 235B": {
+    "001": [
+     {
+      "days": "TR",
+      "end": 620,
+      "start": 540
+     }
+    ]
+   },
+   "STA 250": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 1080,
+      "start": 1060
+     },
+     {
+      "days": "MW",
+      "end": 1050,
+      "start": 970
+     }
+    ]
+   },
+   "STA 260": {
+    "001": [
+     {
+      "days": "MW",
+      "end": 810,
+      "start": 730
+     }
+    ]
+   },
+   "STA 290": {
+    "001": [
+     {
+      "days": "R",
+      "end": 1050,
+      "start": 970
+     }
+    ]
+   },
+   "STA 298": {
+    "-": []
+   },
+   "STA 299": {
+    "-": []
+   },
+   "STA 299D": {
+    "-": []
+   }
+  }
+ }
+}
