@@ -154,17 +154,35 @@ def find_clashes(plan, times):
     return {"clashes": clashes, "unchecked": unchecked}
 
 
+def _compact(sections, limit=12):
+    """One course's times in a short form: the meetings every section shares, then the section choices.
+    For example "MWF 11:00 AM-11:50 AM, plus one of: F 12:10 PM-1:00 PM | F 1:10 PM-2:00 PM"."""
+    options = _options(sections)
+    if not options:
+        return ""
+    shared = [m for m in options[0] if all(m in o for o in options)]
+    rest = [describe([m for m in o if m not in shared]) for o in options]
+    rest = [r for r in dict.fromkeys(rest) if r != "time TBA"]
+    text = describe(shared) if shared else ""
+    if rest:
+        more = f" | ...{len(rest) - limit} more" if len(rest) > limit else ""
+        choice = "one of: " + " | ".join(rest[:limit]) + more
+        text = f"{text}, plus {choice}" if text else choice
+    return text
+
+
 def render_times(codes, terms, times):
-    """Meeting times of these courses in these quarters, one line per section, for the plan prompt."""
+    """Meeting times of these courses in these quarters, one short line per course, for the plan prompt."""
     lines = []
     for term in terms:
         for code in dict.fromkeys(codes):
-            for section, meetings in sorted(times.get(term, {}).get(code, {}).items()):
-                if meetings:
-                    lines.append(f"{code}, {term}, section {section}: {describe(meetings)}")
+            text = _compact(times.get(term, {}).get(code, {}))
+            if text:
+                lines.append(f"{code}, {term}: {text}")
     if not lines:
         return ""
-    return "Class meeting times (from the UC Davis Class Search Tool):\n" + "\n".join(lines)
+    return ("Class meeting times (from the UC Davis Class Search Tool). Where a course says \"plus one of\","
+            " the student picks one section:\n" + "\n".join(lines))
 
 
 if __name__ == "__main__":
