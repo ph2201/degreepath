@@ -298,7 +298,7 @@ if chosen:
     st.caption(f"Including {', '.join(chosen)}.")
 if st.button("Make my plan", type="primary", disabled=not terms or not plan_terms, width="stretch"):
     key = P.API_KEYS[P.MODELS[model][0]]
-    if not os.environ.get(key):
+    if not os.environ.get(key) and not os.environ.get(P.API_KEYS[P.MODELS[P.FALLBACK][0]]):
         st.error(f"{key} isn't set. Add it to .env, or to the app's secrets when deployed.")
         st.stop()
     extra = render_ranked(ranked)
@@ -309,11 +309,11 @@ if st.button("Make my plan", type="primary", disabled=not terms or not plan_term
     prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), extra.strip())
     with st.spinner(f"Asking {MODELS[model]}. This takes about a minute, sometimes two."):
         try:
-            reply, usage = P.ask(model, P.system_prompt(chk.data), [prompt])
-        except (RuntimeError, OSError) as e:
+            reply, usage, used = P.ask_with_fallback(model, P.system_prompt(chk.data), [prompt])
+        except (RuntimeError, OSError, KeyError) as e:
             st.error(f"The model call failed: {e}")
             st.stop()
-    st.session_state.result = {"major": major, "model": model, "hist": hist, "terms": plan_terms,
+    st.session_state.result = {"major": major, "model": used, "hist": hist, "terms": plan_terms,
                                "reply": reply, "usage": usage}
 
 if (r := st.session_state.get("result")) and r["major"] == major:
