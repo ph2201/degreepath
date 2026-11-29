@@ -234,5 +234,25 @@ def ask(model, system, turns):
             print("    truncated, retrying", flush=True)
 
 
+FALLBACK = "gemini-3-flash"
+
+
+def ask_with_fallback(model, system, turns, fallback=FALLBACK):
+    """Like ask(), but if the model fails (an outage, a bad or empty API key, or a reply cut off three times),
+    asks the fallback model once with the same prompt. Returns (text, usage, the model that answered)."""
+    try:
+        text, usage = ask(model, system, turns)
+        return text, usage, model
+    except (RuntimeError, OSError, KeyError) as first:
+        if not fallback or fallback == model or not os.environ.get(API_KEYS[MODELS[fallback][0]]):
+            raise
+        print(f"    {model} failed ({first}); trying {fallback}", flush=True)
+        try:
+            text, usage = ask(fallback, system, turns)
+        except (RuntimeError, OSError, KeyError) as second:
+            raise RuntimeError(f"{model} failed ({first}), and so did {fallback} ({second})") from None
+        return text, usage, fallback
+
+
 def cost(model, usage):
     return sum(usage[k] * rate for k, rate in MODELS[model][2].items()) / 1e6
