@@ -4,6 +4,8 @@ UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis 
 
 ## Web app
 
+**Live app:** https://degreepath.streamlit.app/ — password: `<set-in-streamlit-secrets>`
+
 [app.py](app.py) is the DegreePath app. Pick a major (CS, NPB, or Data Science) and track, enter your courses one quarter per line or load an anonymous example student, and ask for a plan for the next quarters. Before you ask, it shows which major requirements you've met; afterwards, the checker lists rule problems and offering warnings next to the plan. The app and the model comparison below use the same prompt and model calls, both from [planner.py](planner.py). The app uses Claude Haiku 5.5 by default (about a minute and 1 cent per plan), or Gemini 3 Flash on the free tier.
 
 ```
@@ -13,7 +15,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 It needs `ANTHROPIC_API_KEY` (or `GEMINI_API_KEY`) in `.env`. `--server.address localhost` keeps the app off the local network, so nobody else can spend the key.
 
-The deployed copy runs on Streamlit Community Cloud from this repo. Its keys live in the app's Secrets settings (the same names as in `.env`, written as TOML), never in the repo. Set `APP_PASSWORD` in Secrets to require a shared password before the app loads.
+The deployed copy runs on Streamlit Community Cloud from this repo. Its API keys and `APP_PASSWORD` live in the app's Secrets settings (the same names as in `.env`, written as TOML); never commit API keys to the repo.
 
 ## Dataset
 
