@@ -28,6 +28,10 @@ class Truncated(RuntimeError):
     pass
 
 
+class Cancelled(RuntimeError):
+    pass
+
+
 def load_env():
     path = os.path.join(ROOT, ".env")
     if os.path.exists(path):
@@ -256,3 +260,166 @@ def ask_with_fallback(model, system, turns, fallback=FALLBACK):
 
 def cost(model, usage):
     return sum(usage[k] * rate for k, rate in MODELS[model][2].items()) / 1e6
+
+
+def _sleep_cancelable(seconds, cancel_check):
+    end = time.time() + seconds
+    while time.time() < end:
+        if cancel_check and cancel_check():
+            raise Cancelled("Cancelled by user")
+        time.sleep(min(0.25, max(0.0, end - time.time())))
+
+
+def _open_stream(url, headers, body, retries=3, cancel_check=None):
+    data = json.dumps(body).encode()
+    for attempt in range(retries):
+        if cancel_check and cancel_check():
+            raise Cancelled("Cancelled by user")
+        req = urllib.request.Request(url, data=data, headers={"content-type": "application/json", **headers})
+        try:
+            return urllib.request.urlopen(req, timeout=600)
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")[:300]
+            if e.code not in (429, 500, 503, 504, 529) or attempt == retries - 1:
+                raise RuntimeError(f"HTTP {e.code}: {detail}") from None
+            _sleep_cancelable(30 if e.code == 429 else 10 * (attempt + 1), cancel_check)
+        except OSError:
+            if attempt == retries - 1:
+                raise
+            _sleep_cancelable(10, cancel_check)
+
+
+def _iter_sse(resp, cancel_check=None):
+    for raw in resp:
+        if cancel_check and cancel_check():
+            raise Cancelled("Cancelled by user")
+        line = raw.decode("utf-8", errors="replace").strip()
+        if not line.startswith("data:"):
+            continue
+        payload = line[5:].strip()
+        if not payload or payload == "[DONE]":
+            continue
+        try:
+            yield json.loads(payload)
+        except json.JSONDecodeError:
+            continue
+
+
+def stream_call(model, system, turns, on_event=None, cancel_check=None):
+    """Streaming counterpart of `call()`. Emits ("phase"|"thinking"|"text", payload) via `on_event`."""
+    provider, model_id, _ = MODELS[model]
+    key = os.environ[API_KEYS[provider]]
+    start = time.time()
+    emit = on_event or (lambda _k, _v: None)
+    chunks = []
+    if provider == "gemini":
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user" if i % 2 == 0 else "model", "parts": [{"text": t}]} for i, t in enumerate(turns)],
+            "generationConfig": {"maxOutputTokens": MAX_OUTPUT, "thinkingConfig": {"thinkingLevel": "high"}},
+        }
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:streamGenerateContent?alt=sse"
+        usage = {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}
+        stop, feedback = None, None
+        with _open_stream(url, {"x-goog-api-key": key}, body, cancel_check=cancel_check) as resp:
+            for ev in _iter_sse(resp, cancel_check):
+                if ev.get("promptFeedback"):
+                    feedback = ev["promptFeedback"]
+                if ev.get("candidates"):
+                    cand = ev["candidates"][0]
+                    for part in (cand.get("content") or {}).get("parts", []):
+                        txt = part.get("text", "")
+                        if not txt:
+                            continue
+                        if part.get("thought"):
+                            emit("thinking", txt)
+                        else:
+                            chunks.append(txt)
+                            emit("text", txt)
+                    if cand.get("finishReason"):
+                        stop = cand["finishReason"]
+                if u := ev.get("usageMetadata"):
+                    cached = u.get("cachedContentTokenCount", 0)
+                    usage = {"input": u.get("promptTokenCount", 0) - cached, "cache_write": 0, "cache_read": cached,
+                             "output": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
+        if not chunks and stop is None:
+            raise RuntimeError(f"Gemini returned no candidates; promptFeedback={feedback}")
+    else:
+        body = {
+            "model": model_id, "max_tokens": MAX_OUTPUT, "stream": True,
+            "thinking": {"type": "adaptive"}, "output_config": {"effort": "high"},
+            "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+            "messages": [{"role": "user" if i % 2 == 0 else "assistant", "content": t} for i, t in enumerate(turns)],
+        }
+        headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
+        usage = {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}
+        stop = None
+        with _open_stream("https://api.anthropic.com/v1/messages", headers, body, cancel_check=cancel_check) as resp:
+            for ev in _iter_sse(resp, cancel_check):
+                kind = ev.get("type")
+                if kind == "error":
+                    err = ev.get("error") or {}
+                    raise RuntimeError(f"Anthropic stream error: {err.get('message') or ev}")
+                elif kind == "message_start":
+                    u = (ev.get("message") or {}).get("usage") or {}
+                    usage["input"] = u.get("input_tokens") or 0
+                    usage["cache_write"] = u.get("cache_creation_input_tokens") or 0
+                    usage["cache_read"] = u.get("cache_read_input_tokens") or 0
+                    usage["output"] = u.get("output_tokens") or 0
+                elif kind == "content_block_start":
+                    btype = (ev.get("content_block") or {}).get("type")
+                    if btype == "thinking":
+                        emit("phase", "thinking")
+                    elif btype == "text":
+                        emit("phase", "writing")
+                elif kind == "content_block_delta":
+                    delta = ev.get("delta") or {}
+                    dtype = delta.get("type")
+                    if dtype == "thinking_delta":
+                        emit("thinking", delta.get("thinking", ""))
+                    elif dtype == "text_delta":
+                        txt = delta.get("text", "")
+                        if txt:
+                            chunks.append(txt)
+                            emit("text", txt)
+                elif kind == "message_delta":
+                    delta = ev.get("delta") or {}
+                    if delta.get("stop_reason"):
+                        stop = delta["stop_reason"]
+                    u = ev.get("usage") or {}
+                    if u.get("output_tokens") is not None:
+                        usage["output"] = u["output_tokens"]
+    usage["seconds"] = round(time.time() - start, 1)
+    usage["stop"] = stop
+    if stop in ("max_tokens", "MAX_TOKENS"):
+        raise Truncated(stop)
+    return "".join(chunks), usage
+
+
+def stream_ask(model, system, turns, on_event=None, cancel_check=None):
+    for attempt in range(3):
+        try:
+            return stream_call(model, system, turns, on_event=on_event, cancel_check=cancel_check)
+        except Truncated:
+            if attempt == 2:
+                raise
+
+
+def stream_ask_with_fallback(model, system, turns, on_event=None, cancel_check=None, fallback=FALLBACK):
+    try:
+        text, usage = stream_ask(model, system, turns, on_event=on_event, cancel_check=cancel_check)
+        return text, usage, model
+    except Cancelled:
+        raise
+    except (RuntimeError, OSError, KeyError) as first:
+        if not fallback or fallback == model or not os.environ.get(API_KEYS[MODELS[fallback][0]]):
+            raise
+        if on_event:
+            on_event("fallback", fallback)
+        try:
+            text, usage = stream_ask(fallback, system, turns, on_event=on_event, cancel_check=cancel_check)
+        except Cancelled:
+            raise
+        except (RuntimeError, OSError, KeyError) as second:
+            raise RuntimeError(f"{model} failed ({first}), and so did {fallback} ({second})") from None
+        return text, usage, fallback

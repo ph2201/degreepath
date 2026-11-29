@@ -2,50 +2,585 @@ import hmac
 import math
 import os
 import re
+import threading
+import time
+from datetime import date
+from html import escape
 
 import streamlit as st
 
 import planner as P
-from checker import history_courses, norm
+from checker import FULL_TIME, PASS_ONE, PASS_TWO, history_courses, norm, prereq_met
 from ml.offering import OfferingModel, summarise
-from ml.ranker import Ranker, recommend, render_ranked
+from ml.ranker import Ranker, fits, is_pick, recommend, render_ranked
 from oasis import parse_oasis
 
-MAJORS = {"cs": "Computer Science B.S.", "npb": "Neurobiology, Physiology, and Behavior B.S.",
-          "ds": "Data Science B.S. or Statistics B.S. (Statistical Data Science track)"}
-MODELS = {"haiku-5.5": "Claude Haiku 5.5", "gemini-3-flash": "Gemini 3 Flash (free tier: 20 plans a day)"}
+MAJORS = {
+    "cs": "Computer Science B.S.",
+    "npb": "Neurobiology, Physiology, and Behavior B.S.",
+    "ds": "Data Science B.S. or Statistics B.S. (Statistical Data Science track)",
+}
+MODELS = {
+    "haiku-5.5": "Claude Haiku 5.5",
+    "gemini-3-flash": "Gemini 3 Flash (free tier: 20 plans/day)",
+}
 ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
 TERM_RE = re.compile(r"(Winter|Spring|Summer|Fall)\b.*?(\d{4})")
+REF_RE = re.compile(r"\[((?:REQ|POL)-\d+(?:\s*,\s*(?:REQ|POL)-\d+)*)\]")
 EXAMPLE = """AP/IB/transfer credit: MAT 021A, MAT 021B
 Fall 2025: ECS 036A, MAT 021C, UWP 001
 Winter 2026: ECS 036B, ECS 020, MAT 022A
 Fall 2026 (in progress): ECS 036C, STA 032"""
-OFFERING_COLOR = {"Scheduled": "green", "High": "green", "Medium": "orange", "Low": "red", "Not scheduled": "red",
-                  "No data": "gray"}
-CARDS = 8
-WORKLOAD = {"Lighter": (2, 2), "Normal": (3, 1), "Heavier": (4, 0)}  # (major courses, GE courses) per quarter
-STYLE = """<style>
-h1, h2, h3 { letter-spacing: -0.02em; }
-h1 { line-height: 1.05; }
-.eyebrow {
-  margin: 1.5rem 0 -0.75rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
-  text-transform: uppercase; color: #6e6e73;
+SORT_MODES = {
+    "Readiness first": 0.15,
+    "Balanced": 0.5,
+    "Interests first": 0.85,
 }
+DEFAULT_CARDS = 4
+WORKLOAD = {"Lighter": (2, 2), "Normal": (3, 1), "Heavier": (4, 0)}
+WORKLOAD_LABELS = {
+    "Lighter": "Lighter (2 major + 2 GE)",
+    "Normal": "Normal (3 major + 1 GE)",
+    "Heavier": "Heavier (4 major)",
+}
+BADGE_TONE = {
+    "Scheduled": "green",
+    "High": "green",
+    "Medium": "amber",
+    "Low": "red",
+    "Not scheduled": "red",
+    "No data": "gray",
+}
+
+STYLE = """<style>
+:root {
+  --dp-ink: #1d1d1f;
+  --dp-muted: #59595e;
+  --dp-accent: #0066cc;
+  --dp-accent-dark: #0051a8;
+  --dp-border: #d2d2d7;
+  --dp-surface: #f5f5f7;
+  --dp-bg: #ffffff;
+  --dp-green: #17692c;
+  --dp-green-bg: #eef9f1;
+  --dp-green-border: #b4e2c1;
+  --dp-amber: #9a3d00;
+  --dp-amber-bg: #fff6e8;
+  --dp-amber-border: #f0cb98;
+  --dp-red: #b8141a;
+  --dp-red-bg: #fff2f2;
+  --dp-red-border: #f4b7ba;
+  --dp-gray: #515156;
+  --dp-gray-bg: #ededf0;
+  --dp-gray-border: #d4d4d9;
+}
+
+::selection { background: rgba(0, 102, 204, 0.18); color: var(--dp-ink); }
+input, textarea { caret-color: var(--dp-accent); }
+a { text-underline-offset: 0.18em; }
+html, body { scrollbar-color: var(--dp-border) transparent; }
+
+h1 { letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+h2 {
+  letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance;
+  margin-top: 1.75rem !important; margin-bottom: 0.4rem !important;
+}
+h3 { letter-spacing: -0.015em; line-height: 1.25; text-wrap: balance; }
+
+[data-testid="stCaptionContainer"] {
+  opacity: 1 !important;
+  color: var(--dp-muted) !important;
+  text-wrap: pretty;
+}
+[data-testid="stCaptionContainer"] p,
+[data-testid="stMarkdownContainer"] p {
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+[data-testid="stCaptionContainer"] p {
+  color: var(--dp-muted) !important;
+}
+[data-testid="stProgress"] p {
+  color: var(--dp-ink) !important;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+
 header[data-testid="stHeader"] {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
-.stButton button { transition: transform 100ms ease-out; }
-.stButton button:active { transform: scale(0.97); }
+
+/* Focus rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--dp-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Phone-first touch targets & accessible pill/segmented active contrast */
+[data-baseweb="tab"] {
+  min-height: 44px !important;
+  padding-inline: 0.85rem !important;
+}
+.stButton button,
+.stDownloadButton button {
+  min-height: 44px !important;
+  transition: transform 100ms ease-out;
+}
+.stButton button:active,
+.stDownloadButton button:active {
+  transform: scale(0.98);
+}
+
+button[data-variant="pills"],
+button[data-variant="segmented_control"] {
+  min-height: 44px !important;
+  padding: 0.45rem 0.9rem !important;
+}
+button[data-variant="pills"][aria-pressed="true"]:not(:disabled),
+button[data-variant="pills"][data-selected="true"]:not(:disabled),
+button[data-variant="segmented_control"][aria-checked="true"]:not(:disabled),
+button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) {
+  background-color: var(--dp-accent) !important;
+  border-color: var(--dp-accent) !important;
+  color: #ffffff !important;
+}
+button[data-variant="pills"][aria-pressed="true"]:not(:disabled) *,
+button[data-variant="pills"][data-selected="true"]:not(:disabled) *,
+button[data-variant="segmented_control"][aria-checked="true"]:not(:disabled) *,
+button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) * {
+  color: #ffffff !important;
+}
+
+/* Full-row 44px tap target for toggles */
+[data-testid="stCheckbox"] label {
+  min-height: 44px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+/* Multiselect chip remove icons, dropdown button & help tooltips >= 24px (WCAG 2.5.8) */
+[data-tag] button {
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 4px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+[data-testid="stMultiSelect"] button[aria-label="Open"] {
+  min-width: 32px !important;
+  min-height: 32px !important;
+}
+[data-testid="stTooltipIcon"] button,
+[data-testid="stTooltipHoverTarget"] button {
+  min-width: 28px !important;
+  min-height: 28px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Badges & legends */
+.dp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dp-badge--green { color: var(--dp-green); background: var(--dp-green-bg); border-color: var(--dp-green-border); }
+.dp-badge--amber { color: var(--dp-amber); background: var(--dp-amber-bg); border-color: var(--dp-amber-border); }
+.dp-badge--red   { color: var(--dp-red);   background: var(--dp-red-bg);   border-color: var(--dp-red-border); }
+.dp-badge--gray  { color: var(--dp-gray);  background: var(--dp-gray-bg);  border-color: var(--dp-gray-border); }
+
+.dp-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0.25rem;
+}
+.dp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  font-size: 0.82rem;
+  color: var(--dp-muted);
+  margin: 0.25rem 0 0.75rem;
+  text-wrap: pretty;
+}
+
+/* Elective card typography */
+.dp-elective-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.dp-elective-code {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--dp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.dp-elective-units {
+  font-size: 0.82rem;
+  color: var(--dp-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dp-elective-title {
+  font-size: 0.95rem;
+  color: var(--dp-ink);
+  margin: 0.15rem 0 0.3rem;
+  line-height: 1.3;
+}
+.dp-elective-req {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--dp-accent-dark);
+  margin: 0 0 0.25rem;
+}
+.dp-elective-why {
+  font-size: 0.84rem;
+  color: var(--dp-muted);
+  margin: 0 0 0.35rem;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+/* Stacked phone-first requirements list (hairline rows, never nested cards) */
+.dp-req-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.dp-req-row {
+  padding: 0.7rem 0.1rem;
+  border-bottom: 1px solid var(--dp-surface);
+}
+.dp-req-row:last-child { border-bottom: none; padding-bottom: 0.2rem; }
+.dp-req-row:first-child { padding-top: 0.2rem; }
+.dp-req-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.dp-req-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--dp-ink);
+  line-height: 1.3;
+}
+.dp-req-detail {
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  color: var(--dp-muted);
+  line-height: 1.4;
+  max-width: 66ch;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature rule-check verdict panel */
+.dp-verdict {
+  border-radius: 0.85rem;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--dp-border);
+  margin: 0.75rem 0 1rem;
+}
+.dp-verdict--pass { background: var(--dp-green-bg); border-color: var(--dp-green-border); }
+.dp-verdict--fail { background: var(--dp-red-bg);   border-color: var(--dp-red-border); }
+.dp-verdict-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+.dp-verdict-head::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.dp-verdict--pass .dp-verdict-head { color: var(--dp-green); }
+.dp-verdict--pass .dp-verdict-head::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+.dp-verdict--fail .dp-verdict-head { color: var(--dp-red); }
+.dp-verdict--fail .dp-verdict-head::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E");
+}
+.dp-verdict-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+.dp-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.dp-check-pill::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.dp-check-pill--ok   { color: var(--dp-green); background: rgba(23, 105, 44, 0.09); }
+.dp-check-pill--ok::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+}
+.dp-check-pill--bad  { color: var(--dp-red);   background: rgba(184, 20, 26, 0.11); }
+.dp-check-pill--bad::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+}
+.dp-verdict-sub {
+  margin-top: 0.65rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+.dp-verdict--pass .dp-verdict-sub { color: var(--dp-green); }
+.dp-verdict--fail .dp-verdict-sub { color: var(--dp-red); }
+.dp-verdict-list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--dp-ink);
+}
+
+.dp-warn-box {
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--dp-amber-border);
+  background: var(--dp-amber-bg);
+  color: var(--dp-amber);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0 0 1rem;
+}
+.dp-warn-box strong { color: var(--dp-amber); }
+.dp-warn-box ul { margin: 0.4rem 0 0; padding-left: 1.15rem; color: var(--dp-ink); }
+
+/* Quarter plan cards (hairline-divided rows inside each quarter card — no nested cards) */
+.dp-quarters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0.85rem;
+  margin: 0.5rem 0 1rem;
+}
+.dp-qcard {
+  border: 1px solid var(--dp-border);
+  border-radius: 0.85rem;
+  background: var(--dp-bg);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+}
+.dp-qcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--dp-border);
+}
+.dp-qcard-head h3 {
+  margin: 0 !important;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--dp-ink);
+}
+.dp-qcard-units {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--dp-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dp-qcard-cap {
+  font-size: 0.82rem;
+  color: var(--dp-amber);
+  padding: 0.45rem 0 0.15rem;
+}
+.dp-course-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--dp-surface);
+}
+.dp-course-row:last-child { border-bottom: none; padding-bottom: 0.15rem; }
+.dp-course-row--ge .dp-course-code {
+  font-weight: 600;
+  color: var(--dp-muted);
+}
+.dp-course-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.dp-course-code {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--dp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.dp-course-units {
+  font-size: 0.8rem;
+  color: var(--dp-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dp-course-title {
+  font-size: 0.88rem;
+  color: var(--dp-ink);
+  line-height: 1.3;
+}
+.dp-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.15rem;
+}
+.dp-course-req {
+  font-size: 0.8rem;
+  color: var(--dp-muted);
+  line-height: 1.3;
+}
+.dp-course-flag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dp-amber);
+  margin-top: 0.1rem;
+}
+.dp-course-flag--err { color: var(--dp-red); }
+
+.dp-after {
+  border: 1px solid var(--dp-border);
+  border-radius: 0.75rem;
+  background: var(--dp-surface);
+  padding: 0.85rem 1rem;
+  margin: 0.25rem 0 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--dp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.dp-after-muted {
+  color: var(--dp-muted);
+  margin-top: 0.25rem;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+
+.dp-hint {
+  font-size: 0.86rem;
+  color: var(--dp-muted);
+  margin: 0.15rem 0 0.4rem;
+}
+
+.dp-eval-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.4rem 0 1rem;
+}
+.dp-eval-row {
+  border: 1px solid var(--dp-border);
+  border-radius: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--dp-bg);
+}
+.dp-eval-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+.dp-eval-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--dp-ink);
+}
+.dp-eval-stat {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--dp-accent-dark);
+  font-variant-numeric: tabular-nums;
+}
+.dp-eval-desc {
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  color: var(--dp-muted);
+  line-height: 1.42;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .stButton button { transition: none; }
-  .stButton button:active { transform: none; }
+  .stButton button, .stDownloadButton button { transition: none; }
+  .stButton button:active, .stDownloadButton button:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  header[data-testid="stHeader"] { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  header[data-testid="stHeader"] {
+    background: var(--dp-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 </style>"""
+
+CHECKERS, EXAMPLES = {}, {}
 
 
 @st.cache_resource
@@ -55,13 +590,13 @@ def load():
 
 @st.cache_resource
 def load_ranker():
-    """The course-ranking random forest, trained on every anonymous history with the settings in ml/params.json."""
+    """Course-ranking random forest, trained on anonymous histories using ml/params.json."""
     return Ranker.train(CHECKERS, EXAMPLES)
 
 
 @st.cache_resource
 def load_offering():
-    """The course-offering random forest, trained on the Winter 2027 schedule (see ml/offering.py)."""
+    """Course-offering random forest, trained on the Winter 2027 schedule (ml/offering.py)."""
     return OfferingModel.train(P.load_json(P.INDEX)["courses"])
 
 
@@ -84,12 +619,12 @@ def require_password():
     password = os.environ.get("APP_PASSWORD")
     if not password or st.session_state.get("unlocked"):
         return
-    entered = st.text_input("Password", type="password", help="Ask the DegreePath team for it.")
+    entered = st.text_input("Password", type="password", help="Ask the DegreePath team for the showcase password.")
     if entered and hmac.compare_digest(entered.encode(), password.encode()):
         st.session_state.unlocked = True
         st.rerun()
     if entered:
-        st.error("That's not the password.")
+        st.error("That password didn't match.")
     st.stop()
 
 
@@ -117,26 +652,400 @@ def parse_record(text):
         if not sep or not (quarter(label) or "credit" in label.lower()):
             bad.append(line.strip())
             continue
-        term = {"term": re.sub(r"\s*\(in progress\)", "", label, flags=re.I).strip(),
-                "courses": [norm(c) for c in re.split(r"[,;]", codes) if c.strip()]}
+        term = {
+            "term": re.sub(r"\s*\(in progress\)", "", label, flags=re.I).strip(),
+            "courses": [norm(c) for c in re.split(r"[,;]", codes) if c.strip()],
+        }
         if "in progress" in label.lower():
             term["status"] = "in progress"
         terms.append(term)
     return terms, bad
 
 
-def audit_table(results):
-    rows = ["| Requirement | Status | Courses used, or what's missing |", "| --- | --- | --- |"]
+def ge_mix(plan_terms, ge_units, quarters_left, workload):
+    """How many major courses and GE slots each planned quarter gets, as {term: (major, ge)}."""
+    ordered = sorted(plan_terms, key=lambda t: quarter(t) or (0, 0))
+    major, ge = WORKLOAD[workload]
+    if ge_units is None:
+        return {t: (major, ge) for t in ordered}
+    left = math.ceil(ge_units / 4)
+    pace = math.ceil(left / max(quarters_left, 1))
+    mix = {}
+    for t in ordered:
+        n = min(max(ge, pace), left, 2)
+        mix[t] = (4 - n, n) if n else (3 if workload == "Lighter" else 4, 0)
+        left -= n
+    return mix
+
+
+def example_label(chk, h):
+    """Human-readable label for an anonymous example student."""
+    done, cur = history_courses(h)
+    res = chk.audit(done | cur, h.get("track"))
+    met, total = sum(r.satisfied for r in res), len(res)
+    parts = []
+    if h.get("track"):
+        track = h["track"].replace("Statistics B.S. (Statistical Data Science track)", "Stats (Data Science)")
+        parts.append(track)
+    prefix = "Transfer, " if h.get("transfer_student") else ""
+    parts.append(f"{prefix}entered {h['entered']}" if h.get("entered") else "Example student")
+    status = f"{met} of {total} reqs met" + (" (complete)" if met == total else "")
+    return f"{' · '.join(parts)} — {status}"
+
+
+def course_requirement_label(chk, code, track, missing_ids=None):
+    """Plain-English requirement name(s) that `code` satisfies on `track`."""
+    for ids in (missing_ids, None):
+        fixed, picks = [], []
+        for r in chk.requirements:
+            check = chk._on_track(r["check"], track)
+            if check is None:
+                continue
+            if ids is not None and r["id"] not in ids:
+                continue
+            if fits(check, code, track):
+                (picks if is_pick(check, track) else fixed).append(r["name"])
+        matched = fixed or picks
+        if matched:
+            return ", ".join(dict.fromkeys(matched))
+    return "Additional elective / prerequisite"
+
+
+def clean_elective_reason(r):
+    if r.get("because"):
+        return r["because"]
+    parts = [p.strip() for p in (r.get("why") or "").split(";") if p.strip() and p.strip().lower() != "counts toward a missing elective"]
+    return "; ".join(parts).capitalize() if parts else "Eligible based on your completed courses"
+
+
+def format_units(raw):
+    raw = str(raw or "").strip()
+    if not raw:
+        return "units TBD"
+    if "-" in raw:
+        return f"{raw.replace('-', '–')} units (varies)"
+    return f"{raw} unit" if raw == "1" else f"{raw} units"
+
+
+def humanize_missing(text):
+    return re.sub(r"\s*\|\s*", " or ", text or "")
+
+
+def humanize_refs(text, chk):
+    """Replace internal [REQ-n] and [POL-n] IDs with plain names and strip raw JSON blocks."""
+    cleaned = re.sub(r"```json\s*\{.*?\}\s*```", "", text, flags=re.S).strip()
+    lookup = {r["id"]: r["name"] for r in chk.requirements}
+    lookup.update({p["id"]: p["title"] for p in chk.data.get("policies", [])})
+
+    def repl(match):
+        ids = [i.strip() for i in match.group(1).split(",")]
+        names = [lookup.get(i, i) for i in ids]
+        return f"({', '.join(names)})"
+
+    return REF_RE.sub(repl, cleaned)
+
+
+def badge_html(text, label_key=None):
+    tone = BADGE_TONE.get(label_key or text, "gray")
+    return f'<span class="dp-badge dp-badge--{tone}">{escape(text)}</span>'
+
+
+def offering_legend_html():
+    return (
+        '<div class="dp-legend">'
+        '<span>Offering likelihood:</span>'
+        f'{badge_html("Scheduled / High", "High")}'
+        f'{badge_html("Medium", "Medium")}'
+        f'{badge_html("Low / Not scheduled", "Low")}'
+        f'{badge_html("No data (<3 quarters)", "No data")}'
+        '</div>'
+    )
+
+
+def render_requirements_html(results):
+    rows = []
     for r in results:
-        detail = ", ".join(r.used) if r.satisfied else r.missing
-        rows.append(f"| [{r.id}] {r.name} | {'Done' if r.satisfied else 'Missing'} | {detail.replace('|', '/')} |")
-    return "\n".join(rows)
+        status = badge_html("Done", "High") if r.satisfied else badge_html("Missing", "Medium")
+        detail = ", ".join(r.used) if r.satisfied else humanize_missing(r.missing)
+        rows.append(
+            '<div class="dp-req-row">'
+            '<div class="dp-req-top">'
+            f'<span class="dp-req-name">{escape(r.name)}</span>'
+            f'{status}'
+            '</div>'
+            f'<div class="dp-req-detail">{escape(detail)}</div>'
+            '</div>'
+        )
+    return f'<div class="dp-req-list">{"".join(rows)}</div>'
 
 
-def load_example():
-    h = EXAMPLES.get(st.session_state.example)
+def render_verdict_html(report, offering_summary):
+    passed = not report.problems
+    cls = "dp-verdict--pass" if passed else "dp-verdict--fail"
+    title = (
+        "Verified against 2026-27 catalog rules"
+        if passed
+        else f"{len(report.problems)} rule problem{'' if len(report.problems) == 1 else 's'} found — review before enrolling"
+    )
+    why_texts = [p.why for p in report.problems]
+    checks = [
+        ("Catalog courses", not any("not in catalog" in w for w in why_texts)),
+        ("Prerequisites met", not any("prerequisites" in w for w in why_texts)),
+        ("No repeats", not any("already taken" in w for w in why_texts)),
+        ("Within 19-unit cap", not any("unit cap" in w for w in why_texts)),
+    ]
+    pills = "".join(
+        f'<span class="dp-check-pill {"dp-check-pill--ok" if ok else "dp-check-pill--bad"}">'
+        f'{escape(label)}</span>'
+        for label, ok in checks
+    )
+    prob_list = ""
+    if report.problems:
+        items = "".join(f"<li>{escape(str(p))}</li>" for p in report.problems)
+        prob_list = f'<ul class="dp-verdict-list">{items}</ul>'
+    sub = f'<div class="dp-verdict-sub"><strong>Offering confidence:</strong> {escape(offering_summary)}</div>' if offering_summary else ""
+    parts = [
+        f'<div class="dp-verdict {cls}">'
+        f'<div class="dp-verdict-head"><span>{escape(title)}</span></div>'
+        f'<div class="dp-verdict-checks">{pills}</div>'
+        f'{prob_list}{sub}'
+        '</div>'
+    ]
+    if report.warnings:
+        items = "".join(f"<li>{escape(str(w))} — check Schedule Builder before registering.</li>" for w in report.warnings)
+        parts.append(
+            '<div class="dp-warn-box">'
+            '<strong>Offering warnings</strong>'
+            f'<ul>{items}</ul>'
+            '</div>'
+        )
+    return "".join(parts)
+
+
+def build_plan_cards_data(chk, hist, plan, mix, offering, report):
+    """Structured per-quarter data for both quarter cards and the advisor download."""
+    done, current = history_courses(hist)
+    running_done = set(done | current)
+    track = hist.get("track")
+    before_missing = {r.id for r in chk.audit(running_done, track) if not r.satisfied}
+    prob_map = {}
+    for p in report.problems:
+        if p.code:
+            prob_map.setdefault((p.term, norm(p.code)), []).append(p.why)
+    warn_map = {}
+    for w in report.warnings:
+        if w.code:
+            warn_map.setdefault((w.term, norm(w.code)), []).append(w.why)
+
+    cards = []
+    for term, raw_codes in plan.items():
+        codes = [norm(c) for c in raw_codes]
+        major_units = 0.0
+        rows = []
+        for code in codes:
+            course = chk.courses.get(code)
+            units_str = course["units"] if course else "?"
+            major_units += chk.units_of(code)
+            title = course["title"] if course else "Not found in 2026-27 catalog"
+            req_name = course_requirement_label(chk, code, track, before_missing) if course else "Unrecognized code"
+            off_label = offering.predict(course or {"code": code}, term)["label"]
+            met = prereq_met(course.get("prerequisites", ""), running_done, codes) if course else None
+            flags = []
+            for reason in prob_map.get((term, code), []):
+                flags.append(("err", reason.capitalize()))
+            if course and met is None and not prob_map.get((term, code)):
+                flags.append(("warn", "Confirm non-course prerequisites in catalog"))
+            for reason in warn_map.get((term, code), []):
+                flags.append(("warn", "Not offered in this season recently — check Schedule Builder"))
+            rows.append({
+                "code": code,
+                "title": title,
+                "units_display": format_units(units_str),
+                "req": req_name,
+                "offering": off_label,
+                "flags": flags,
+            })
+        ge_slots = (mix or {}).get(term, (0, 0))[1]
+        total_units = major_units + 4.0 * ge_slots
+        cap_note = None
+        if major_units > PASS_TWO:
+            cap_note = "Over the 19-unit registration cap"
+        elif total_units > PASS_ONE:
+            cap_note = "Over 17 units — add the last course in Pass Two"
+        elif total_units < FULL_TIME:
+            cap_note = "Under 12 units (minimum for full-time status)"
+        cards.append({
+            "term": term,
+            "rows": rows,
+            "ge_slots": ge_slots,
+            "total_units": total_units,
+            "cap_note": cap_note,
+        })
+        running_done |= set(codes)
+    return cards
+
+
+def render_quarter_cards_html(cards):
+    blocks = []
+    for q in cards:
+        units_txt = f"{q['total_units']:g} units" + (" (est.)" if q["ge_slots"] else "")
+        cap_html = f'<div class="dp-qcard-cap">{escape(q["cap_note"])}</div>' if q["cap_note"] else ""
+        row_html = []
+        for c in q["rows"]:
+            flag_html = "".join(
+                f'<div class="dp-course-flag{" dp-course-flag--err" if kind == "err" else ""}">{escape(msg)}</div>'
+                for kind, msg in c["flags"]
+            )
+            row_html.append(
+                '<div class="dp-course-row">'
+                '<div class="dp-course-top">'
+                f'<span class="dp-course-code">{escape(c["code"])}</span>'
+                f'<span class="dp-course-units">{escape(c["units_display"])}</span>'
+                '</div>'
+                f'<div class="dp-course-title">{escape(c["title"])}</div>'
+                '<div class="dp-course-meta">'
+                f'<span class="dp-course-req">{escape(c["req"])}</span>'
+                f'{badge_html(c["offering"])}'
+                '</div>'
+                f'{flag_html}'
+                '</div>'
+            )
+        for _ in range(q["ge_slots"]):
+            row_html.append(
+                '<div class="dp-course-row dp-course-row--ge">'
+                '<div class="dp-course-top">'
+                '<span class="dp-course-code">GE course (your choice)</span>'
+                '<span class="dp-course-units">~4 units</span>'
+                '</div>'
+                '<div class="dp-course-req">General Education slot — pick any course that fills your remaining GEs</div>'
+                '</div>'
+            )
+        blocks.append(
+            '<section class="dp-qcard">'
+            f'<div class="dp-qcard-head"><h3>{escape(q["term"])}</h3>'
+            f'<span class="dp-qcard-units">{escape(units_txt)}</span></div>'
+            f'{cap_html}'
+            f'{"".join(row_html)}'
+            '</section>'
+        )
+    return f'<div class="dp-quarters">{"".join(blocks)}</div>'
+
+
+def build_advisor_export(major_name, hist, cards, report, offering_summary):
+    """Plain-text summary ready to save, print, or email to an academic advisor."""
+    lines = [
+        f"DegreePath Plan — {major_name}",
+        f"Generated {date.today().isoformat()} from the 2026-27 UC Davis General Catalog",
+    ]
+    if hist.get("track"):
+        lines.append(f"Track: {hist['track']}")
+    lines += [
+        "",
+        "IMPORTANT: DegreePath is a planning aid, not an official degree audit.",
+        "Please confirm prerequisites, GE requirements, and course availability with your advisor.",
+        "",
+        "RULE CHECK",
+        "----------",
+    ]
+    if not report.problems:
+        lines.append("PASS — No rule problems found (every course is in the 2026-27 catalog, prerequisites met, no repeats, within 19-unit cap).")
+    else:
+        lines.append(f"PROBLEMS FOUND ({len(report.problems)}):")
+        for p in report.problems:
+            lines.append(f"  - {p}")
+    if report.warnings:
+        lines.append("Offering warnings (check Schedule Builder):")
+        for w in report.warnings:
+            lines.append(f"  - {w}")
+    if offering_summary:
+        lines.append(f"Offering confidence: {offering_summary}")
+
+    lines += ["", "PLANNED QUARTERS", "----------------"]
+    for q in cards:
+        u = f"{q['total_units']:g} units" + (" (est., includes GEs)" if q["ge_slots"] else "")
+        lines.append(f"\n{q['term']} ({u})")
+        if q["cap_note"]:
+            lines.append(f"  Note: {q['cap_note']}")
+        for c in q["rows"]:
+            lines.append(f"  * {c['code']} — {c['title']} ({c['units_display']})")
+            lines.append(f"    Requirement: {c['req']} | Offering: {c['offering']}")
+            for _, msg in c["flags"]:
+                lines.append(f"    ! {msg}")
+        for _ in range(q["ge_slots"]):
+            lines.append("  * GE course (your choice) (~4 units)")
+
+    after_met = sum(r.satisfied for r in report.results)
+    still_missing = [f"{r.name}: {humanize_missing(r.missing)}" for r in report.results if not r.satisfied]
+    lines += [
+        "",
+        "PROGRESS AFTER THIS PLAN",
+        "------------------------",
+        f"Major requirements covered: {after_met} of {len(report.results)}",
+    ]
+    if report.total_units is not None:
+        lines.append(f"Projected total units: {report.total_units:g} of 180 needed (excluding unplanned GEs)")
+    if still_missing:
+        lines.append("Still remaining:")
+        for item in still_missing:
+            lines.append(f"  - {item}")
+    else:
+        lines.append("All major requirements covered.")
+
+    if hist.get("terms"):
+        lines += ["", "COURSE RECORD USED", "------------------", *P.term_lines(hist)]
+    if hist.get("notes"):
+        lines += ["Notes: " + "; ".join(hist["notes"])]
+    return "\n".join(lines) + "\n"
+
+
+def run_plan_job(job, system, prompt):
+    """Background worker for streaming plan generation; touches no Streamlit APIs."""
+    def on_event(kind, payload):
+        if kind == "phase":
+            job["phase"] = payload
+        elif kind == "thinking":
+            job["phase"] = "thinking"
+            job["thinking_chars"] += len(payload)
+        elif kind == "text":
+            job["phase"] = "writing"
+            job["text_chars"] += len(payload)
+        elif kind == "fallback":
+            job["fallback_from"] = job["used_model"]
+            job["used_model"] = payload
+            job["phase"] = "connecting"
+
+    try:
+        reply, usage, used = P.stream_ask_with_fallback(
+            job["model"],
+            system,
+            [prompt],
+            on_event=on_event,
+            cancel_check=lambda: job["cancelled"],
+        )
+        if job["cancelled"]:
+            job["phase"] = "cancelled"
+        else:
+            job["reply"] = reply
+            job["usage"] = usage
+            job["used_model"] = used
+            job["phase"] = "done"
+    except P.Cancelled:
+        job["phase"] = "cancelled"
+    except (RuntimeError, OSError, KeyError) as e:
+        job["error"] = str(e)
+        job["phase"] = "error"
+    finally:
+        job["done"] = True
+
+
+def load_example(major):
+    ex_id = st.session_state.get(f"example_{major}", "")
+    h = EXAMPLES.get(ex_id)
     if h:
-        st.session_state.record = "\n".join(P.term_lines(h))
+        text = "\n".join(P.term_lines(h))
+        st.session_state.record = text
+        st.session_state._example_record = text
+        st.session_state._example_equivalents = dict(h.get("equivalents") or {})
         st.session_state.units = h.get("units_completed")
         if h.get("track"):
             st.session_state[f"track_{h['major']}"] = h["track"]
@@ -149,8 +1058,28 @@ def load_oasis():
         return
     st.session_state.oasis_error = False
     st.session_state.record = record
+    st.session_state._example_record = None
+    st.session_state._example_equivalents = {}
     if units is not None:
         st.session_state.units = units
+
+
+def clear_record(major):
+    st.session_state.record = ""
+    st.session_state.units = None
+    st.session_state.notes = ""
+    st.session_state[f"example_{major}"] = ""
+    st.session_state._example_record = None
+    st.session_state._example_equivalents = {}
+    st.session_state.pop("result", None)
+    st.session_state.pop("plan_error", None)
+    for k in list(st.session_state):
+        if k.startswith(f"add_{major}_"):
+            st.session_state[k] = False
+
+
+def added(code, key):
+    st.toast(f"{'Added' if st.session_state[key] else 'Removed'} {code}")
 
 
 def offering_labels(chk, code, terms):
@@ -158,189 +1087,548 @@ def offering_labels(chk, code, terms):
     return {t: load_offering().predict(course, t)["label"] for t in terms}
 
 
-def badges(labels):
-    return " ".join(f":{OFFERING_COLOR[v]}-badge[{t}: {v}]" for t, v in labels.items())
+@st.fragment(run_every=0.5)
+def render_plan_job_status():
+    job = st.session_state.get("plan_job")
+    if not job:
+        return
+    elapsed = int(time.time() - job["started"])
+    if not job["done"]:
+        with st.status(f"Building and checking your plan ({elapsed}s)…", expanded=True, state="running"):
+            st.markdown("1. **Done** — Checked your courses and remaining requirements")
+            if job["ranked_count"]:
+                st.markdown(f"2. **Done** — Shortlisted {job['ranked_count']} eligible courses with offering likelihood")
+            else:
+                st.markdown("2. **Done** — Prepared catalog rules for your major")
+            if job["fallback_from"]:
+                st.caption(f"Primary planner didn't respond; switched to {MODELS[job['used_model']]}.")
+            if job["phase"] == "writing":
+                st.markdown(f"3. **In progress** — Drafting your quarter schedule ({job['text_chars']:,} chars)…")
+            elif job["phase"] == "thinking":
+                st.markdown(f"3. **In progress** — Checking prerequisites, offerings, and unit caps ({elapsed}s)…")
+            else:
+                st.markdown(f"3. **In progress** — Contacting planner ({elapsed}s)…")
+            st.markdown("4. **Next** — Verify every course against 2026-27 catalog rules")
+            st.caption("Keep this tab open — this usually takes 40 to 90 seconds. Editing other fields won't cancel this run.")
+            if st.button("Cancel", key=f"cancel_job_{job['id']}"):
+                job["cancelled"] = True
+                st.session_state.pop("plan_job", None)
+                st.rerun(scope="app")
+        return
 
-
-def step(n, title):
-    st.markdown(f'<p class="eyebrow">Step {n} of 5</p>\n\n### {title}', unsafe_allow_html=True)
-
-
-def added(code, key):
-    st.toast(f"{'Added' if st.session_state[key] else 'Removed'} {code}")
-
-
-def ge_mix(plan_terms, ge_units, quarters_left, workload):
-    """How many major courses and GE slots each planned quarter gets, as {term: (major, ge)}."""
-    ordered = sorted(plan_terms, key=lambda t: quarter(t) or (0, 0))
-    major, ge = WORKLOAD[workload]
-    if ge_units is None:  # not sure how many GE units are left: use the workload's mix as is
-        return {t: (major, ge) for t in ordered}
-    left = math.ceil(ge_units / 4)  # GE courses still to take, at about 4 units each
-    pace = math.ceil(left / max(quarters_left, 1))  # GE courses a quarter to finish by graduation
-    mix = {}
-    for t in ordered:
-        n = min(max(ge, pace), left, 2)  # never more than 2 GEs in one quarter
-        mix[t] = (4 - n, n) if n else (3 if workload == "Lighter" else 4, 0)
-        left -= n
-    return mix
-
-
-st.set_page_config(page_title="DegreePath", page_icon="🎓", layout="centered", initial_sidebar_state="collapsed")
-st.html(STYLE)
-CHECKERS, EXAMPLES = load()
-load_keys()
-
-st.title("DegreePath", anchor=False)
-st.caption("Plans your next UC Davis quarters from the 2026-27 catalog, then checks the plan against the catalog's rules."
-           " A planning aid, not an official degree audit: confirm your plan with an advisor.")
-require_password()
-
-step(1, "Your record")
-major = st.selectbox("Major", list(MAJORS), format_func=MAJORS.get)
-chk = CHECKERS[major]
-track = st.selectbox("Track", chk.tracks, key=f"track_{major}") if chk.tracks else None
-st.selectbox("Or try an example student", [""] + [i for i, h in EXAMPLES.items() if h["major"] == major],
-             key="example", on_change=load_example, help="Anonymous course histories collected for testing.")
-with st.expander("Paste from OASIS"):
-    st.text_area("On OASIS's Courses page, select everything (Cmd+A or Ctrl+A), copy, and paste it here", key="oasis",
-                 height=160, help="Read on this page only; names, IDs and grades are dropped and nothing is saved.")
-    st.button("Fill in my courses", on_click=load_oasis)
-    if st.session_state.get("oasis_error"):
-        st.warning("Couldn't find any course rows. Copy the whole Courses page, grouped by term.")
-st.text_area("Your courses, one quarter per line", key="record", height=200, placeholder=EXAMPLE,
-             help='Write "(in progress)" after the current quarter. Course codes like ECS 36A or ECS 036A both work.')
-left, right = st.columns(2)
-units = left.number_input("Units completed (optional)", min_value=0.0, value=None, step=1.0, format="%g",
-                          placeholder="e.g. 96", key="units", help="From your transcript.")
-notes = right.text_input("Anything the planner should know (optional)",
-                         placeholder="e.g. abroad in Spring 2027")
-
-terms, bad = parse_record(st.session_state.get("record", ""))
-if bad:
-    st.warning("Couldn't read these lines (each needs a quarter, a colon, then the courses): " + "; ".join(bad))
-first = next((t["term"] for t in terms if quarter(t["term"])), "")
-hist = {"id": "you", "major": major, "track": track, "entered": first, "units_completed": units or None,
-        "notes": [notes] if notes.strip() else [], "equivalents": {}, "terms": terms}
-done, current = history_courses(hist)
-if unknown := sorted((done | current) - set(chk.courses)):
-    st.warning(f"Not in the 2026-27 catalog (a typo, or a retired course): {', '.join(unknown)}")
-
-step(2, "Your interests")
-matcher = load_matchers()[major]
-picked = st.pills("Pick a few topics", list(matcher.tiles), selection_mode="multi", key=f"tiles_{major}")
-left, right = st.columns(2)
-goal = left.selectbox("After graduation", [""] + list(matcher.goals), key="goal")
-interests = right.text_input("Anything else you're into", placeholder="e.g. robotics, memory")
-
-step(3, "Where you stand")
-if terms:
-    results = chk.audit(done | current, track)
-    met = sum(r.satisfied for r in results)
-    st.progress(met / len(results), text=f"{met} of {len(results)} major requirements met, counting courses in progress")
-    with st.expander("See each requirement"):
-        st.markdown(audit_table(results))
-else:
-    st.info("Add your courses in step 1 to see your progress.")
-
-step(4, "Recommended electives")
-seen = [q for t in terms if (q := quarter(t["term"]))]
-choices = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]))
-plan_terms = st.multiselect("Quarters to plan", choices, default=choices[:2])
-use_ranker = st.session_state.get("use_ranker", True)
-ranked, chosen = [], []
-if not (use_ranker and terms and plan_terms):
-    st.info("Add your courses and pick at least one quarter to see recommendations." if use_ranker else
-            "Ranking is off (see Advanced in step 5), so there are no recommendations.")
-else:
-    weight = st.slider("Interests vs readiness", 0.0, 1.0, 0.5, 0.1, format="%.1f", disabled=not (picked or goal or
-                       interests.strip()), help="0 ranks electives by readiness only (a random forest trained on real"
-                       " histories); 1 by your interests only.")
-    ranked, electives = recommend(load_ranker(), load_offering(), matcher, chk, hist, plan_terms,
-                                  picked, goal or None, interests, weight)
-    st.caption("Electives that count toward a requirement you still need. Badges show how likely each course is to"
-               " run, from a second random forest.")
-    with st.grid(2, min_column_width=260, gap="small"):
-        for r in electives[:CARDS]:
-            with st.container(border=True):
-                st.markdown(f"**{r['code']}** · {r['units']} units  \n{r['title']}")
-                st.caption(r["because"] or r["why"].capitalize())
-                st.markdown(badges(offering_labels(chk, r["code"], plan_terms)))
-                key = f"add_{major}_{r['code']}"
-                st.toggle("Add to plan", key=key, on_change=added, args=(r["code"], key))
-    chosen = [r["code"] for r in electives if st.session_state.get(f"add_{major}_{r['code']}")]
-    with st.expander(f"All {len(ranked)} courses sent to the planner"):
-        st.dataframe([{"Course": r["code"], "Title": r["title"], "Units": r["units"], "Score": r["score"],
-                       "Why": r["why"], "Offering": r["offering"].removeprefix("offering: ")} for r in ranked],
-                     hide_index=True, width="stretch")
-
-step(5, "Your plan")
-future = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]), n=15)
-last_plan = max((future.index(t) for t in plan_terms if t in future), default=0)
-grad_choices = future[last_plan:]
-c1, c2, c3 = st.columns(3)
-ge_left = c1.number_input("GE units still needed", min_value=0, value=None, step=1, placeholder="e.g. 24",
-                          key="ge_left", help="From your degree audit. Leave blank if you're not sure.")
-grad = c2.selectbox("Expected graduation", grad_choices, index=min(max(5 - last_plan, 0), len(grad_choices) - 1),
-                    key="grad")
-workload = c3.selectbox("Workload", list(WORKLOAD), index=1, key="workload",
-                        help="Lighter: 2 major courses + 2 GEs a quarter. Normal: 3 + 1. Heavier: 4 major courses.")
-mix = ge_mix(plan_terms, ge_left, future.index(grad) + 1, workload)
-if ge_left and math.ceil(ge_left / 4) > 2 * (future.index(grad) + 1):
-    st.warning("Finishing your GEs by then would take more than 2 GE courses a quarter. The plan uses 2;"
-               " check with an advisor, or pick a later graduation quarter.")
-with st.expander("Advanced"):
-    model = st.selectbox("Model", list(MODELS), format_func=MODELS.get)
-    st.toggle("Rank courses with the random forest first", value=True, key="use_ranker",
-              help="A model trained on real student histories ranks catalog courses you can take next; the plan"
-                   " prompt then includes the top 15.")
-if chosen:
-    st.caption(f"Including {', '.join(chosen)}.")
-if st.button("Make my plan", type="primary", disabled=not terms or not plan_terms, width="stretch"):
-    key = P.API_KEYS[P.MODELS[model][0]]
-    if not os.environ.get(key) and not os.environ.get(P.API_KEYS[P.MODELS[P.FALLBACK][0]]):
-        st.error(f"{key} isn't set. Add it to .env, or to the app's secrets when deployed.")
-        st.stop()
-    extra = render_ranked(ranked)
-    if chosen:
-        extra += f"\n\nCourses I've chosen to add: {', '.join(chosen)}."
-    extra += "\n\nCourse load for each quarter: " + "; ".join(
-        f"{t}: {m} major courses and {g} GE slot{'' if g == 1 else 's'}" for t, (m, g) in mix.items()) + "."
-    prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), extra.strip())
-    with st.spinner(f"Asking {MODELS[model]}. This takes about a minute, sometimes two."):
-        try:
-            reply, usage, used = P.ask_with_fallback(model, P.system_prompt(chk.data), [prompt])
-        except (RuntimeError, OSError, KeyError) as e:
-            st.error(f"The model call failed: {e}")
-            st.stop()
-    st.session_state.result = {"major": major, "model": used, "hist": hist, "terms": plan_terms,
-                               "reply": reply, "usage": usage}
-
-if (r := st.session_state.get("result")) and r["major"] == major:
-    chk_r = CHECKERS[r["major"]]
-    plan = P.parse_plan(r["reply"])
-    st.header(" and ".join(r["terms"]), anchor=False)
-    if plan is None:
-        st.warning("The reply had no plan in the expected format, so it couldn't be checked.")
+    st.session_state.pop("plan_job", None)
+    if job["phase"] == "cancelled":
+        st.rerun(scope="app")
+    elif job["phase"] == "error":
+        st.session_state["plan_error"] = job["error"]
+        st.rerun(scope="app")
     else:
-        report = chk_r.check_plan(r["hist"], plan)
-        for problem in report.problems:
-            st.error(str(problem))
-        if not report.problems:
-            st.success("No rule problems: every course is in the catalog, prerequisites are met, nothing is"
-                       " repeated, and no quarter is over the 19-unit cap.")
-        for warning in report.warnings:
-            st.warning(f"{warning}. Check the registrar's schedule.")
-        rows = [{"Quarter": t, "Course": norm(c), "Offering": offering_labels(chk_r, norm(c), [t])[t]}
-                for t, codes in plan.items() for c in codes]
-        st.markdown(f"**Offering confidence:** {summarise([x['Offering'] for x in rows])}")
-    st.markdown(re.sub(r"```json\s*\{.*?\}\s*```", "", r["reply"], flags=re.S))
-    if plan is not None:
-        with st.expander("Rule check details"):
-            st.markdown(report.markdown())
-        with st.expander("Offering confidence per course"):
-            st.caption("Scheduled means it's on the published Winter 2027 schedule; High, Medium and Low come from the"
-                       " offering forest; No data means fewer than 3 recorded quarters.")
-            st.dataframe(rows, hide_index=True, width="stretch")
-    u = r["usage"]
-    st.caption(f"{MODELS[r['model']]} took {u['seconds']:.0f}s and cost about ${P.cost(r['model'], u):.3f}.")
+        st.session_state.pop("plan_error", None)
+        st.session_state["result"] = {
+            "major": job["major"],
+            "model": job["used_model"],
+            "hist": job["hist"],
+            "terms": job["terms"],
+            "mix": job["mix"],
+            "input_sig": job["input_sig"],
+            "reply": job["reply"],
+            "usage": job["usage"],
+        }
+        st.rerun(scope="app")
+
+
+def main():
+    global CHECKERS, EXAMPLES
+    st.set_page_config(
+        page_title="DegreePath",
+        page_icon=":material/school:",
+        layout="centered",
+        initial_sidebar_state="collapsed",
+    )
+    st.html(STYLE)
+    CHECKERS, EXAMPLES = load()
+    load_keys()
+
+    st.title("DegreePath", anchor=False)
+    st.caption(
+        "Plan your next UC Davis quarters from the 2026-27 catalog — every plan is checked against catalog rules "
+        "before you see it. Planning aid only, not an official degree audit: confirm your plan with an advisor."
+    )
+    require_password()
+
+    tab_plan, tab_how = st.tabs(["Plan my quarters", "How it works"])
+
+    # Defaults for judge/demo controls housed in Tab 2
+    model = st.session_state.get("model_choice", "haiku-5.5")
+    use_ranker = st.session_state.get("use_ranker", True)
+
+    ranked = []
+    chosen = []
+    major = "cs"
+
+    with tab_plan:
+        # ── Step 1: Your record ──────────────────────────────────────────────
+        st.header("1. Your record", anchor=False)
+        major = st.selectbox("Major", list(MAJORS), format_func=MAJORS.get, key="major_select")
+        chk = CHECKERS[major]
+        track = st.selectbox("Track", chk.tracks, key=f"track_{major}") if chk.tracks else None
+
+        major_examples = [i for i, h in EXAMPLES.items() if h["major"] == major]
+        ex_labels = {i: example_label(chk, EXAMPLES[i]) for i in major_examples}
+        # Put students with remaining requirements first (most useful for demos)
+        major_examples.sort(key=lambda i: ("(complete)" in ex_labels[i], i))
+        st.selectbox(
+            "Or try an example student",
+            [""] + major_examples,
+            format_func=lambda i: "Pick an anonymous UC Davis record…" if not i else ex_labels[i],
+            key=f"example_{major}",
+            on_change=load_example,
+            args=(major,),
+            help="Anonymous course histories collected for testing (no names, IDs, or grades).",
+        )
+
+        with st.expander("Paste from OASIS"):
+            st.text_area(
+                "On OASIS's Courses page, select all and copy the page (tap and hold → Select All on phone, or Cmd+A / Ctrl+A on desktop), then paste below",
+                key="oasis",
+                height=160,
+                help="Read in this browser session only. Names, student IDs, and grades are dropped and nothing is saved.",
+            )
+            st.button("Fill in my courses from OASIS", on_click=load_oasis)
+            if st.session_state.get("oasis_error"):
+                st.warning("Couldn't find any course rows. Copy the whole Courses page from OASIS, grouped by term.")
+
+        st.text_area(
+            "Your courses, one quarter per line",
+            key="record",
+            height=190,
+            placeholder=EXAMPLE,
+            help='Write "(in progress)" after the current quarter. Course codes like ECS 36A or ECS 036A both work.',
+        )
+        if st.session_state.get("record", "").strip():
+            st.button("Clear record", type="tertiary", on_click=clear_record, args=(major,))
+
+        left, right = st.columns(2)
+        units = left.number_input(
+            "Units completed (optional)",
+            min_value=0.0,
+            value=None,
+            step=1.0,
+            format="%g",
+            placeholder="e.g. 96",
+            key="units",
+            help="From your transcript or MyDegree on OASIS.",
+        )
+        notes = right.text_input(
+            "Notes for the planner (optional)",
+            placeholder="e.g. studying abroad Spring 2027",
+            key="notes",
+        )
+
+        record_text = st.session_state.get("record", "")
+        terms, bad = parse_record(record_text)
+        if bad:
+            st.warning("Couldn't read these lines (each needs a quarter, a colon, then the courses): " + "; ".join(bad))
+        first = next((t["term"] for t in terms if quarter(t["term"])), "")
+        equivalents = (
+            dict(st.session_state.get("_example_equivalents") or {})
+            if record_text and record_text == st.session_state.get("_example_record")
+            else {}
+        )
+        hist = {
+            "id": "you",
+            "major": major,
+            "track": track,
+            "entered": first,
+            "units_completed": units or None,
+            "notes": [notes] if notes.strip() else [],
+            "equivalents": equivalents,
+            "terms": terms,
+        }
+        done, current = history_courses(hist)
+        if unknown := sorted((done | current) - set(chk.courses)):
+            st.warning(
+                "Not in the 2026-27 catalog (may be a typo, transfer credit, or a retired course): "
+                + ", ".join(unknown)
+            )
+
+        # Keep Step 5's `plan_terms` synced with the student's latest quarter before Step 4 reads it
+        seen = [q for t in terms if (q := quarter(t["term"]))]
+        choices = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]))
+        choices_sig = tuple(choices)
+        if "plan_terms" not in st.session_state:
+            st.session_state["plan_terms"] = choices[:2]
+            st.session_state["_choices_sig"] = choices_sig
+        elif st.session_state.get("_choices_sig") != choices_sig:
+            valid = [t for t in st.session_state.get("plan_terms", []) if t in choices]
+            st.session_state["plan_terms"] = valid or choices[:2]
+            st.session_state["_choices_sig"] = choices_sig
+        active_terms = [t for t in st.session_state.get("plan_terms", []) if t in choices]
+
+        # ── Step 2: Your interests ───────────────────────────────────────────
+        st.header("2. Your interests", anchor=False)
+        matcher = load_matchers()[major]
+        picked = st.pills(
+            "Pick a few topics (optional)",
+            list(matcher.tiles),
+            selection_mode="multi",
+            key=f"tiles_{major}",
+        )
+        left, right = st.columns(2)
+        goal = left.selectbox("After graduation (optional)", [""] + list(matcher.goals), key="goal")
+        interests = right.text_input("Anything else you're into (optional)", placeholder="e.g. robotics, memory", key="interests")
+
+        # ── Step 3: Where you stand ──────────────────────────────────────────
+        st.header("3. Where you stand", anchor=False)
+        missing_ids = set()
+        if terms:
+            results = chk.audit(done | current, track)
+            met = sum(r.satisfied for r in results)
+            missing_ids = {r.id for r in results if not r.satisfied}
+            rem = len(results) - met
+            st.progress(
+                met / len(results),
+                text=f"{met} of {len(results)} major requirements met (includes in-progress courses)",
+            )
+            st.caption("All major requirements covered." if rem == 0 else f"{rem} remaining — expand below for details.")
+            with st.expander("See each requirement"):
+                st.html(render_requirements_html(results))
+        else:
+            st.info("Add your courses in step 1 to see which requirements you've already met.")
+
+        # ── Step 4: Recommended electives ────────────────────────────────────
+        st.header("4. Recommended electives", anchor=False)
+        if not use_ranker:
+            st.info("Elective ranking is turned off in the How it works tab.")
+        elif not terms:
+            st.info("Add your courses in step 1 to see electives you're eligible for.")
+        elif not active_terms:
+            st.info("Pick at least one quarter in step 5 to see offering likelihood on electives.")
+        else:
+            has_interests = bool(picked or goal or interests.strip())
+            sort_mode = st.segmented_control(
+                "Sort electives by",
+                list(SORT_MODES),
+                default="Balanced",
+                required=True,
+                key="sort_mode",
+                disabled=not has_interests,
+                help="Balance electives students usually take next against your chosen topics and goal.",
+            )
+            if not has_interests:
+                st.caption("Pick a topic or post-graduation goal in step 2 to sort by your interests.")
+            weight = SORT_MODES.get(sort_mode, 0.5) if has_interests else 0.0
+            ranked, electives = recommend(
+                load_ranker(), load_offering(), matcher, chk, hist, active_terms,
+                picked, goal or None, interests, weight,
+            )
+            if not electives:
+                st.info("You've already covered your major's elective requirements.")
+            else:
+                st.caption(
+                    f"Eligible electives for your remaining requirements. Offering likelihood shown for "
+                    f"{', '.join(active_terms)} (change quarters in step 5)."
+                )
+                st.html(offering_legend_html())
+                show_key = f"show_more_{major}"
+                show_all = st.session_state.get(show_key, False)
+                visible = electives[:12] if show_all else electives[:DEFAULT_CARDS]
+                with st.grid(2, min_column_width=280, gap="small"):
+                    for r in visible:
+                        req_label = course_requirement_label(chk, r["code"], track, missing_ids)
+                        reason = clean_elective_reason(r)
+                        labels = offering_labels(chk, r["code"], active_terms)
+                        badge_row = "".join(badge_html(f"{t}: {v}", v) for t, v in labels.items())
+                        with st.container(border=True):
+                            st.html(
+                                '<div class="dp-elective-head">'
+                                f'<span class="dp-elective-code">{escape(r["code"])}</span>'
+                                f'<span class="dp-elective-units">{escape(format_units(r["units"]))}</span>'
+                                '</div>'
+                                f'<div class="dp-elective-title">{escape(r["title"])}</div>'
+                                f'<div class="dp-elective-req">Counts toward: {escape(req_label)}</div>'
+                                f'<div class="dp-elective-why">{escape(reason)}</div>'
+                                f'<div class="dp-badges-row">{badge_row}</div>'
+                            )
+                            key = f"add_{major}_{r['code']}"
+                            st.toggle(f"Add {r['code']} to plan", key=key, on_change=added, args=(r["code"], key))
+                if len(electives) > DEFAULT_CARDS:
+                    extra_n = min(len(electives), 12) - DEFAULT_CARDS
+                    btn_label = "Show fewer electives" if show_all else f"Show {extra_n} more electives"
+                    if st.button(btn_label, key=f"toggle_more_{major}"):
+                        st.session_state[show_key] = not show_all
+                        st.rerun()
+                chosen = [r["code"] for r in electives if st.session_state.get(f"add_{major}_{r['code']}")]
+
+        # ── Step 5: Your plan ────────────────────────────────────────────────
+        st.header("5. Your plan", anchor=False)
+        plan_terms = st.multiselect("Quarters to plan", choices, key="plan_terms")
+        future = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]), n=15)
+        last_plan = max((future.index(t) for t in plan_terms if t in future), default=0)
+        grad_choices = future[last_plan:]
+        c1, c2, c3 = st.columns(3)
+        ge_left = c1.number_input(
+            "GE units still needed",
+            min_value=0,
+            value=None,
+            step=1,
+            placeholder="e.g. 24",
+            key="ge_left",
+            help="Check MyDegree on OASIS if you know it, or leave blank to use your workload choice.",
+        )
+        grad = c2.selectbox(
+            "Expected graduation",
+            grad_choices,
+            index=min(max(5 - last_plan, 0), len(grad_choices) - 1),
+            key="grad",
+        )
+        workload = c3.selectbox(
+            "Workload",
+            list(WORKLOAD),
+            format_func=WORKLOAD_LABELS.get,
+            index=1,
+            key="workload",
+            help="Sets how many major courses and GE slots go into each quarter.",
+        )
+        mix = ge_mix(plan_terms, ge_left, future.index(grad) + 1, workload)
+        if ge_left and math.ceil(ge_left / 4) > 2 * (future.index(grad) + 1):
+            st.warning(
+                "Finishing your GEs by then would take more than 2 GE courses a quarter. The plan uses 2 per quarter; "
+                "check with an advisor, or pick a later graduation quarter."
+            )
+        if chosen:
+            st.caption(f"Including your picked electives: {', '.join(chosen)}.")
+
+        input_sig = (
+            major,
+            track,
+            tuple((t["term"], t.get("status"), tuple(t["courses"])) for t in terms),
+            units,
+            notes.strip(),
+            tuple(plan_terms),
+            tuple(chosen),
+            ge_left,
+            grad,
+            workload,
+        )
+
+        # Live streaming progress mounts ABOVE the button so it stays on screen on phones
+        if st.session_state.get("plan_job"):
+            render_plan_job_status()
+
+        if err := st.session_state.get("plan_error"):
+            st.error("We couldn't build a plan right now — the planning service didn't respond. Try again in a moment.")
+            with st.expander("Technical details"):
+                st.code(err)
+
+        job_running = bool(st.session_state.get("plan_job"))
+        disabled_reason = None
+        if not terms:
+            disabled_reason = "Add your courses in step 1 to unlock planning."
+        elif not plan_terms:
+            disabled_reason = "Pick at least one quarter above to make a plan."
+        if disabled_reason and not job_running:
+            st.html(f'<p class="dp-hint">{escape(disabled_reason)}</p>')
+
+        btn_text = "Building your plan…" if job_running else "Make my plan"
+        if st.button(btn_text, type="primary", disabled=bool(disabled_reason) or job_running, width="stretch"):
+            primary_key = P.API_KEYS[P.MODELS[model][0]]
+            fallback_key = P.API_KEYS[P.MODELS[P.FALLBACK][0]]
+            if not os.environ.get(primary_key) and not os.environ.get(fallback_key):
+                st.error(
+                    "DegreePath's planner isn't configured on this deployment yet. Please let the DegreePath team know."
+                )
+                st.stop()
+            extra = render_ranked(ranked)
+            if chosen:
+                extra += f"\n\nCourses I've chosen to add: {', '.join(chosen)}."
+            extra += (
+                "\n\nCourse load for each quarter: "
+                + "; ".join(
+                    f"{t}: {m} major courses and {g} GE slot{'' if g == 1 else 's'}" for t, (m, g) in mix.items()
+                )
+                + "."
+            )
+            prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), extra.strip())
+            job = {
+                "id": time.time_ns(),
+                "major": major,
+                "model": model,
+                "hist": hist,
+                "terms": list(plan_terms),
+                "mix": dict(mix),
+                "input_sig": input_sig,
+                "ranked_count": len(ranked),
+                "started": time.time(),
+                "phase": "connecting",
+                "used_model": model,
+                "fallback_from": None,
+                "text_chars": 0,
+                "thinking_chars": 0,
+                "cancelled": False,
+                "reply": None,
+                "usage": None,
+                "error": None,
+                "done": False,
+            }
+            st.session_state.pop("plan_error", None)
+            st.session_state["plan_job"] = job
+            threading.Thread(
+                target=run_plan_job,
+                args=(job, P.system_prompt(chk.data), prompt),
+                daemon=True,
+            ).start()
+            st.rerun()
+
+        # ── Plan result ──────────────────────────────────────────────────────
+        if (r := st.session_state.get("result")) and r["major"] == major:
+            chk_r = CHECKERS[r["major"]]
+            plan = P.parse_plan(r["reply"])
+            if r.get("input_sig") != input_sig:
+                st.info("Your courses or settings changed since this plan was made. Tap **Make my plan** above to refresh it.")
+            st.subheader(" and ".join(r["terms"]), anchor=False)
+            if plan is None:
+                st.warning("The planner's reply wasn't in a format the rule checker could verify. Try generating again.")
+                st.markdown(humanize_refs(r["reply"], chk_r))
+            else:
+                report = chk_r.check_plan(r["hist"], plan)
+                cards = build_plan_cards_data(chk_r, r["hist"], plan, r.get("mix"), load_offering(), report)
+                all_labels = [c["offering"] for q in cards for c in q["rows"]]
+                offering_summary = summarise(all_labels)
+
+                st.html(render_verdict_html(report, offering_summary))
+                st.html(offering_legend_html())
+                st.html(render_quarter_cards_html(cards))
+
+                after_met = sum(x.satisfied for x in report.results)
+                still_missing = [f"{x.name} ({humanize_missing(x.missing)})" for x in report.results if not x.satisfied]
+                proj_txt = (
+                    f" · Projected total: {report.total_units:g} of 180 units"
+                    if report.total_units is not None
+                    else ""
+                )
+                rem_html = (
+                    f'<div class="dp-after-muted">Still remaining: {escape("; ".join(still_missing))}</div>'
+                    if still_missing
+                    else '<div class="dp-after-muted">All major requirements covered by this plan.</div>'
+                )
+                st.html(
+                    '<div class="dp-after">'
+                    f'<strong>After this plan:</strong> {after_met} of {len(report.results)} major requirements covered'
+                    f'{escape(proj_txt)}'
+                    f'{rem_html}'
+                    '</div>'
+                )
+
+                export_txt = build_advisor_export(MAJORS[r["major"]], r["hist"], cards, report, offering_summary)
+                st.download_button(
+                    "Save plan for your advisor",
+                    data=export_txt,
+                    file_name=f"degreepath-{r['major']}-plan.txt",
+                    mime="text/plain",
+                    icon=":material/download:",
+                    width="stretch",
+                )
+                st.caption("Plain-text file with your schedule, offering confidence, rule check summary, and disclaimer.")
+
+                with st.expander("Why this order & things to verify"):
+                    st.markdown(humanize_refs(r["reply"], chk_r))
+                with st.expander("Full rule check breakdown"):
+                    st.markdown(report.markdown())
+
+    # ── Tab 2: How it works (Showcase judges & architecture) ─────────────────
+    with tab_how:
+        st.header("How DegreePath works", anchor=False)
+        st.markdown(
+            "Every plan is checked against the **2026-27 UC Davis General Catalog** before a student sees it. "
+            "Deterministic code and two small random forests narrow the catalog to real courses the student is eligible "
+            "for; the language model only writes the schedule, and the rule checker verifies every course, prerequisite, "
+            "and unit cap."
+        )
+        diagram = os.path.join(P.ROOT, "docs", "system-diagram.png")
+        if os.path.exists(diagram):
+            st.image(
+                diagram,
+                caption="DegreePath pipeline: deterministic rules (grey), ML models (blue), language model (orange).",
+                alt="Flowchart of DegreePath: student courses enter the record parser and rule checker, eligible courses are scored by the ranking random forest, TF-IDF interest matcher, and offering random forest, then passed to Claude Haiku 5.5 and verified by the rule checker.",
+                width="stretch",
+            )
+
+        st.subheader("System components & evaluation", anchor=False)
+        st.html(
+            '<div class="dp-eval-list">'
+            '<div class="dp-eval-row">'
+            '<div class="dp-eval-top"><span class="dp-eval-name">Rule checker &amp; record parser (checker.py, oasis.py)</span>'
+            '<span class="dp-eval-stat">Deterministic · 2026-27 catalog</span></div>'
+            '<div class="dp-eval-desc">Audits requirement trees, evaluates tri-state prerequisites, and flags unknown codes, repeats, and quarters over the 19-unit cap.</div>'
+            '</div>'
+            '<div class="dp-eval-row">'
+            '<div class="dp-eval-top"><span class="dp-eval-name">Course-ranking random forest (ml/ranker.py)</span>'
+            '<span class="dp-eval-stat">0.73 Recall@10 (vs 0.56 rules, 0.42 popularity)</span></div>'
+            '<div class="dp-eval-desc">15 features over 11 anonymous UC Davis histories (leave-one-student-out; 95% bootstrap gain +0.07 to +0.29).</div>'
+            '</div>'
+            '<div class="dp-eval-row">'
+            '<div class="dp-eval-top"><span class="dp-eval-name">Interest matching (ml/interests.py)</span>'
+            '<span class="dp-eval-stat">TF-IDF unigrams &amp; bigrams</span></div>'
+            '<div class="dp-eval-desc">Scores elective titles and descriptions against selected topic tiles, post-graduation goal, and free text.</div>'
+            '</div>'
+            '<div class="dp-eval-row">'
+            '<div class="dp-eval-top"><span class="dp-eval-name">Offering random forest (ml/offering.py)</span>'
+            '<span class="dp-eval-stat">80.3% accuracy · 0.862 AUC (vs 71.2% rule)</span></div>'
+            '<div class="dp-eval-desc">Predicts offering likelihood from Cattlelog history; the published Winter 2027 schedule overrides it where complete.</div>'
+            '</div>'
+            '<div class="dp-eval-row">'
+            '<div class="dp-eval-top"><span class="dp-eval-name">Planner (planner.py · Claude Haiku 5.5)</span>'
+            '<span class="dp-eval-stat">0 problems in 27 plans · 13.7/14 red-team · ~$0.01/plan</span></div>'
+            '<div class="dp-eval-desc">Streams via SSE with ephemeral prompt caching; Gemini 3 Flash acts as the free-tier fallback (4 prerequisite errors across 15 scored plans).</div>'
+            '</div>'
+            '</div>'
+        )
+
+        st.subheader("Live pipeline inspection", anchor=False)
+        if (r := st.session_state.get("result")) and r["major"] == major:
+            u = r["usage"]
+            st.markdown(
+                f"**Last plan:** {MODELS[r['model']]} · **{u['seconds']:.0f}s** · "
+                f"est. **${P.cost(r['model'], u):.3f}** "
+                f"(input {u.get('input', 0):,}, cache read {u.get('cache_read', 0):,}, output {u.get('output', 0):,} tokens)."
+            )
+        else:
+            st.caption("Generate a plan in Plan my quarters to see model latency, token counts, and estimated cost here.")
+
+        if ranked:
+            with st.expander(f"Current shortlist sent to planner ({len(ranked)} courses)"):
+                st.dataframe(
+                    [
+                        {
+                            "Course": r["code"],
+                            "Title": r["title"],
+                            "Units": r["units"],
+                            "Score": r["score"],
+                            "Why": r["why"],
+                            "Offering": r["offering"].removeprefix("offering: "),
+                        }
+                        for r in ranked
+                    ],
+                    hide_index=True,
+                    width="stretch",
+                )
+        else:
+            st.caption("Enter courses in Plan my quarters to inspect the live ranked shortlist.")
+
+        st.subheader("Demo & model settings", anchor=False)
+        st.selectbox("Planner model", list(MODELS), format_func=MODELS.get, key="model_choice")
+        st.toggle(
+            "Rank eligible courses with the random forest first",
+            value=True,
+            key="use_ranker",
+            help="Turn off to compare plans without the random-forest shortlist.",
+        )
+
+        st.caption(
+            "Built by AI Collective (AIC) at UC Davis using the 2026-27 UC Davis General Catalog and Cattlelog offering history."
+        )
+
+
+if __name__ == "__main__":
+    main()
