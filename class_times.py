@@ -16,6 +16,7 @@ A course's section (A01, 001, ...) is one registration choice: the student gets 
 lecture shared by every section plus that section's own discussion or lab. Two courses clash in a quarter only if
 no choice of sections lets all the planned courses fit without overlapping.
 """
+from collections import Counter
 import json
 import os
 import re
@@ -27,6 +28,7 @@ OUT = os.path.join(ROOT, "data", "class_times_2026-27.json")
 TERM_RE = re.compile(r"^(Winter|Spring|Summer|Fall) \d{4}")
 ROW_RE = re.compile(r"^(?:(\d{1,2}):(\d{2}) - (\d{1,2}):(\d{2}) (AM|PM), ([MTWRFS]+)|TBA)\t+([A-Z]{2,4} \d{3}[A-Z]{0,2})\s*$")
 DAY_NAMES = {"M": "Mon", "T": "Tue", "W": "Wed", "R": "Thu", "F": "Fri", "S": "Sat"}
+DAY_ORDER = {d: i for i, d in enumerate("MTWRFS")}
 
 
 def _clock(h, m, meridiem):
@@ -109,12 +111,18 @@ def _fits(x, y):
     return not any(_overlap(a, b) for a in x for b in y)
 
 
+def _meeting_key(m):
+    return (-len(m["days"]), tuple(DAY_ORDER.get(d, 9) for d in m["days"]), m["start"], m["end"])
+
+
 def _options(sections):
     """The distinct timed meeting sets a student could pick for one course."""
     out = []
     for meetings in sections.values():
-        if meetings and meetings not in out:
-            out.append(meetings)
+        if meetings:
+            canon = sorted(meetings, key=_meeting_key)
+            if canon not in out:
+                out.append(canon)
     return out
 
 
@@ -154,21 +162,47 @@ def find_clashes(plan, times):
     return {"clashes": clashes, "unchecked": unchecked}
 
 
+def _format_group(group, limit=12):
+    if len(group) == 1:
+        return describe(group[0])
+    shared = [m for m in group[0] if all(m in o for o in group)]
+    extras = sorted([[m for m in o if m not in shared] for o in group],
+                    key=lambda ms: tuple(_meeting_key(m) for m in ms))
+    rest = list(dict.fromkeys(describe(e) if e else "no extra meeting" for e in extras))
+    text = describe(shared)
+    if len(rest) == 1:
+        return text if rest[0] == "no extra meeting" else f"{text}, {rest[0]}"
+    more = f" | ...{len(rest) - limit} more" if len(rest) > limit else ""
+    return f"{text}, plus one of: " + " | ".join(rest[:limit]) + more
+
+
 def _compact(sections, limit=12):
-    """One course's times in a short form: the meetings every section shares, then the section choices.
+    """One course's times in a short form, grouped by shared lecture so multi-lecture courses keep every lecture.
     For example "MWF 11:00 AM-11:50 AM, plus one of: F 12:10 PM-1:00 PM | F 1:10 PM-2:00 PM"."""
     options = _options(sections)
     if not options:
         return ""
-    shared = [m for m in options[0] if all(m in o for o in options)]
-    rest = [describe([m for m in o if m not in shared]) for o in options]
-    rest = [r for r in dict.fromkeys(rest) if r != "time TBA"]
-    text = describe(shared) if shared else ""
-    if rest:
-        more = f" | ...{len(rest) - limit} more" if len(rest) > limit else ""
-        choice = "one of: " + " | ".join(rest[:limit]) + more
-        text = f"{text}, plus {choice}" if text else choice
-    return text
+    if len(options) == 1:
+        return describe(options[0])
+    remaining = list(options)
+    groups = []
+    while remaining:
+        counts = Counter(k for o in remaining for k in {_meeting_key(m) for m in o})
+        best_key, best_n = min(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        if best_n < 2:
+            remaining.sort(key=lambda o: tuple(_meeting_key(m) for m in o))
+            groups.extend([o] for o in remaining)
+            break
+        group = [o for o in remaining if any(_meeting_key(m) == best_key for m in o)]
+        remaining = [o for o in remaining if o not in group]
+        groups.append(group)
+    parts = [_format_group(g, limit) for g in groups]
+    if len(parts) == 1:
+        return parts[0]
+    if all(len(g) == 1 for g in groups):
+        more = f" | ...{len(parts) - limit} more" if len(parts) > limit else ""
+        return "one of: " + " | ".join(parts[:limit]) + more
+    return "one of: " + " ; ".join(f"({p})" if len(g) > 1 else p for g, p in zip(groups, parts))
 
 
 def render_times(codes, terms, times):
@@ -181,8 +215,8 @@ def render_times(codes, terms, times):
                 lines.append(f"{code}, {term}: {text}")
     if not lines:
         return ""
-    return ("Class meeting times (from the UC Davis Class Search Tool). Where a course says \"plus one of\","
-            " the student picks one section:\n" + "\n".join(lines))
+    return ("Class meeting times (from the UC Davis Class Search Tool). Where a course says \"one of:\","
+            " the student picks one option:\n" + "\n".join(lines))
 
 
 if __name__ == "__main__":

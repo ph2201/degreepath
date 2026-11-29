@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from class_times import find_clashes, load_times, parse_paste, render_times
+from class_times import _compact, _options, find_clashes, load_times, parse_paste, render_times
 
 PASTE = """\
 11:00 - 1:50 PM, TR\tECS 289
@@ -58,6 +58,33 @@ class TestFindClashes(unittest.TestCase):
         result = find_clashes({"Winter 2027": ["ECS 150", "ECS 299"], "Fall 2027": ["ECS 150"]}, TIMES)
         self.assertEqual(result["clashes"], [])
         self.assertEqual(len(result["unchecked"]), 2)
+
+
+class TestCompactAndRender(unittest.TestCase):
+    def test_options_deduplicates_reversed_meeting_order(self):
+        disc = meeting("T", 900, 950)
+        sections = {"A01": [LECTURE_10, disc], "A02": [disc, LECTURE_10]}
+        self.assertEqual(_options(sections), [[LECTURE_10, disc]])
+
+    def test_compact_single_lecture_factors_shared_meeting(self):
+        d1, d2 = meeting("F", 730, 780), meeting("F", 790, 840)
+        text = _compact({"A01": [d2, LECTURE_11], "A02": [LECTURE_11, d1]})
+        self.assertEqual(text, "MWF 11:00 AM-11:50 AM, plus one of: F 12:10 PM-1:00 PM | F 1:10 PM-2:00 PM")
+
+    def test_compact_keeps_discussion_free_section(self):
+        d1 = meeting("F", 790, 840)
+        text = _compact({"001": [LECTURE_10], "002": [LECTURE_10, d1]})
+        self.assertEqual(text, "MWF 10:00 AM-10:50 AM, plus one of: no extra meeting | F 1:10 PM-2:00 PM")
+
+    def test_compact_multi_lecture_keeps_every_lecture_on_real_data(self):
+        times = load_times()
+        mat21b = render_times(["MAT 021B"], ["Winter 2027"], times)
+        for lec in ("MWF 9:00 AM-9:50 AM", "MWF 1:10 PM-2:00 PM", "MWF 3:10 PM-4:00 PM", "MWF 5:10 PM-6:00 PM"):
+            self.assertIn(lec, mat21b)
+        self.assertNotIn("more", mat21b)
+        mat21c = render_times(["MAT 021C"], ["Spring 2027"], times)
+        self.assertIn("MWF 12:10 PM-1:00 PM", mat21c)
+        self.assertIn('"one of:"', mat21b)
 
 
 class TestTimesFile(unittest.TestCase):
