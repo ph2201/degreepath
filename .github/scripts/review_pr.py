@@ -10,6 +10,7 @@ import tempfile
 from cursor_sdk import Agent, AgentOptions, CursorAgentError, LocalAgentOptions
 
 MAX_DIFF_CHARS = 60_000
+MAX_ATTEMPTS = 2
 DEFAULT_MODEL = "claude-sonnet-5-5"
 
 SYSTEM_PROMPT = """\
@@ -42,11 +43,12 @@ def call_cursor(api_key: str, model: str, prompt: str) -> dict:
         raise ValueError(f"Cursor run {run.id} ended as {run.status}")
 
     text = (run.result or "").strip()
+    print(f"Raw reply from run {run.id}:\n{text or '(empty)'}", file=sys.stderr)
 
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-
-    result = json.loads(text)
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        raise ValueError(f"No JSON object in reply: {text[:200]!r}")
+    result = json.loads(text[start : end + 1])
     if not isinstance(result.get("approve"), bool) or not isinstance(
         result.get("serious_issues"), list
     ):
@@ -79,14 +81,17 @@ def main() -> int:
     )
 
     model = os.environ.get("REVIEW_MODEL", DEFAULT_MODEL)
-    try:
-        verdict = call_cursor(api_key, model, prompt)
-    except (CursorAgentError, ValueError, json.JSONDecodeError) as exc:
-        verdict = {
-            "approve": False,
-            "serious_issues": [f"Automated review failed to run cleanly: {exc}"],
-            "summary": "Could not complete automated review; leaving PR open for manual check.",
-        }
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            verdict = call_cursor(api_key, model, prompt)
+            break
+        except (CursorAgentError, ValueError, json.JSONDecodeError) as exc:
+            print(f"Review attempt {attempt} failed: {exc}", file=sys.stderr)
+            verdict = {
+                "approve": False,
+                "serious_issues": [f"Automated review failed to run cleanly: {exc}"],
+                "summary": "Could not complete automated review; leaving PR open for manual check.",
+            }
 
     if not tests_passed:
         verdict["approve"] = False
