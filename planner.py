@@ -300,6 +300,40 @@ def make_plans(model, system, test, record, ranked="", times="", variants=VARIAN
         return {name: job.result() for name, job in jobs.items()}
 
 
+def plan_signature(plan):
+    """Canonical comparable key for a parsed plan, used to drop duplicate alternative plans."""
+    if not plan:
+        return None
+    return tuple((term, tuple(sorted(norm(c) for c in codes))) for term, codes in plan.items())
+
+
+def alternative_prompts(test, record, ranked="", times="", plan_a=None):
+    """Build prompts for Plan B and Plan C given Plan A's parsed schedule so alternatives genuinely differ."""
+    summary = "; ".join(f"{t}: {', '.join(codes)}" for t, codes in (plan_a or {}).items())
+    ref = f" Plan A already scheduled: {summary}." if summary else ""
+    nudge_b = (
+        f"{VARIANTS['Plan B']}{ref}"
+        + (" Swap at least one elective from Plan A for another eligible elective from the ranked list if available."
+           if summary else "")
+    )
+    if len(test.get("terms") or ()) < 2:
+        nudge_c = (
+            "This is plan C of three alternatives for a single quarter."
+            f"{ref} Choose a noticeably different mix of eligible courses from Plan A while keeping every course"
+            " I've chosen to add and the course load."
+        )
+    else:
+        nudge_c = (
+            f"{VARIANTS['Plan C']}{ref}"
+            + (" Move at least one required or elective course to a different quarter than Plan A where prerequisites"
+               " and offerings allow." if summary else "")
+        )
+    return {
+        "Plan B": plan_prompt(test, record, f"{ranked}\n\n{nudge_b}".strip(), times),
+        "Plan C": plan_prompt(test, record, f"{ranked}\n\n{nudge_c}".strip(), times),
+    }
+
+
 def cost(model, usage):
     return sum(usage[k] * rate for k, rate in MODELS[model][2].items()) / 1e6
 

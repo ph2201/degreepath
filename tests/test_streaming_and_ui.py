@@ -183,6 +183,109 @@ class TestAppHelpers(unittest.TestCase):
         self.assertIn("dp-verdict--fail", bad_verdict)
         self.assertIn("dp-check-pill--bad", bad_verdict)
 
+    def test_clash_check_verdict_quarter_card_and_export(self):
+        chk = self.checkers["cs"]
+        hist = {
+            "id": "you", "major": "cs", "track": None, "entered": "Fall 2025",
+            "units_completed": 60, "notes": [], "equivalents": {},
+            "terms": [
+                {"term": "AP/IB/transfer credit", "courses": ["MAT 021A", "MAT 021B"]},
+                {"term": "Fall 2025", "courses": ["ECS 036A", "MAT 021C", "UWP 001"]},
+                {"term": "Winter 2026", "courses": ["ECS 036B", "ECS 020", "MAT 022A"]},
+                {"term": "Fall 2026", "status": "in progress", "courses": ["ECS 036C", "ECS 050", "MAT 022AL", "STA 032"]},
+            ],
+        }
+        plan = {"Winter 2027": ["ECS 122A", "ECS 154A"]}
+        report = chk.check_plan(hist, plan)
+
+        clean_times = {"Winter 2027": {
+            "ECS 122A": {"A01": [{"days": "MWF", "start": 600, "end": 650}]},
+            "ECS 154A": {"A01": [{"days": "MWF", "start": 660, "end": 710}]},
+        }}
+        clean_info = app.evaluate_clashes(plan, clean_times)
+        self.assertEqual(clean_info["clashes"], [])
+        self.assertEqual(clean_info["checked_courses"], 2)
+        clean_verdict = app.render_verdict_html(report, "2 High", clean_info)
+        self.assertIn("No time clashes", clean_verdict)
+        self.assertIn("dp-verdict--pass", clean_verdict)
+
+        clash_times = {"Winter 2027": {
+            "ECS 122A": {"A01": [{"days": "MWF", "start": 600, "end": 650}]},
+            "ECS 154A": {"A01": [{"days": "MWF", "start": 600, "end": 650}]},
+        }}
+        clash_info = app.evaluate_clashes(plan, clash_times)
+        self.assertEqual(len(clash_info["clashes"]), 1)
+        clash_verdict = app.render_verdict_html(report, "2 High", clash_info)
+        self.assertIn("dp-verdict--fail", clash_verdict)
+        self.assertIn("time clash", clash_verdict.lower())
+        cards = app.build_plan_cards_data(chk, hist, plan, None, StubOffering(), report, clash_info)
+        html = app.render_quarter_cards_html(cards)
+        self.assertIn("dp-qcard-cap--err", html)
+        export = app.build_advisor_export(app.MAJORS["cs"], hist, cards, report, "2 High", clash_info, "Plan B · Alt electives")
+        self.assertIn("Plan B · Alt electives", export)
+        self.assertIn("TIME CLASHES FOUND", export)
+
+        unchecked_info = app.evaluate_clashes({"Fall 2027": ["ECS 122A"]}, clean_times)
+        self.assertEqual(unchecked_info["checked_courses"], 0)
+        unchecked_verdict = app.render_verdict_html(report, "1 High", unchecked_info)
+        self.assertNotIn("No time clashes", unchecked_verdict)
+        self.assertIn("Class times not checked", unchecked_verdict)
+
+    def test_candidate_time_codes_scopes_to_ranked_chosen_and_missing_required(self):
+        chk = self.checkers["cs"]
+        hist = self.histories["cs-01"]
+        codes = app.candidate_time_codes(chk, hist, [{"code": "ECS 171"}], ["ECS 170"])
+        self.assertIn("ECS 171", codes)
+        self.assertIn("ECS 170", codes)
+        # Missing required upper-div course not yet taken is included even if not in ranked
+        self.assertIn("ECS 150", codes)
+        # Already-taken course is excluded
+        self.assertNotIn("ECS 036A", codes)
+
+    def test_merge_alternative_results_deduplicates_and_tracks_errors(self):
+        plan_a_reply = '```json\n{"Winter 2027": ["ECS 122A", "ECS 171"]}\n```'
+        same_reply = '```json\n{"Winter 2027": ["ECS 171", "ECS 122A"]}\n```'
+        diff_reply = '```json\n{"Winter 2027": ["ECS 122A", "ECS 170"]}\n```'
+        existing = {"Plan A": {"label": "Plan A · Best fit", "reply": plan_a_reply, "usage": {}, "model": "haiku-5.5", "error": None}}
+        alt = {
+            "Plan B": {"reply": same_reply, "usage": {}, "used_model": "haiku-5.5", "error": None},
+            "Plan C": {"reply": diff_reply, "usage": {}, "used_model": "haiku-5.5", "error": None},
+        }
+        merged, errors, skipped = app.merge_alternative_results(existing, alt, 2)
+        self.assertEqual(list(merged.keys()), ["Plan A", "Plan C"])
+        self.assertEqual(skipped, 1)
+        self.assertEqual(errors, [])
+
+        alt_err = {"Plan B": {"reply": None, "usage": None, "used_model": "haiku-5.5", "error": "HTTP 503"}}
+        merged2, errors2, skipped2 = app.merge_alternative_results(existing, alt_err, 1)
+        self.assertEqual(list(merged2.keys()), ["Plan A"])
+        self.assertEqual(skipped2, 0)
+        self.assertEqual(len(errors2), 1)
+
+    def test_run_alt_jobs_streams_without_gemini_fallback(self):
+        seen_fallbacks = []
+
+        def fake_stream(model, system, turns, on_event=None, cancel_check=None, fallback=P.FALLBACK):
+            seen_fallbacks.append(fallback)
+            if on_event:
+                on_event("text", "plan text")
+            return '```json\n{"Winter 2027": ["ECS 122A"]}\n```', {"seconds": 1.0}, model
+
+        alt_job = {
+            "model": "haiku-5.5", "cancelled": False, "done": False,
+            "variants": {
+                "Plan B": {"phase": "connecting", "text_chars": 0, "thinking_chars": 0, "reply": None, "usage": None, "used_model": "haiku-5.5", "error": None, "done": False},
+                "Plan C": {"phase": "connecting", "text_chars": 0, "thinking_chars": 0, "reply": None, "usage": None, "used_model": "haiku-5.5", "error": None, "done": False},
+            },
+        }
+        with patch.object(P, "stream_ask_with_fallback", side_effect=fake_stream):
+            app.run_alt_jobs(alt_job, "sys", {"Plan B": "pB", "Plan C": "pC"})
+
+        self.assertTrue(alt_job["done"])
+        self.assertEqual(seen_fallbacks, [None, None])
+        self.assertEqual(alt_job["variants"]["Plan B"]["phase"], "done")
+        self.assertEqual(alt_job["variants"]["Plan C"]["phase"], "done")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,7 @@ import os
 import re
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from html import escape
 
@@ -11,6 +12,7 @@ import streamlit as st
 
 import planner as P
 from checker import FULL_TIME, PASS_ONE, PASS_TWO, history_courses, norm, prereq_met
+from class_times import find_clashes, load_times
 from ml.offering import OfferingModel, summarise
 from ml.ranker import Ranker, fits, is_pick, recommend, render_ranked
 from oasis import parse_oasis
@@ -386,6 +388,13 @@ button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) * 
 }
 .dp-verdict--pass .dp-verdict-sub { color: var(--dp-green); }
 .dp-verdict--fail .dp-verdict-sub { color: var(--dp-red); }
+.dp-verdict-note {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--dp-muted);
+  text-wrap: pretty;
+}
 .dp-verdict-list {
   margin: 0.65rem 0 0;
   padding-left: 1.15rem;
@@ -447,6 +456,10 @@ button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) * 
   font-size: 0.82rem;
   color: var(--dp-amber);
   padding: 0.45rem 0 0.15rem;
+}
+.dp-qcard-cap--err {
+  color: var(--dp-red);
+  font-weight: 600;
 }
 .dp-course-row {
   display: flex;
@@ -603,6 +616,11 @@ def load_offering():
 @st.cache_resource
 def load_matchers():
     return P.load_matchers(CHECKERS)
+
+
+@st.cache_resource
+def load_class_times():
+    return load_times()
 
 
 def load_keys():
@@ -779,14 +797,111 @@ def render_requirements_html(results):
     return f'<div class="dp-req-list">{"".join(rows)}</div>'
 
 
-def render_verdict_html(report, offering_summary):
-    passed = not report.problems
+def candidate_time_codes(chk, hist, ranked, chosen):
+    """Scoped untaken course codes to include in the meeting-times prompt block."""
+    done, current = history_courses(hist)
+    taken = done | current
+    codes = [r["code"] for r in (ranked or [])] + list(chosen or [])
+    track = hist.get("track")
+    missing_ids = {r.id for r in chk.audit(taken, track) if not r.satisfied}
+    for r in chk.requirements:
+        if r["id"] not in missing_ids:
+            continue
+        check = chk._on_track(r["check"], track)
+        if check is None or is_pick(check, track):
+            continue
+        for c in r.get("courses") or ():
+            nc = norm(c)
+            if nc not in taken:
+                codes.append(nc)
+    if not ranked:
+        for c in chk.data.get("courses") or ():
+            nc = norm(c["code"])
+            if nc not in taken:
+                codes.append(nc)
+    return list(dict.fromkeys(norm(c) for c in codes))
+
+
+def evaluate_clashes(plan, times):
+    """Run deterministic meeting-time clash check and count planned courses with published times."""
+    res = find_clashes(plan, times)
+    checked = 0
+    total = 0
+    for term, codes in plan.items():
+        term_times = times.get(term, {})
+        for code in dict.fromkeys(codes):
+            total += 1
+            if any(term_times.get(code, {}).values()):
+                checked += 1
+    return {
+        "clashes": res["clashes"],
+        "unchecked": res["unchecked"],
+        "checked_courses": checked,
+        "total_courses": total,
+    }
+
+
+def variant_label(name, term_count):
+    if name == "Plan A":
+        return "Plan A · Best fit"
+    if name == "Plan B":
+        return "Plan B · Alt electives"
+    if name == "Plan C":
+        return "Plan C · Alt mix" if term_count < 2 else "Plan C · Alt order"
+    return name
+
+
+def merge_alternative_results(existing_variants, alt_results, term_count):
+    """Deduplicate completed alternative plans against existing variants. Returns (variants, errors, skipped_dups)."""
+    merged = dict(existing_variants)
+    seen_sigs = set()
+    for entry in merged.values():
+        sig = P.plan_signature(P.parse_plan(entry["reply"])) if entry.get("reply") else None
+        if sig is not None:
+            seen_sigs.add(sig)
+    errors = []
+    skipped_dups = 0
+    for name, item in alt_results.items():
+        if item.get("error") or not item.get("reply"):
+            errors.append(f"{name}: {item.get('error') or 'no reply returned'}")
+            continue
+        sig = P.plan_signature(P.parse_plan(item["reply"]))
+        if sig is not None and sig in seen_sigs:
+            skipped_dups += 1
+            continue
+        if sig is not None:
+            seen_sigs.add(sig)
+        merged[name] = {
+            "label": variant_label(name, term_count),
+            "reply": item["reply"],
+            "usage": item["usage"],
+            "model": item["used_model"],
+            "error": None,
+        }
+    return merged, errors, skipped_dups
+
+
+def render_verdict_html(report, offering_summary, clash_info=None):
+    clashes = (clash_info or {}).get("clashes") or []
+    unchecked = (clash_info or {}).get("unchecked") or []
+    checked_courses = (clash_info or {}).get("checked_courses", 0)
+    passed = not report.problems and not clashes
     cls = "dp-verdict--pass" if passed else "dp-verdict--fail"
-    title = (
-        "Verified against 2026-27 catalog rules"
-        if passed
-        else f"{len(report.problems)} rule problem{'' if len(report.problems) == 1 else 's'} found — review before enrolling"
-    )
+    if passed:
+        title = (
+            "Verified against 2026-27 catalog rules & class times"
+            if checked_courses > 0
+            else "Verified against 2026-27 catalog rules"
+        )
+    elif report.problems and clashes:
+        title = (
+            f"{len(report.problems)} rule problem{'' if len(report.problems) == 1 else 's'} & "
+            f"{len(clashes)} time clash{'' if len(clashes) == 1 else 'es'} — review before enrolling"
+        )
+    elif clashes:
+        title = f"{len(clashes)} class time clash{'' if len(clashes) == 1 else 'es'} found — review before enrolling"
+    else:
+        title = f"{len(report.problems)} rule problem{'' if len(report.problems) == 1 else 's'} found — review before enrolling"
     why_texts = [p.why for p in report.problems]
     checks = [
         ("Catalog courses", not any("not in catalog" in w for w in why_texts)),
@@ -794,21 +909,36 @@ def render_verdict_html(report, offering_summary):
         ("No repeats", not any("already taken" in w for w in why_texts)),
         ("Within 19-unit cap", not any("unit cap" in w for w in why_texts)),
     ]
+    if clash_info is not None and (clashes or checked_courses > 0):
+        checks.append(("No time clashes", not clashes))
     pills = "".join(
         f'<span class="dp-check-pill {"dp-check-pill--ok" if ok else "dp-check-pill--bad"}">'
         f'{escape(label)}</span>'
         for label, ok in checks
     )
     prob_list = ""
-    if report.problems:
-        items = "".join(f"<li>{escape(str(p))}</li>" for p in report.problems)
+    all_issues = [str(p) for p in report.problems] + list(clashes)
+    if all_issues:
+        items = "".join(f"<li>{escape(issue)}</li>" for issue in all_issues)
         prob_list = f'<ul class="dp-verdict-list">{items}</ul>'
     sub = f'<div class="dp-verdict-sub"><strong>Offering confidence:</strong> {escape(offering_summary)}</div>' if offering_summary else ""
+    times_note = ""
+    if clash_info is not None:
+        if unchecked:
+            times_note = (
+                '<div class="dp-verdict-note"><strong>Class times not checked:</strong> '
+                f'{escape(" ".join(unchecked))} Confirm sections and GEs in Schedule Builder.</div>'
+            )
+        elif checked_courses > 0:
+            times_note = (
+                '<div class="dp-verdict-note">Class times checked against published UC Davis schedules '
+                '(GE slots aren\'t checked).</div>'
+            )
     parts = [
         f'<div class="dp-verdict {cls}">'
         f'<div class="dp-verdict-head"><span>{escape(title)}</span></div>'
         f'<div class="dp-verdict-checks">{pills}</div>'
-        f'{prob_list}{sub}'
+        f'{prob_list}{sub}{times_note}'
         '</div>'
     ]
     if report.warnings:
@@ -822,7 +952,7 @@ def render_verdict_html(report, offering_summary):
     return "".join(parts)
 
 
-def build_plan_cards_data(chk, hist, plan, mix, offering, report):
+def build_plan_cards_data(chk, hist, plan, mix, offering, report, clash_info=None):
     """Structured per-quarter data for both quarter cards and the advisor download."""
     done, current = history_courses(hist)
     running_done = set(done | current)
@@ -836,6 +966,7 @@ def build_plan_cards_data(chk, hist, plan, mix, offering, report):
     for w in report.warnings:
         if w.code:
             warn_map.setdefault((w.term, norm(w.code)), []).append(w.why)
+    all_clashes = (clash_info or {}).get("clashes") or []
 
     cards = []
     for term, raw_codes in plan.items():
@@ -874,12 +1005,14 @@ def build_plan_cards_data(chk, hist, plan, mix, offering, report):
             cap_note = "Over 17 units — add the last course in Pass Two"
         elif total_units < FULL_TIME:
             cap_note = "Under 12 units (minimum for full-time status)"
+        term_clashes = [msg.removeprefix(f"{term}: ") for msg in all_clashes if msg.startswith(f"{term}:")]
         cards.append({
             "term": term,
             "rows": rows,
             "ge_slots": ge_slots,
             "total_units": total_units,
             "cap_note": cap_note,
+            "clashes": term_clashes,
         })
         running_done |= set(codes)
     return cards
@@ -890,6 +1023,10 @@ def render_quarter_cards_html(cards):
     for q in cards:
         units_txt = f"{q['total_units']:g} units" + (" (est.)" if q["ge_slots"] else "")
         cap_html = f'<div class="dp-qcard-cap">{escape(q["cap_note"])}</div>' if q["cap_note"] else ""
+        clash_html = "".join(
+            f'<div class="dp-qcard-cap dp-qcard-cap--err">Time clash: {escape(msg)}</div>'
+            for msg in q.get("clashes") or ()
+        )
         row_html = []
         for c in q["rows"]:
             flag_html = "".join(
@@ -924,17 +1061,18 @@ def render_quarter_cards_html(cards):
             '<section class="dp-qcard">'
             f'<div class="dp-qcard-head"><h3>{escape(q["term"])}</h3>'
             f'<span class="dp-qcard-units">{escape(units_txt)}</span></div>'
-            f'{cap_html}'
+            f'{cap_html}{clash_html}'
             f'{"".join(row_html)}'
             '</section>'
         )
     return f'<div class="dp-quarters">{"".join(blocks)}</div>'
 
 
-def build_advisor_export(major_name, hist, cards, report, offering_summary):
+def build_advisor_export(major_name, hist, cards, report, offering_summary, clash_info=None, variant_label_txt=None):
     """Plain-text summary ready to save, print, or email to an academic advisor."""
+    header = f"DegreePath Plan ({variant_label_txt}) — {major_name}" if variant_label_txt else f"DegreePath Plan — {major_name}"
     lines = [
-        f"DegreePath Plan — {major_name}",
+        header,
         f"Generated {date.today().isoformat()} from the 2026-27 UC Davis General Catalog",
     ]
     if hist.get("track"):
@@ -953,6 +1091,15 @@ def build_advisor_export(major_name, hist, cards, report, offering_summary):
         lines.append(f"PROBLEMS FOUND ({len(report.problems)}):")
         for p in report.problems:
             lines.append(f"  - {p}")
+    if clash_info is not None:
+        if clash_info.get("clashes"):
+            lines.append(f"TIME CLASHES FOUND ({len(clash_info['clashes'])}):")
+            for msg in clash_info["clashes"]:
+                lines.append(f"  - {msg}")
+        elif clash_info.get("checked_courses", 0) > 0:
+            lines.append("CLASS TIMES: PASS — No meeting-time clashes found among checked courses.")
+        for note in clash_info.get("unchecked") or ():
+            lines.append(f"  Note: {note}")
     if report.warnings:
         lines.append("Offering warnings (check Schedule Builder):")
         for w in report.warnings:
@@ -966,6 +1113,8 @@ def build_advisor_export(major_name, hist, cards, report, offering_summary):
         lines.append(f"\n{q['term']} ({u})")
         if q["cap_note"]:
             lines.append(f"  Note: {q['cap_note']}")
+        for msg in q.get("clashes") or ():
+            lines.append(f"  ! Time clash: {msg}")
         for c in q["rows"]:
             lines.append(f"  * {c['code']} — {c['title']} ({c['units_display']})")
             lines.append(f"    Requirement: {c['req']} | Offering: {c['offering']}")
@@ -1038,6 +1187,55 @@ def run_plan_job(job, system, prompt):
         job["done"] = True
 
 
+def run_alt_jobs(alt_job, system, prompts):
+    """Background worker for streaming Plan B and Plan C in parallel without using Gemini fallback quota."""
+    def run_one(name, prompt):
+        state = alt_job["variants"][name]
+
+        def on_event(kind, payload):
+            if kind == "phase":
+                state["phase"] = payload
+            elif kind == "thinking":
+                state["phase"] = "thinking"
+                state["thinking_chars"] += len(payload)
+            elif kind == "text":
+                state["phase"] = "writing"
+                state["text_chars"] += len(payload)
+
+        try:
+            reply, usage, used = P.stream_ask_with_fallback(
+                alt_job["model"],
+                system,
+                [prompt],
+                on_event=on_event,
+                cancel_check=lambda: alt_job["cancelled"],
+                fallback=None,
+            )
+            if alt_job["cancelled"]:
+                state["phase"] = "cancelled"
+            else:
+                state["reply"] = reply
+                state["usage"] = usage
+                state["used_model"] = used
+                state["phase"] = "done"
+        except P.Cancelled:
+            state["phase"] = "cancelled"
+        except (RuntimeError, OSError, KeyError) as e:
+            state["error"] = str(e)
+            state["phase"] = "error"
+        finally:
+            state["done"] = True
+
+    try:
+        if prompts:
+            with ThreadPoolExecutor(len(prompts)) as pool:
+                futs = [pool.submit(run_one, name, prompt) for name, prompt in prompts.items()]
+                for fut in futs:
+                    fut.result()
+    finally:
+        alt_job["done"] = True
+
+
 def load_example(major):
     ex_id = st.session_state.get(f"example_{major}", "")
     h = EXAMPLES.get(ex_id)
@@ -1071,6 +1269,9 @@ def clear_record(major):
     st.session_state[f"example_{major}"] = ""
     st.session_state._example_record = None
     st.session_state._example_equivalents = {}
+    if old_alt := st.session_state.pop("alt_job", None):
+        old_alt["cancelled"] = True
+    st.session_state.pop("active_variant", None)
     st.session_state.pop("result", None)
     st.session_state.pop("plan_error", None)
     for k in list(st.session_state):
@@ -1108,7 +1309,7 @@ def render_plan_job_status():
                 st.markdown(f"3. **In progress** — Checking prerequisites, offerings, and unit caps ({elapsed}s)…")
             else:
                 st.markdown(f"3. **In progress** — Contacting planner ({elapsed}s)…")
-            st.markdown("4. **Next** — Verify every course against 2026-27 catalog rules")
+            st.markdown("4. **Next** — Verify every course against 2026-27 catalog rules & class times")
             st.caption("Keep this tab open — this usually takes 40 to 90 seconds. Editing other fields won't cancel this run.")
             if st.button("Cancel", key=f"cancel_job_{job['id']}"):
                 job["cancelled"] = True
@@ -1124,17 +1325,72 @@ def render_plan_job_status():
         st.rerun(scope="app")
     else:
         st.session_state.pop("plan_error", None)
+        st.session_state.pop("active_variant", None)
         st.session_state["result"] = {
+            "id": job["id"],
             "major": job["major"],
             "model": job["used_model"],
+            "requested_model": job["model"],
             "hist": job["hist"],
             "terms": job["terms"],
             "mix": job["mix"],
             "input_sig": job["input_sig"],
+            "extra": job.get("extra", ""),
+            "times_text": job.get("times_text", ""),
             "reply": job["reply"],
             "usage": job["usage"],
+            "variants": {
+                "Plan A": {
+                    "label": variant_label("Plan A", len(job["terms"])),
+                    "reply": job["reply"],
+                    "usage": job["usage"],
+                    "model": job["used_model"],
+                    "error": None,
+                }
+            },
+            "alt_ran": False,
+            "alt_errors": [],
+            "alt_skipped_dups": 0,
         }
         st.rerun(scope="app")
+
+
+@st.fragment(run_every=0.5)
+def render_alt_job_status():
+    alt_job = st.session_state.get("alt_job")
+    if not alt_job:
+        return
+    elapsed = int(time.time() - alt_job["started"])
+    if not alt_job["done"]:
+        with st.status(f"Building 2 alternative plans ({elapsed}s)…", expanded=True, state="running"):
+            for name, state in alt_job["variants"].items():
+                label = variant_label(name, alt_job["term_count"])
+                if state["phase"] == "done":
+                    st.markdown(f"- **{label}** — Done")
+                elif state["phase"] == "error":
+                    st.markdown(f"- **{label}** — Failed")
+                elif state["phase"] == "writing":
+                    st.markdown(f"- **{label}** — Drafting schedule ({state['text_chars']:,} chars)…")
+                elif state["phase"] == "thinking":
+                    st.markdown(f"- **{label}** — Checking alternatives and rules ({elapsed}s)…")
+                else:
+                    st.markdown(f"- **{label}** — Contacting planner ({elapsed}s)…")
+            st.caption("Both alternatives stream in parallel and reuse your cached catalog (~30 to 60 seconds).")
+            if st.button("Cancel alternatives", key=f"cancel_alt_{alt_job['id']}"):
+                alt_job["cancelled"] = True
+                st.session_state.pop("alt_job", None)
+                st.rerun(scope="app")
+        return
+
+    st.session_state.pop("alt_job", None)
+    r = st.session_state.get("result")
+    if not alt_job["cancelled"] and r and r.get("id") == alt_job["result_id"]:
+        merged, errors, skipped = merge_alternative_results(r["variants"], alt_job["variants"], len(r["terms"]))
+        r["variants"] = merged
+        r["alt_errors"] = errors
+        r["alt_skipped_dups"] = skipped
+        r["alt_ran"] = True
+    st.rerun(scope="app")
 
 
 def main():
@@ -1449,7 +1705,13 @@ def main():
                 )
                 + "."
             )
-            prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), extra.strip())
+            extra = extra.strip()
+            times_text = P.times_block(
+                candidate_time_codes(chk, hist, ranked, chosen), plan_terms, times=load_class_times()
+            )
+            prompt = P.plan_prompt({"cut": None, "terms": plan_terms}, P.render_history(hist), extra, times_text)
+            if old_alt := st.session_state.pop("alt_job", None):
+                old_alt["cancelled"] = True
             job = {
                 "id": time.time_ns(),
                 "major": major,
@@ -1458,6 +1720,8 @@ def main():
                 "terms": list(plan_terms),
                 "mix": dict(mix),
                 "input_sig": input_sig,
+                "extra": extra,
+                "times_text": times_text,
                 "ranked_count": len(ranked),
                 "started": time.time(),
                 "phase": "connecting",
@@ -1483,20 +1747,44 @@ def main():
         # ── Plan result ──────────────────────────────────────────────────────
         if (r := st.session_state.get("result")) and r["major"] == major:
             chk_r = CHECKERS[r["major"]]
-            plan = P.parse_plan(r["reply"])
+            variants = r.get("variants") or {
+                "Plan A": {
+                    "label": variant_label("Plan A", len(r["terms"])),
+                    "reply": r["reply"],
+                    "usage": r["usage"],
+                    "model": r["model"],
+                    "error": None,
+                }
+            }
             if r.get("input_sig") != input_sig:
                 st.info("Your courses or settings changed since this plan was made. Tap **Make my plan** above to refresh it.")
             st.subheader(" and ".join(r["terms"]), anchor=False)
+            if len(variants) > 1:
+                if st.session_state.get("active_variant") not in variants:
+                    st.session_state["active_variant"] = "Plan A"
+                active_name = st.segmented_control(
+                    "Compare plans",
+                    list(variants),
+                    format_func=lambda k: variants[k]["label"],
+                    default="Plan A",
+                    required=True,
+                    key="active_variant",
+                )
+            else:
+                active_name = "Plan A"
+            active = variants.get(active_name) or next(iter(variants.values()))
+            plan = P.parse_plan(active["reply"])
             if plan is None:
                 st.warning("The planner's reply wasn't in a format the rule checker could verify. Try generating again.")
-                st.markdown(humanize_refs(r["reply"], chk_r))
+                st.markdown(humanize_refs(active["reply"], chk_r))
             else:
                 report = chk_r.check_plan(r["hist"], plan)
-                cards = build_plan_cards_data(chk_r, r["hist"], plan, r.get("mix"), load_offering(), report)
+                clash_info = evaluate_clashes(plan, load_class_times())
+                cards = build_plan_cards_data(chk_r, r["hist"], plan, r.get("mix"), load_offering(), report, clash_info)
                 all_labels = [c["offering"] for q in cards for c in q["rows"]]
                 offering_summary = summarise(all_labels)
 
-                st.html(render_verdict_html(report, offering_summary))
+                st.html(render_verdict_html(report, offering_summary, clash_info))
                 st.html(offering_legend_html())
                 st.html(render_quarter_cards_html(cards))
 
@@ -1520,21 +1808,105 @@ def main():
                     '</div>'
                 )
 
-                export_txt = build_advisor_export(MAJORS[r["major"]], r["hist"], cards, report, offering_summary)
+                active_label = active["label"] if len(variants) > 1 else None
+                slug = f"-{active_name.lower().replace(' ', '-')}" if len(variants) > 1 else ""
+                export_txt = build_advisor_export(
+                    MAJORS[r["major"]], r["hist"], cards, report, offering_summary, clash_info, active_label
+                )
                 st.download_button(
                     "Save plan for your advisor",
                     data=export_txt,
-                    file_name=f"degreepath-{r['major']}-plan.txt",
+                    file_name=f"degreepath-{r['major']}{slug}-plan.txt",
                     mime="text/plain",
                     icon=":material/download:",
                     width="stretch",
                 )
-                st.caption("Plain-text file with your schedule, offering confidence, rule check summary, and disclaimer.")
+                st.caption("Plain-text file with your schedule, offering confidence, rule & class-time checks, and disclaimer.")
+
+                if st.session_state.get("alt_job"):
+                    render_alt_job_status()
+                elif not r.get("alt_ran"):
+                    fell_back = r["model"] == P.FALLBACK and r.get("requested_model", r["model"]) != P.FALLBACK
+                    stale = r.get("input_sig") != input_sig
+                    if st.button(
+                        "Compare 2 alternative plans",
+                        disabled=job_running or stale or fell_back,
+                        width="stretch",
+                    ):
+                        plan_a = P.parse_plan(variants["Plan A"]["reply"])
+                        alt_prompts = P.alternative_prompts(
+                            {"cut": None, "terms": r["terms"]},
+                            P.render_history(r["hist"]),
+                            r.get("extra", ""),
+                            r.get("times_text", ""),
+                            plan_a=plan_a,
+                        )
+                        alt_job = {
+                            "id": time.time_ns(),
+                            "result_id": r.get("id"),
+                            "model": r["model"],
+                            "term_count": len(r["terms"]),
+                            "started": time.time(),
+                            "cancelled": False,
+                            "done": False,
+                            "variants": {
+                                name: {
+                                    "phase": "connecting",
+                                    "text_chars": 0,
+                                    "thinking_chars": 0,
+                                    "reply": None,
+                                    "usage": None,
+                                    "used_model": r["model"],
+                                    "error": None,
+                                    "done": False,
+                                }
+                                for name in alt_prompts
+                            },
+                        }
+                        st.session_state["alt_job"] = alt_job
+                        threading.Thread(
+                            target=run_alt_jobs,
+                            args=(alt_job, P.system_prompt(chk_r.data), alt_prompts),
+                            daemon=True,
+                        ).start()
+                        st.rerun()
+                    if fell_back:
+                        st.caption("Alternative plans are disabled while using the free-tier Gemini fallback (20 requests/day).")
+                    elif stale:
+                        st.caption("Refresh your main plan above before generating alternatives.")
+                    else:
+                        alt_desc = (
+                            "Generates two different course mixes using your current inputs (~30 to 60s)."
+                            if len(r["terms"]) < 2
+                            else "Generates an alternate-electives option and an alternate-order option (~30 to 60s)."
+                        )
+                        st.caption(alt_desc)
+                else:
+                    if len(variants) == 1 and r.get("alt_skipped_dups"):
+                        st.info(
+                            "We tried two alternatives, and your required courses and prerequisites leave only one "
+                            "valid schedule for these quarters."
+                        )
+                    elif r.get("alt_skipped_dups"):
+                        st.caption(f"{r['alt_skipped_dups']} alternative matched another plan and was hidden.")
+                    if r.get("alt_errors"):
+                        st.warning("Couldn't generate all alternatives: " + "; ".join(r["alt_errors"]))
 
                 with st.expander("Why this order & things to verify"):
-                    st.markdown(humanize_refs(r["reply"], chk_r))
+                    st.markdown(humanize_refs(active["reply"], chk_r))
                 with st.expander("Full rule check breakdown"):
                     st.markdown(report.markdown())
+                    if clash_info["clashes"]:
+                        st.markdown(
+                            "### Class meeting-time clashes\n"
+                            + "\n".join(f"- {m}" for m in clash_info["clashes"])
+                        )
+                    elif clash_info["checked_courses"] > 0:
+                        st.markdown("### Class meeting times\nNo meeting-time clashes found among checked courses.")
+                    if clash_info["unchecked"]:
+                        st.markdown(
+                            "**Unchecked:** " + " ".join(clash_info["unchecked"])
+                        )
 
     # ── Tab 2: How it works (Showcase judges & architecture) ─────────────────
     with tab_how:
@@ -1563,6 +1935,11 @@ def main():
             '<div class="dp-eval-desc">Audits requirement trees, evaluates tri-state prerequisites, and flags unknown codes, repeats, and quarters over the 19-unit cap.</div>'
             '</div>'
             '<div class="dp-eval-row">'
+            '<div class="dp-eval-top"><span class="dp-eval-name">Class meeting times &amp; clash checker (class_times.py)</span>'
+            '<span class="dp-eval-stat">Deterministic · Winter &amp; Spring 2027</span></div>'
+            '<div class="dp-eval-desc">Passes compact UC Davis Class Search meeting times into the planner and runs a backtracking section solver to verify no quarter has unavoidable overlaps.</div>'
+            '</div>'
+            '<div class="dp-eval-row">'
             '<div class="dp-eval-top"><span class="dp-eval-name">Course-ranking random forest (ml/ranker.py)</span>'
             '<span class="dp-eval-stat">0.73 Recall@10 (vs 0.56 rules, 0.42 popularity)</span></div>'
             '<div class="dp-eval-desc">15 features over 11 anonymous UC Davis histories (leave-one-student-out; 95% bootstrap gain +0.07 to +0.29).</div>'
@@ -1587,12 +1964,18 @@ def main():
 
         st.subheader("Live pipeline inspection", anchor=False)
         if (r := st.session_state.get("result")) and r["major"] == major:
-            u = r["usage"]
-            st.markdown(
-                f"**Last plan:** {MODELS[r['model']]} · **{u['seconds']:.0f}s** · "
-                f"est. **${P.cost(r['model'], u):.3f}** "
-                f"(input {u.get('input', 0):,}, cache read {u.get('cache_read', 0):,}, output {u.get('output', 0):,} tokens)."
-            )
+            variants_r = r.get("variants") or {
+                "Plan A": {"label": "Plan A", "model": r["model"], "usage": r["usage"]}
+            }
+            for entry in variants_r.values():
+                u = entry["usage"]
+                if not u:
+                    continue
+                st.markdown(
+                    f"**{entry['label']}:** {MODELS[entry['model']]} · **{u['seconds']:.0f}s** · "
+                    f"est. **${P.cost(entry['model'], u):.3f}** "
+                    f"(input {u.get('input', 0):,}, cache read {u.get('cache_read', 0):,}, output {u.get('output', 0):,} tokens)."
+                )
         else:
             st.caption("Generate a plan in Plan my quarters to see model latency, token counts, and estimated cost here.")
 

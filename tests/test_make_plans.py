@@ -84,6 +84,26 @@ class TestMakePlans(unittest.TestCase):
             self.assertIsNone(out[name]["model"])
             self.assertIn("HTTP 503", out[name]["error"])
 
+    def test_plan_signature_is_order_independent_and_normalised(self):
+        a = P.plan_signature({"Winter 2027": ["ecs 150", "ECS 122A"]})
+        b = P.plan_signature({"Winter 2027": ["ECS 122A", "ECS 150"]})
+        self.assertEqual(a, b)
+        self.assertIsNone(P.plan_signature(None))
+
+    def test_alternative_prompts_reference_plan_a_and_handle_single_quarter(self):
+        plan_a = {"Winter 2027": ["ECS 122A", "ECS 171"], "Spring 2027": ["ECS 150", "ECS 170"]}
+        two_q = P.alternative_prompts(TEST, "record", "ranked", "times", plan_a=plan_a)
+        self.assertEqual(list(two_q.keys()), ["Plan B", "Plan C"])
+        self.assertIn("ECS 122A, ECS 171", two_q["Plan B"])
+        self.assertIn("ECS 150, ECS 170", two_q["Plan C"])
+        self.assertIn("different quarter", two_q["Plan C"])
+
+        one_q = P.alternative_prompts(
+            {"cut": None, "terms": ["Winter 2027"]}, "record", "ranked", "", plan_a={"Winter 2027": ["ECS 122A"]}
+        )
+        self.assertIn("single quarter", one_q["Plan C"])
+        self.assertNotIn("different quarters", one_q["Plan C"])
+
 
 if __name__ == "__main__":
     unittest.main()
