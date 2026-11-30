@@ -247,7 +247,8 @@ def reasons(f):
     elif f["fills_missing_pick"]:
         out.append("counts toward a missing elective")
     if f["unlocks_missing"]:
-        out.append(f"prerequisite for {int(f['unlocks_missing'])} course(s) you still need")
+        n = int(f["unlocks_missing"])
+        out.append(f"prerequisite for {n} course{'' if n == 1 else 's'} you still need")
     if f["follows_last_term"]:
         out.append("follows from your latest quarter")
     if f["offered_next_season"] == 0:

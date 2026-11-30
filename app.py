@@ -265,6 +265,52 @@ button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) * 
   text-wrap: pretty;
 }
 
+/* Clickable elective cards. Each card is a keyed container (class st-key-elcard_...) holding one toggle.
+   The toggle's label is stretched over the card and made invisible, so clicking anywhere on the card flips
+   it; the toggle keeps its "Add XXX to plan" label for screen readers and keyboard users. */
+[class*="st-key-elcard_"] {
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+[class*="st-key-elcard_"]:hover {
+  border-color: var(--dp-accent);
+}
+[class*="st-key-elcard_"] [data-testid="stElementContainer"]:has([data-testid="stCheckbox"]) {
+  position: static;
+  margin-top: -1rem;
+}
+[class*="st-key-elcard_"] [data-testid="stCheckbox"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 2;
+}
+[class*="st-key-elcard_"] [data-testid="stCheckbox"] label {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+[class*="st-key-elcard_"]:has(input:checked) {
+  background: #eaf3fd;
+  border-color: var(--dp-accent);
+  box-shadow: 0 0 0 2px var(--dp-accent);
+}
+[class*="st-key-elcard_"]:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.45);
+}
+.dp-pick-state {
+  display: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dp-accent-dark);
+  margin-top: 0.35rem;
+}
+[class*="st-key-elcard_"]:has(input:checked) .dp-pick-state {
+  display: block;
+}
+
 /* Stacked phone-first requirements list (hairline rows, never nested cards) */
 .dp-req-list {
   display: flex;
@@ -593,29 +639,29 @@ button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) * 
 CHECKERS, EXAMPLES = {}, {}
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Loading the course catalog…")
 def load():
     return P.load_checkers(), P.load_histories()
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Ranking courses for you…")
 def load_ranker():
     """Course-ranking random forest, trained on anonymous histories using ml/params.json."""
     return Ranker.train(CHECKERS, EXAMPLES)
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Checking when courses are offered…")
 def load_offering():
     """Course-offering random forest, trained on the Winter 2027 schedule (ml/offering.py)."""
     return OfferingModel.train(P.load_json(P.INDEX)["courses"])
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Matching courses to your interests…")
 def load_matchers():
     return P.load_matchers(CHECKERS)
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Loading class times…")
 def load_class_times():
     return load_times()
 
@@ -1585,6 +1631,7 @@ def main():
                     f"{', '.join(active_terms)} (change quarters in step 5)."
                 )
                 st.html(offering_legend_html())
+                st.markdown("**Click a course to add it to your plan.**")
                 show_key = f"show_more_{major}"
                 show_all = st.session_state.get(show_key, False)
                 visible = electives[:12] if show_all else electives[:DEFAULT_CARDS]
@@ -1594,7 +1641,9 @@ def main():
                         reason = clean_elective_reason(r)
                         labels = offering_labels(chk, r["code"], active_terms)
                         badge_row = "".join(badge_html(f"{t}: {v}", v) for t, v in labels.items())
-                        with st.container(border=True):
+                        # The card itself is the control: the toggle below is stretched over the whole card and
+                        # hidden (see "Clickable elective cards" in STYLE), so a click anywhere on the card adds or removes it.
+                        with st.container(border=True, key=f"elcard_{major}_{r['code']}"):
                             st.html(
                                 '<div class="dp-elective-head">'
                                 f'<span class="dp-elective-code">{escape(r["code"])}</span>'
@@ -1604,6 +1653,7 @@ def main():
                                 f'<div class="dp-elective-req">Counts toward: {escape(req_label)}</div>'
                                 f'<div class="dp-elective-why">{escape(reason)}</div>'
                                 f'<div class="dp-badges-row">{badge_row}</div>'
+                                '<div class="dp-pick-state">✓ Added to your plan</div>'
                             )
                             key = f"add_{major}_{r['code']}"
                             st.toggle(f"Add {r['code']} to plan", key=key, on_change=added, args=(r["code"], key))
