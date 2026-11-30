@@ -1404,8 +1404,10 @@ def main():
 
     st.title("DegreePath", anchor=False)
     st.caption(
-        "Plan your next UC Davis quarters from the 2026-27 catalog! Every plan is checked against catalog rules "
-        "before you see it. Planning aid only, not an official degree audit: confirm your plan with an advisor."
+        "Plan your upcoming quarters at UC Davis using the 2026–27 General Catalog! "
+        "Every generated plan is checked against catalog requirements before being presented to you. "
+        "This tool is designed to assist with academic planning and does not replace an official degree audit. "
+        "Please review your plan with an academic advisor."
     )
     require_password()
 
