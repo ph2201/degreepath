@@ -31,6 +31,15 @@ STA_142A = ("STA 141A C- or better; (STA 130A C- or better or STA 131A C- or bet
             "(MAT 022A C- or better or MAT 027A C- or better or MAT 067 C- or better); "
             "STA 131A or MAT 135A preferred; MAT 167 recommended.")
 AVS_092 = "Consent of instructor. Sophomore standing preferred."
+UWP_001A = ("Has not yet completed the Entry Level Writing Requirement (ELWR) required and concurrent enrollment in "
+            "(UWP 001 (can be concurrent) or UWP 001V (can be concurrent) or UWP 001Y (can be concurrent));")
+CHE_003A = ("High school chemistry and physics strongly recommended; satisfactory score on the Chemistry and "
+            "Mathematics Placement Examinations or satisfactory completion of the ALEKS Summer Chemistry Prep Course; "
+            "satisfactory grade in WKL 041C ('P' or 'C' or better) will suffice in lieu of satisfactory Chemistry "
+            "Placement Examination score.")
+MMG_190C = ("MIC 199 (required concurrently) or MMG 199 (required concurrently); "
+            "and consent of instructor; upper division standing.")
+ECH_161C = "(ECH 158BN (can be concurrent), ECH 161AN, ECH 161BN (can be concurrent )) or DEB 263 (can be concurrent)."
 
 
 def _history(*codes):
@@ -108,10 +117,28 @@ class TestPrereqMetCatalog(unittest.TestCase):
         self.assertIsNone(prereq_met(HDE_130, {"HDE 100BV"}))
         self.assertIsNone(prereq_met(HDE_130, {"HDE 100A"}))
 
+    def test_uwp_001a_ignores_empty_prose_parens(self):
+        self.assertIs(prereq_met(UWP_001A, set()), False)
+        self.assertIs(prereq_met(UWP_001A, set(), concurrent=["UWP 001"]), True)
+
+    def test_che_003a_ignores_empty_grade_parens(self):
+        self.assertIsNone(prereq_met(CHE_003A, {"WKL 041C"}))
+
+    def test_mmg_190c_preserves_or_after_stripped_parens(self):
+        self.assertIs(prereq_met(MMG_190C, set()), False)
+        self.assertIsNone(prereq_met(MMG_190C, {"MIC 199"}))
+
+    def test_ech_161c_ignores_spaced_concurrent_parens(self):
+        self.assertIs(prereq_met(ECH_161C, {"ECH 158BN", "ECH 161AN", "ECH 161BN"}), True)
+
 
 class TestPrereqMetEdges(unittest.TestCase):
     def test_empty_string_is_met(self):
         self.assertIs(prereq_met("", set()), True)
+
+    def test_nested_empty_parens_ignored(self):
+        self.assertIs(prereq_met("((note)) ECS 020", {"ECS 020"}), True)
+        self.assertIs(prereq_met("((note)) ECS 020", set()), False)
 
     def test_malicious_string_does_not_execute_and_is_not_true(self):
         buf = io.StringIO()
@@ -144,6 +171,27 @@ class TestCheckPlan(unittest.TestCase):
         chk = Checker.load(ROOT / "data/ucd_npb_bs_2026-27.json", ROOT / "data/ucd_course_index_2026-27.json")
         report = chk.check_plan(_history("FAP 192C"), {"Winter 2024": ["FAP 192C"]})
         self.assertNotIn(("Winter 2024", "FAP 192C", "already taken"), report.problems)
+
+    def test_same_quarter_duplicate_is_reported_and_not_double_counted(self):
+        hist = {**_history(), "units_completed": 100.0}
+        report = self.chk.check_plan(hist, {"Winter 2027": ["ECS 020", "ECS 20"]})
+        self.assertIn(("Winter 2027", "ECS 020", "already taken"), report.problems)
+        self.assertEqual(report.total_units, 104.0)
+
+    def test_same_quarter_duplicate_does_not_trip_unit_cap(self):
+        report = self.chk.check_plan(
+            _history(),
+            {"Winter 2027": ["MAT 021A", "ECS 020", "ECS 036A", "COM 002", "ECS 20"]},
+        )
+        self.assertIn(("Winter 2027", "ECS 020", "already taken"), report.problems)
+        self.assertNotIn(("Winter 2027", None, "over unit cap"), report.problems)
+
+    def test_same_quarter_repeatable_course_allowed_twice(self):
+        chk = Checker.load(ROOT / "data/ucd_npb_bs_2026-27.json", ROOT / "data/ucd_course_index_2026-27.json")
+        hist = {**_history(), "units_completed": 100.0}
+        report = chk.check_plan(hist, {"Winter 2027": ["FAP 192C", "FAP 192C"]})
+        self.assertNotIn(("Winter 2027", "FAP 192C", "already taken"), report.problems)
+        self.assertEqual(report.total_units, 100.0 + 2 * chk.units_of("FAP 192C"))
 
     def test_mat_128a_prerequisites_not_met(self):
         report = self.chk.check_plan(

@@ -61,6 +61,17 @@ def prereq_met(text, done, concurrent=()):
             subject = m.group(1) or subject
             if subject:
                 tokens.append(str(norm(f"{subject} {m.group(2)}") in done))
+    cleaned = []
+    for t in tokens:
+        if t == ")":
+            i = len(cleaned) - 1
+            while i >= 0 and cleaned[i] in ("and", "or", ","):
+                i -= 1
+            if i >= 0 and cleaned[i] == "(":
+                del cleaned[i:]
+                continue
+        cleaned.append(t)
+    tokens = cleaned
     resolved = []
     for i, t in enumerate(tokens):
         if t != ",":
@@ -292,24 +303,30 @@ class Checker:
             codes = [norm(c) for c in codes]
             season = term.split()[0] if term.split() else ""
             term_units = 0.0
+            seen = set()
             for code in codes:
                 if code not in self.courses:
                     rows.append(f"| {term} | {code} | ? | NOT IN CATALOG |")
                     problems.append(Issue(term, code, "not in catalog"))
                     continue
-                term_units += self.units_of(code)
+                repeatable = bool(self.courses[code].get("repeat_credit"))
+                dup_in_term = code in seen and not repeatable
+                if not dup_in_term:
+                    term_units += self.units_of(code)
                 met = prereq_met(self.courses[code].get("prerequisites", ""), done, codes)
                 notes = [{True: "prereqs met", False: "PREREQS NOT MET", None: "check prereqs by hand"}[met]]
                 if met is False:
                     problems.append(Issue(term, code, "prerequisites not met"))
-                if code in done and not self.courses[code].get("repeat_credit"):
+                if (code in done or code in seen) and not repeatable:
                     notes.append("ALREADY TAKEN")
                     problems.append(Issue(term, code, "already taken"))
                 offered = self.courses[code].get("offered") or []
                 if season in SEASONS and len(offered) >= MIN_OFFERINGS and not any(q.startswith(season) for q in offered):
                     notes.append(f"NOT OFFERED IN {season.upper()} RECENTLY")
                     warnings.append(Issue(term, code, f"not offered in {season} recently"))
-                rows.append(f"| {term} | {code} | {self.courses[code]['units']} | {', '.join(notes)} |")
+                units_cell = "0" if dup_in_term else self.courses[code]["units"]
+                rows.append(f"| {term} | {code} | {units_cell} | {', '.join(notes)} |")
+                seen.add(code)
             cap = ("over the 19-unit Pass Two cap" if term_units > PASS_TWO else
                    "needs Pass Two (over 17)" if term_units > PASS_ONE else
                    "below full-time (12)" if term_units < FULL_TIME else "ok")
