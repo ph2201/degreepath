@@ -96,7 +96,6 @@ h3 { letter-spacing: -0.015em; line-height: 1.25; text-wrap: balance; }
 }
 [data-testid="stCaptionContainer"] p,
 [data-testid="stMarkdownContainer"] p {
-  max-width: 54ch;
   text-wrap: pretty;
 }
 [data-testid="stCaptionContainer"] p {
@@ -531,7 +530,6 @@ button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) * 
 .dp-after-muted {
   color: var(--dp-muted);
   margin-top: 0.25rem;
-  max-width: 54ch;
   text-wrap: pretty;
 }
 
@@ -576,7 +574,6 @@ button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) * 
   font-size: 0.84rem;
   color: var(--dp-muted);
   line-height: 1.42;
-  max-width: 54ch;
   text-wrap: pretty;
 }
 
@@ -1407,7 +1404,7 @@ def main():
 
     st.title("DegreePath", anchor=False)
     st.caption(
-        "Plan your next UC Davis quarters from the 2026-27 catalog — every plan is checked against catalog rules "
+        "Plan your next UC Davis quarters from the 2026-27 catalog! Every plan is checked against catalog rules "
         "before you see it. Planning aid only, not an official degree audit: confirm your plan with an advisor."
     )
     require_password()
