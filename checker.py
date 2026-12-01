@@ -11,7 +11,10 @@ CONSENT_RE = re.compile(r"consent of (?:the )?instructor", re.I)
 STANDING_RE = re.compile(r"(?:upper[- ]division|senior|junior|graduate|undergraduate) standing", re.I)
 COUNT_RE = re.compile(r"\b(?:two|three|four|five|[2-5]) (?:\w+ ){0,2}(?:courses|of)\b", re.I)
 PASS_ONE, PASS_TWO, FULL_TIME = 17, 19, 12
+GE_SLOT_UNITS = 4
 SEASONS = ("Fall", "Winter", "Spring")
+ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
+TERM_RE = re.compile(r"(Winter|Spring|Summer|Fall)\b.*?(\d{4})")
 MIN_OFFERINGS = 3
 EXACT_PICK_POOL_LIMIT = 14
 
@@ -19,6 +22,15 @@ EXACT_PICK_POOL_LIMIT = 14
 def norm(code):
     m = re.match(r"\s*([A-Za-z]{2,4})[\s-]*0*(\d{1,3})[\s-]*([A-Za-z]{0,3})\s*$", code)
     return f"{m.group(1).upper()} {int(m.group(2)):03d}{m.group(3).upper()}" if m else code.strip().upper()
+
+
+def quarter(label):
+    m = TERM_RE.search(label)
+    return (int(m.group(2)), ORDER[m.group(1)]) if m else None
+
+
+def chronological(plan):
+    return sorted(plan.items(), key=lambda item: quarter(item[0]) or (9999, 9))
 
 
 def prereq_met(text, done, concurrent=()):
@@ -113,7 +125,7 @@ def prereq_met(text, done, concurrent=()):
 
 def matches(code, pattern):
     if m := re.fullmatch(r"([A-Z]{2,4}) (\d+)-(\d+)", pattern):
-        subj, num = code.split(" ", 1)
+        subj, _, num = code.partition(" ")
         n = re.match(r"\d+", num)
         return subj == m.group(1) and n is not None and int(m.group(2)) <= int(n.group()) <= int(m.group(3))
     return code == norm(pattern)
@@ -177,6 +189,7 @@ class Report:
     total_units: float | None
     problems: list
     warnings: list = field(default_factory=list)
+    term_units: dict = field(default_factory=dict)
 
     def markdown(self):
         out = ["| Term | Course | Units | Checks |", "| --- | --- | --- | --- |", *self.rows, ""] if self.rows else []
@@ -292,17 +305,21 @@ class Checker:
             return check["by_track"][track]
         return check
 
-    def check_plan(self, history, plan):
+    def check_plan(self, history, plan, terms=None, ge_slots=None):
         done, current = history_courses(history)
         done |= current
         total = history.get("units_completed")
         if total is not None:
             total += sum(self.units_of(c) for c in current)
-        rows, problems, warnings = [], [], []
-        for term, codes in plan.items():
+        rows, problems, warnings, units_by_term = [], [], [], {}
+        if terms is not None:
+            problems += [Issue(t, None, "quarter missing from plan") for t in terms if t not in plan]
+            problems += [Issue(t, None, "quarter not requested") for t in plan if t not in terms]
+        for term, codes in chronological(plan):
             codes = [norm(c) for c in codes]
             season = term.split()[0] if term.split() else ""
-            term_units = 0.0
+            ge = (ge_slots or {}).get(term, 0)
+            term_units = float(GE_SLOT_UNITS * ge)
             seen = set()
             for code in codes:
                 if code not in self.courses:
@@ -327,16 +344,18 @@ class Checker:
                 units_cell = "0" if dup_in_term else self.courses[code]["units"]
                 rows.append(f"| {term} | {code} | {units_cell} | {', '.join(notes)} |")
                 seen.add(code)
+            rows += [f"| {term} | GE course (student's choice) | {GE_SLOT_UNITS} | |"] * ge
             cap = ("over the 19-unit Pass Two cap" if term_units > PASS_TWO else
                    "needs Pass Two (over 17)" if term_units > PASS_ONE else
                    "below full-time (12)" if term_units < FULL_TIME else "ok")
             if term_units > PASS_TWO:
                 problems.append(Issue(term, None, "over unit cap"))
             rows.append(f"| **{term} total** | | **{term_units:g}** | {cap} |")
+            units_by_term[term] = term_units
             if total is not None:
                 total += term_units
             done |= set(codes)
-        return Report(rows, self.audit(done, history.get("track")), total, problems, warnings)
+        return Report(rows, self.audit(done, history.get("track")), total, problems, warnings, units_by_term)
 
 
 if __name__ == "__main__":

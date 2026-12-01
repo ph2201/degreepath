@@ -161,7 +161,7 @@ class TestAppHelpers(unittest.TestCase):
             ],
         }
         plan = {"Winter 2027": ["ECS 122A", "ECS 154A", "ECS 171"]}
-        report = chk.check_plan(hist, plan)
+        report = chk.check_plan(hist, plan, ge_slots={"Winter 2027": 1})
         cards = app.build_plan_cards_data(chk, hist, plan, {"Winter 2027": (3, 1)}, StubOffering(), report)
         self.assertEqual(len(cards), 1)
         self.assertEqual(cards[0]["ge_slots"], 1)
@@ -230,6 +230,46 @@ class TestAppHelpers(unittest.TestCase):
         unchecked_verdict = app.render_verdict_html(report, "1 High", unchecked_info)
         self.assertNotIn("No time clashes", unchecked_verdict)
         self.assertIn("Class times not checked", unchecked_verdict)
+
+    def test_quarter_with_ge_slot_over_cap_fails_verdict_and_card(self):
+        chk = self.checkers["cs"]
+        hist = {"track": None, "equivalents": {}, "terms": [{"term": "Fall 2026", "courses": []}]}
+        plan = {"Winter 2027": ["MAT 021A", "ECS 020", "ECS 036A", "COM 002"]}
+        mix = {"Winter 2027": (4, 1)}
+        report = chk.check_plan(hist, plan, ge_slots={"Winter 2027": 1})
+        cards = app.build_plan_cards_data(chk, hist, plan, mix, StubOffering(), report)
+        self.assertEqual(cards[0]["total_units"], 20.0)
+        self.assertEqual(cards[0]["cap_note"], "Over the 19-unit registration cap")
+        verdict = app.render_verdict_html(report, "4 High")
+        self.assertIn("dp-verdict--fail", verdict)
+        self.assertIn('dp-check-pill--bad">Within 19-unit cap', verdict)
+
+    def test_duplicate_course_units_agree_between_card_and_checker(self):
+        chk = self.checkers["cs"]
+        hist = {"track": None, "equivalents": {}, "terms": [{"term": "Fall 2026", "courses": []}]}
+        plan = {"Winter 2027": ["MAT 021A", "ECS 020", "ECS 036A", "COM 002", "ECS 020"]}
+        report = chk.check_plan(hist, plan)
+        cards = app.build_plan_cards_data(chk, hist, plan, None, StubOffering(), report)
+        self.assertEqual(cards[0]["total_units"], report.term_units["Winter 2027"])
+        self.assertNotEqual(cards[0]["cap_note"], "Over the 19-unit registration cap")
+
+    def test_cards_are_in_calendar_order(self):
+        chk = self.checkers["cs"]
+        hist = {"track": None, "equivalents": {}, "terms": [{"term": "Fall 2026", "courses": ["ECS 020", "ECS 036C"]}]}
+        plan = {"Spring 2027": ["ECS 050"], "Winter 2027": ["ECS 140A"]}
+        report = chk.check_plan(hist, plan)
+        cards = app.build_plan_cards_data(chk, hist, plan, None, StubOffering(), report)
+        self.assertEqual([q["term"] for q in cards], ["Winter 2027", "Spring 2027"])
+        flags = [f for row in cards[0]["rows"] for f in row["flags"]]
+        self.assertIn(("err", "Prerequisites not met"), flags)
+
+    def test_missing_requested_quarter_fails_verdict(self):
+        chk = self.checkers["cs"]
+        hist = {"track": None, "equivalents": {}, "terms": [{"term": "Fall 2026", "courses": []}]}
+        report = chk.check_plan(hist, {"Winter 2027": ["ECS 020"]}, terms=["Winter 2027", "Spring 2027"])
+        verdict = app.render_verdict_html(report, "1 High")
+        self.assertIn("dp-verdict--fail", verdict)
+        self.assertIn("Spring 2027: quarter missing from plan", verdict)
 
     def test_candidate_time_codes_scopes_to_ranked_chosen_and_missing_required(self):
         chk = self.checkers["cs"]

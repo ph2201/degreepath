@@ -178,7 +178,16 @@ def parse_plan(text):
         plan = json.loads(blocks[-1])
     except json.JSONDecodeError:
         return None
-    return {term: [norm(c) for c in codes] for term, codes in plan.items() if isinstance(codes, list)}
+    if not isinstance(plan, dict) or not plan or not all(
+        isinstance(codes, list) and all(isinstance(c, str) for c in codes) for codes in plan.values()
+    ):
+        return None
+    return {canonical_term(term): [norm(c) for c in codes] for term, codes in plan.items()}
+
+
+def canonical_term(term):
+    m = re.fullmatch(r"\s*(winter|spring|summer|fall)(?:\s+quarter)?\s+(\d{4})\s*", term, re.I)
+    return f"{m.group(1).title()} {m.group(2)}" if m else term.strip()
 
 
 def post(url, headers, body, retries=6):

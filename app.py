@@ -11,7 +11,7 @@ from html import escape
 import streamlit as st
 
 import planner as P
-from checker import FULL_TIME, PASS_ONE, PASS_TWO, history_courses, norm, prereq_met
+from checker import FULL_TIME, ORDER, PASS_ONE, PASS_TWO, chronological, history_courses, norm, prereq_met, quarter
 from class_times import find_clashes, load_times
 from ml.offering import OfferingModel, summarise
 from ml.ranker import Ranker, fits, is_pick, recommend, render_ranked
@@ -26,8 +26,6 @@ MODELS = {
     "haiku-5.5": "Claude Haiku 5.5",
     "gemini-3-flash": "Gemini 3 Flash (free tier: 20 plans/day)",
 }
-ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
-TERM_RE = re.compile(r"(Winter|Spring|Summer|Fall)\b.*?(\d{4})")
 REF_RE = re.compile(r"\[((?:REQ|POL)-\d+(?:\s*,\s*(?:REQ|POL)-\d+)*)\]")
 EXAMPLE = """AP/IB/transfer credit: MAT 021A, MAT 021B
 Fall 2025: ECS 036A, MAT 021C, UWP 001
@@ -689,11 +687,6 @@ def require_password():
     st.stop()
 
 
-def quarter(label):
-    m = TERM_RE.search(label)
-    return (int(m.group(2)), ORDER[m.group(1)]) if m else None
-
-
 def next_quarters(after, n=6):
     year, i = after
     out = []
@@ -951,6 +944,7 @@ def render_verdict_html(report, offering_summary, clash_info=None):
         ("Prerequisites met", not any("prerequisites" in w for w in why_texts)),
         ("No repeats", not any("already taken" in w for w in why_texts)),
         ("Within 19-unit cap", not any("unit cap" in w for w in why_texts)),
+        ("Requested quarters", not any(w.startswith("quarter ") for w in why_texts)),
     ]
     if clash_info is not None and (clashes or checked_courses > 0):
         checks.append(("No time clashes", not clashes))
@@ -1012,14 +1006,12 @@ def build_plan_cards_data(chk, hist, plan, mix, offering, report, clash_info=Non
     all_clashes = (clash_info or {}).get("clashes") or []
 
     cards = []
-    for term, raw_codes in plan.items():
+    for term, raw_codes in chronological(plan):
         codes = [norm(c) for c in raw_codes]
-        major_units = 0.0
         rows = []
         for code in codes:
             course = chk.courses.get(code)
             units_str = course["units"] if course else "?"
-            major_units += chk.units_of(code)
             title = course["title"] if course else "Not found in 2026-27 catalog"
             req_name = course_requirement_label(chk, code, track, before_missing) if course else "Unrecognized code"
             off_label = offering.predict(course or {"code": code}, term)["label"]
@@ -1040,9 +1032,9 @@ def build_plan_cards_data(chk, hist, plan, mix, offering, report, clash_info=Non
                 "flags": flags,
             })
         ge_slots = (mix or {}).get(term, (0, 0))[1]
-        total_units = major_units + 4.0 * ge_slots
+        total_units = report.term_units.get(term, 0.0)
         cap_note = None
-        if major_units > PASS_TWO:
+        if total_units > PASS_TWO:
             cap_note = "Over the 19-unit registration cap"
         elif total_units > PASS_ONE:
             cap_note = "Over 17 units — add the last course in Pass Two"
@@ -1667,7 +1659,7 @@ def main():
 
         # ── Step 5: Your plan ────────────────────────────────────────────────
         st.header("5. Your plan", anchor=False)
-        plan_terms = st.multiselect("Quarters to plan", choices, key="plan_terms")
+        plan_terms = sorted(st.multiselect("Quarters to plan", choices, key="plan_terms"), key=quarter)
         future = next_quarters(max(seen) if seen else (2026, ORDER["Fall"]), n=15)
         last_plan = max((future.index(t) for t in plan_terms if t in future), default=0)
         grad_choices = future[last_plan:]
@@ -1827,7 +1819,8 @@ def main():
                 st.warning("The planner's reply wasn't in a format the rule checker could verify. Try generating again.")
                 st.markdown(humanize_refs(active["reply"], chk_r))
             else:
-                report = chk_r.check_plan(r["hist"], plan)
+                ge_slots = {t: ge for t, (_, ge) in (r.get("mix") or {}).items()}
+                report = chk_r.check_plan(r["hist"], plan, terms=r["terms"], ge_slots=ge_slots)
                 clash_info = evaluate_clashes(plan, load_class_times())
                 cards = build_plan_cards_data(chk_r, r["hist"], plan, r.get("mix"), load_offering(), report, clash_info)
                 all_labels = [c["offering"] for q in cards for c in q["rows"]]

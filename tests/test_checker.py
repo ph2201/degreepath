@@ -200,6 +200,33 @@ class TestCheckPlan(unittest.TestCase):
         )
         self.assertIn(("Fall 2026", "MAT 128A", "prerequisites not met"), report.problems)
 
+    def test_quarters_are_checked_in_calendar_order(self):
+        report = self.chk.check_plan(
+            _history("ECS 020", "ECS 036C"),
+            {"Spring 2027": ["ECS 050"], "Winter 2027": ["ECS 140A"]},
+        )
+        self.assertIn(("Winter 2027", "ECS 140A", "prerequisites not met"), report.problems)
+
+    def test_code_without_a_space_is_not_in_catalog(self):
+        report = self.chk.check_plan(_history("Calculus", "ECS36A."), {"Winter 2027": ["TBD"]})
+        self.assertIn(("Winter 2027", "TBD", "not in catalog"), report.problems)
+
+    def test_missing_and_unrequested_quarters_are_problems(self):
+        report = self.chk.check_plan(
+            _history(),
+            {"Winter 2027": ["ECS 020"], "Spring 2028": ["ECS 036A"]},
+            terms=["Winter 2027", "Spring 2027"],
+        )
+        self.assertIn(("Spring 2027", None, "quarter missing from plan"), report.problems)
+        self.assertIn(("Spring 2028", None, "quarter not requested"), report.problems)
+
+    def test_ge_slots_count_toward_unit_cap(self):
+        plan = {"Winter 2027": ["MAT 021A", "ECS 020", "ECS 036A", "COM 002"]}
+        self.assertNotIn(("Winter 2027", None, "over unit cap"), self.chk.check_plan(_history(), plan).problems)
+        report = self.chk.check_plan(_history(), plan, ge_slots={"Winter 2027": 1})
+        self.assertIn(("Winter 2027", None, "over unit cap"), report.problems)
+        self.assertEqual(report.term_units["Winter 2027"], 20.0)
+
 
 def _offering_checker(offered):
     course = {"code": "ECS 164", "title": "Human-Computer Interaction", "units": "4"}

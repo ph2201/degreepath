@@ -33,6 +33,30 @@ class TestTimesPrompt(unittest.TestCase):
         self.assertIn("fit together without overlapping", prompt)
 
 
+def _reply(body):
+    return f"Plan below.\n```json\n{body}\n```"
+
+
+class TestParsePlan(unittest.TestCase):
+    def test_well_formed_plan_is_normalised(self):
+        self.assertEqual(P.parse_plan(_reply('{"Winter 2027": ["ecs 36a"]}')), {"Winter 2027": ["ECS 036A"]})
+
+    def test_term_labels_are_canonical(self):
+        plan = P.parse_plan(_reply('{"winter 2027": ["ECS 020"], "Spring Quarter 2027": ["ECS 036A"]}'))
+        self.assertEqual(list(plan), ["Winter 2027", "Spring 2027"])
+
+    def test_malformed_plans_are_rejected(self):
+        for body in (
+            "{}",
+            '{"Winter 2027": [null]}',
+            '{"Winter 2027": [{"code": "ECS 020"}]}',
+            '{"Winter 2027": "ECS 020, ECS 036A"}',
+            '{"plan": {"Winter 2027": ["ECS 020"]}}',
+        ):
+            with self.subTest(body=body):
+                self.assertIsNone(P.parse_plan(_reply(body)))
+
+
 class TestMakePlans(unittest.TestCase):
     def test_empty_variants_returns_empty_dict(self):
         self.assertEqual(P.make_plans("haiku-5.5", "sys", TEST, "record", variants={}), {})
