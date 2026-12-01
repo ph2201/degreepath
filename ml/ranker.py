@@ -133,7 +133,7 @@ def candidates_and_features(mi, done, last_term, track, next_term, interests="")
     codes, rows = [], []
     for code in mi.codes:
         n = course_number(code)
-        if code in done or n >= 200:
+        if code in done or n >= 200 or chk.credit_blocker(code, done):
             continue
         course = mi.courses[code]
         if prereq_met(course.get("prerequisites", ""), done) is False:

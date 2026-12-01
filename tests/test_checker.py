@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from checker import Checker, prereq_met
+from checker import Checker, no_credit_after, prereq_met
 
 ECS_192 = "Completion of a minimum of 84 units; project approval prior to period of internship."
 FAP_192C = "Consent of instructor; enrollment at the UC Davis campus; upper division standing."
@@ -40,6 +40,15 @@ CHE_003A = ("High school chemistry and physics strongly recommended; satisfactor
 MMG_190C = ("MIC 199 (required concurrently) or MMG 199 (required concurrently); "
             "and consent of instructor; upper division standing.")
 ECH_161C = "(ECH 158BN (can be concurrent), ECH 161AN, ECH 161BN (can be concurrent )) or DEB 263 (can be concurrent)."
+STA_035B = ("(STA 013 C- or better or STA 013Y C- or better; ECS 032A C- or better or ECS 032AV C- or better) or "
+            "STA 032 C- or better or STA 035A C- or better or STA 100 C- or better; MAT 016B or MAT 017B "
+            "{ can be concurrent } or MAT 019B { can be concurrent } or MAT 021B { can be concurrent }")
+ECS_036A = ("ECS 032A C- or better or ECS 032AV C- or better or ECS 010 C- or better; or must satisfy computer "
+            "science placement exam; prior experience with basic programming concepts (variable, loops, conditional "
+            "statements) required.")
+CHE_004A = ("MAT 021A (can be concurrent); must earn a qualifying score of 28 or higher on the Chemistry Placement "
+            "Exam or complete CHE 001 or CHE 001V with a C- or higher; high school chemistry and physics strongly "
+            "recommended.")
 
 
 def _history(*codes):
@@ -131,6 +140,18 @@ class TestPrereqMetCatalog(unittest.TestCase):
     def test_ech_161c_ignores_spaced_concurrent_parens(self):
         self.assertIs(prereq_met(ECH_161C, {"ECH 158BN", "ECH 161AN", "ECH 161BN"}), True)
 
+    def test_sta_035b_braced_concurrent(self):
+        self.assertIs(prereq_met(STA_035B, {"STA 035A"}, concurrent=["MAT 021B"]), True)
+        self.assertIs(prereq_met(STA_035B, {"STA 035A"}), False)
+
+    def test_ecs_036a_placement_exam_is_checked_by_hand(self):
+        self.assertIsNone(prereq_met(ECS_036A, set()))
+
+    def test_che_004a_placement_score_is_not_a_course(self):
+        self.assertIs(prereq_met(CHE_004A, set()), False)
+        self.assertIsNone(prereq_met(CHE_004A, {"MAT 021A"}))
+        self.assertIs(prereq_met(CHE_004A, {"MAT 021A", "CHE 001"}), True)
+
 
 class TestPrereqMetEdges(unittest.TestCase):
     def test_empty_string_is_met(self):
@@ -200,6 +221,15 @@ class TestCheckPlan(unittest.TestCase):
         )
         self.assertIn(("Fall 2026", "MAT 128A", "prerequisites not met"), report.problems)
 
+    def test_original_code_of_an_equivalent_is_already_taken(self):
+        hist = {**_history("PHY 009HA"), "equivalents": {"PHY 009HA": "PHY 009A"}}
+        report = self.chk.check_plan(hist, {"Winter 2027": ["PHY 009HA"]})
+        self.assertIn(("Winter 2027", "PHY 009HA", "already taken"), report.problems)
+
+    def test_bis_103_after_bis_102v(self):
+        chk = Checker.load(ROOT / "data/ucd_npb_bs_2026-27.json", ROOT / "data/ucd_course_index_2026-27.json")
+        self.assertIs(prereq_met(chk.courses["BIS 103"]["prerequisites"], {"BIS 102V"}), True)
+
     def test_quarters_are_checked_in_calendar_order(self):
         report = self.chk.check_plan(
             _history("ECS 020", "ECS 036C"),
@@ -226,6 +256,42 @@ class TestCheckPlan(unittest.TestCase):
         report = self.chk.check_plan(_history(), plan, ge_slots={"Winter 2027": 1})
         self.assertIn(("Winter 2027", None, "over unit cap"), report.problems)
         self.assertEqual(report.term_units["Winter 2027"], 20.0)
+
+
+class TestNoCredit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        index = ROOT / "data/ucd_course_index_2026-27.json"
+        cls.npb = Checker.load(ROOT / "data/ucd_npb_bs_2026-27.json", index)
+        cls.ds = Checker.load(ROOT / "data/ucd_ds_bs_2026-27.json", index)
+
+    def test_parses_no_credit_clauses_only(self):
+        self.assertEqual(no_credit_after("Only 2 units credit allowed for students who have completed CHE 008A; "
+                                         "not open for credit to students who have completed CHE 008B or 118A."),
+                         {frozenset({"CHE 008B"}), frozenset({"CHE 118A"})})
+        self.assertEqual(no_credit_after("Not open for credit for students who have completed STA 013V/Y, or higher."),
+                         {frozenset({"STA 013V"}), frozenset({"STA 013Y"})})
+        self.assertEqual(no_credit_after("1.5 units of credit for students who have completed BIS 102 or BIS 103; "
+                                         "no credit for students who have completed both BIS 102 and BIS 103."),
+                         {frozenset({"BIS 102", "BIS 103"})})
+        self.assertEqual(no_credit_after("Not open for credit to students who have completed UWP 102A in the same "
+                                         "academic field."), set())
+
+    def test_both_courses_must_be_completed(self):
+        self.assertIsNone(self.npb.credit_blocker("BIS 105", {"BIS 102"}))
+        self.assertEqual(self.npb.credit_blocker("BIS 105", {"BIS 102", "BIS 103"}), "no credit after BIS 102 and BIS 103")
+
+    def test_course_with_no_credit_is_a_problem(self):
+        report = self.ds.check_plan(_history("ECS 165A"), {"Winter 2027": ["ECS 116"]})
+        self.assertIn(("Winter 2027", "ECS 116", "no credit after ECS 165A"), report.problems)
+
+    def test_partial_credit_is_not_a_problem(self):
+        report = self.npb.check_plan(_history("CHE 008A"), {"Winter 2027": ["CHE 128A"]})
+        self.assertFalse([p for p in report.problems if p.code == "CHE 128A" and "credit" in p.why])
+
+    def test_cross_listed_twin_is_already_taken(self):
+        report = self.npb.check_plan(_history("NPB 157"), {"Winter 2027": ["HPH 157"]})
+        self.assertIn(("Winter 2027", "HPH 157", "already taken as NPB 157"), report.problems)
 
 
 def _offering_checker(offered):

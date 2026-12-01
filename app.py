@@ -942,7 +942,7 @@ def render_verdict_html(report, offering_summary, clash_info=None):
     checks = [
         ("Catalog courses", not any("not in catalog" in w for w in why_texts)),
         ("Prerequisites met", not any("prerequisites" in w for w in why_texts)),
-        ("No repeats", not any("already taken" in w for w in why_texts)),
+        ("No repeats", not any("already taken" in w or "no credit" in w for w in why_texts)),
         ("Within 19-unit cap", not any("unit cap" in w for w in why_texts)),
         ("Requested quarters", not any(w.startswith("quarter ") for w in why_texts)),
     ]

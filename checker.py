@@ -10,6 +10,9 @@ CONSENT_ALT_RE = re.compile(r"[,;]?\s*or consent of (?:the )?instructor", re.I)
 CONSENT_RE = re.compile(r"consent of (?:the )?instructor", re.I)
 STANDING_RE = re.compile(r"(?:upper[- ]division|senior|junior|graduate|undergraduate) standing", re.I)
 COUNT_RE = re.compile(r"\b(?:two|three|four|five|[2-5]) (?:\w+ ){0,2}(?:courses|of)\b", re.I)
+SCORE_RE = re.compile(r"\b(?:qualifying )?score of \d+(?: or (?:higher|above|better))?", re.I)
+NO_CREDIT_RE = re.compile(r"\b(?:not open|no credit)\b", re.I)
+PARTIAL_CREDIT_RE = re.compile(r"same academic field|\bonly\b|\bunits?\b", re.I)
 PASS_ONE, PASS_TWO, FULL_TIME = 17, 19, 12
 GE_SLOT_UNITS = 4
 SEASONS = ("Fall", "Winter", "Spring")
@@ -33,10 +36,31 @@ def chronological(plan):
     return sorted(plan.items(), key=lambda item: quarter(item[0]) or (9999, 9))
 
 
+def codes_in(text):
+    codes, subject = set(), None
+    for m in CODE_RE.finditer(text or ""):
+        subject = m.group(1) or subject
+        if subject:
+            codes.add(norm(f"{subject} {m.group(2)}"))
+    return codes
+
+
+def no_credit_after(text):
+    """Groups of courses; completing every course in any group means this course earns no credit at all."""
+    text = re.sub(r"\b([A-Z]{2,4} \d{1,3})([A-Z]{0,2})/([A-Z]{1,2})\b", r"\1\2 or \1\3", text or "")
+    groups = set()
+    for clause in re.split(r";|\.(?:\s|$)", text):
+        if NO_CREDIT_RE.search(clause) and not PARTIAL_CREDIT_RE.search(clause) and (codes := codes_in(clause)):
+            groups |= {frozenset(codes)} if re.search(r"\bboth\b", clause, re.I) else {frozenset({c}) for c in codes}
+    return groups
+
+
 def prereq_met(text, done, concurrent=()):
     text = re.split(r"recommended:", text, flags=re.I)[0]
     text = re.sub(r"[^;,.()]*\bpreferred\b", " ", text, flags=re.I)
-    same_term = {norm(c) for c in re.findall(r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) \(can be concurrent\)", text)}
+    text = SCORE_RE.sub(" UNKNOWN ", text)
+    same_term = {norm(c) for c in re.findall(
+        r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) [({]\s*can be concurrent\s*[)}]", text)}
     done = set(done) | (same_term & {norm(c) for c in concurrent})
     text = CONSENT_ALT_RE.sub(" ", text)
     text = re.sub(r"\(([^()]*;[^()]*)\)", lambda m: "((" + ") and (".join(m.group(1).split(";")) + "))", text)
@@ -44,8 +68,6 @@ def prereq_met(text, done, concurrent=()):
     for c in re.split(r";(?![^()]*\))", text):
         low = c.lower()
         if "recommend" in low or "not required" in low or "helpful" in low:
-            continue
-        if re.match(r"\s*or\b", c) and not HAS_COURSE_RE.search(c):
             continue
         if c.strip(" ."):
             clauses.append(c)
@@ -207,6 +229,21 @@ class Checker:
         self.courses.update({c["code"]: c for c in dataset["courses"]})
         self.requirements = dataset["degree_requirements"]["requirements"]
         self.tracks = list(dict.fromkeys(_track_names([r["check"] for r in self.requirements])))
+        self.twins, self.no_credit = {}, {}
+        for c in dataset["courses"]:
+            for twin in codes_in(c.get("cross_listing")) - {c["code"]}:
+                self.twins.setdefault(c["code"], set()).add(twin)
+                self.twins.setdefault(twin, set()).add(c["code"])
+            if blockers := no_credit_after(c.get("credit_limitations")):
+                self.no_credit[c["code"]] = blockers
+
+    def credit_blocker(self, code, taken):
+        """Why `code` would earn no credit for a student who has `taken` these courses, or None."""
+        if twin := sorted(self.twins.get(code, set()) & taken):
+            return f"already taken as {twin[0]}"
+        if met := sorted(sorted(g) for g in self.no_credit.get(code, ()) if g <= taken):
+            return "no credit after " + " and ".join(met[0])
+        return None
 
     @classmethod
     def load(cls, path, catalog_index_path=None):
@@ -308,6 +345,7 @@ class Checker:
     def check_plan(self, history, plan, terms=None, ge_slots=None):
         done, current = history_courses(history)
         done |= current
+        taken = done | {norm(c) for t in history["terms"] for c in t["courses"]}
         total = history.get("units_completed")
         if total is not None:
             total += sum(self.units_of(c) for c in current)
@@ -334,9 +372,12 @@ class Checker:
                 notes = [{True: "prereqs met", False: "PREREQS NOT MET", None: "check prereqs by hand"}[met]]
                 if met is False:
                     problems.append(Issue(term, code, "prerequisites not met"))
-                if (code in done or code in seen) and not repeatable:
+                if (code in taken or code in seen) and not repeatable:
                     notes.append("ALREADY TAKEN")
                     problems.append(Issue(term, code, "already taken"))
+                elif blocker := self.credit_blocker(code, taken):
+                    notes.append(blocker.upper())
+                    problems.append(Issue(term, code, blocker))
                 offered = self.courses[code].get("offered") or []
                 if season in SEASONS and len(offered) >= MIN_OFFERINGS and not any(q.startswith(season) for q in offered):
                     notes.append(f"NOT OFFERED IN {season.upper()} RECENTLY")
@@ -355,6 +396,7 @@ class Checker:
             if total is not None:
                 total += term_units
             done |= set(codes)
+            taken |= set(codes)
         return Report(rows, self.audit(done, history.get("track")), total, problems, warnings, units_by_term)
 
 

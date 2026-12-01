@@ -12,6 +12,7 @@ BASE = "https://catalog.ucdavis.edu"
 COURSES_URL = f"{BASE}/courses-subject-code/<subject>/"
 CATTLELOG_URL = "https://api.daviscattlelog.com/api/courses"
 SEASON_ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
+PREREQ_TYPOS = {"BIS 103": [("BI 102V", "BIS 102V")]}
 
 UNIVERSITY_SOURCES = {
     "units": f"{BASE}/undergraduate-education/university-degree-requirements/unit-requirements-limitations/",
@@ -600,6 +601,8 @@ def parse_courses(page):
             c["description"] = clean(m.group(1))
         if m := re.search(r"Prerequisite\(s\):\s*</i>(.*?)</p>", block, re.S):
             c["prerequisites"] = clean(m.group(1))
+            for typo, fix in PREREQ_TYPOS.get(c["code"], []):
+                c["prerequisites"] = c["prerequisites"].replace(typo, fix)
         if m := re.search(r'<div hidden="true".*?<div>(.*?)</div>', block, re.S):
             for f in re.finditer(r"<em>([^<]+?):\s*</em>(.*?)(?=<br/>|$)", m.group(1), re.S):
                 c[FIELDS.get(f.group(1).strip(), f.group(1).strip().lower())] = clean(f.group(2))

@@ -78,6 +78,12 @@ class TestRanker(unittest.TestCase):
             electives = [r["code"] for r in self.ranker.score(chk, hist, ["Spring 2026"]) if r["elective"]]
             self.assertTrue(electives, track)
 
+    def test_courses_that_give_no_credit_are_not_candidates(self):
+        hist = {"id": "t", "major": "ds", "track": "Data Science B.S.", "equivalents": {}, "terms": [
+            {"term": "Fall 2025", "courses": ["ECS 032B", "ECS 165A", "STA 035C"]}]}
+        codes = [r["code"] for r in self.ranker.score(self.checkers["ds"], hist, ["Winter 2026"])]
+        self.assertNotIn("ECS 116", codes)
+
     def test_prompt_includes_ranked_block_only_when_given(self):
         ranked = [{"code": "ECS 036C", "title": "Data Structures", "units": "4", "score": 0.9, "why": "x"}]
         test = {"cut": None, "terms": ["Spring 2026"]}

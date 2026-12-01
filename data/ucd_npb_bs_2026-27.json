@@ -1309,7 +1309,7 @@
    "title": "Bioenergetics & Metabolism",
    "units": "3",
    "description": "Fundamentals of the carbon, nitrogen, and sulfur cycles in nature, including key reactions of biomolecules such as carbohydrates, amino acids, lipids, and nucleotides, and of energy production and use in different types of organisms. Principles of metabolic regulation.",
-   "prerequisites": "BIS 102 or BI 102V.",
+   "prerequisites": "BIS 102 or BIS 102V.",
    "learning_activities": "Lecture 3 hour(s).",
    "credit_limitations": "1.5 units of credit for students who have completed BIS 105; 1 unit of credit if students who have completed ABI 103.",
    "grade_mode": "Letter.",
