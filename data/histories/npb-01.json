@@ -1,0 +1,110 @@
+{
+ "id": "npb-01",
+ "major": "npb",
+ "track": "Neurobiology",
+ "entered": "Fall 2020",
+ "transfer_student": false,
+ "source": "Synthetic example history for public repository",
+ "units_completed": 180,
+ "notes": [
+  "Synthetic NPB B.S. (Neurobiology track) example following an earlier catalog with BIS 002A-C."
+ ],
+ "equivalents": {},
+ "terms": [
+  {
+   "term": "Fall 2020",
+   "courses": [
+    "BIS 002A",
+    "CHE 002A",
+    "MAT 017A",
+    "UWP 001"
+   ]
+  },
+  {
+   "term": "Winter 2021",
+   "courses": [
+    "BIS 002B",
+    "CHE 002B",
+    "MAT 017B"
+   ]
+  },
+  {
+   "term": "Spring 2021",
+   "courses": [
+    "BIS 002C",
+    "CHE 002C",
+    "MAT 017C"
+   ]
+  },
+  {
+   "term": "Fall 2021",
+   "courses": [
+    "CHE 008A",
+    "PHY 007A",
+    "STA 100"
+   ]
+  },
+  {
+   "term": "Winter 2022",
+   "courses": [
+    "CHE 008B",
+    "PHY 007B",
+    "BIS 101"
+   ]
+  },
+  {
+   "term": "Spring 2022",
+   "courses": [
+    "PHY 007C",
+    "BIS 102",
+    "NPB 100"
+   ]
+  },
+  {
+   "term": "Fall 2022",
+   "courses": [
+    "BIS 103",
+    "NPB 110A",
+    "NPB 100L"
+   ]
+  },
+  {
+   "term": "Winter 2023",
+   "courses": [
+    "NPB 110B",
+    "NPB 110C",
+    "UWP 104F"
+   ]
+  },
+  {
+   "term": "Summer Session 1 2023",
+   "courses": [
+    "NPB 136"
+   ]
+  },
+  {
+   "term": "Fall 2023",
+   "courses": [
+    "NPB 163",
+    "NPB 171",
+    "PSC 121"
+   ]
+  },
+  {
+   "term": "Winter 2024",
+   "courses": [
+    "NPB 165",
+    "NPB 173",
+    "NPB 167"
+   ]
+  },
+  {
+   "term": "Spring 2024",
+   "courses": [
+    "NPB 168",
+    "NPB 162",
+    "NPB 124"
+   ]
+  }
+ ]
+}

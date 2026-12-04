@@ -1,5 +1,7 @@
 # Course-ranking random forest: results
 
+> **Note:** These metrics were measured on the private 11-student UC Davis evaluation cohort. To protect student privacy, `data/histories/` in this public repository contains synthetic example histories instead.
+
 Written by `python ml/tune.py`. Leave-one-student-out over 11 histories (97 cuts, 9139 candidate courses, 320 taken). A cut hides everything after one quarter; a candidate counts as a hit if the student took it in the next two quarters. Metrics are at k = 10.
 
 | Ranker | Recall@10 | Precision@10 | NDCG@10 |

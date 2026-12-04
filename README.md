@@ -1,62 +1,85 @@
 # DegreePath AI
 
-UC Davis AI Collective (AIC) project: an AI-powered degree planner for UC Davis students.
+UC Davis AI Collective (AIC) project: a verified AI degree planner for UC Davis undergraduates.
+
+DegreePath combines a deterministic 2026-27 catalog rule checker, two scikit-learn random forests (course ranking and offering prediction), TF-IDF interest matching, a class-time clash solver, and streaming LLM schedule generation (Claude Haiku 5.5 with Gemini 3 Flash fallback). Every generated plan is verified against real catalog courses, prerequisite boolean trees, no-credit repeat rules, the 19-unit cap, and published class meeting times before it is shown.
+
+![DegreePath system architecture](docs/system-diagram.png)
+
+## Highlights
+
+- **Deterministic catalog checker ([checker.py](checker.py)):** parses UC Davis prerequisite expressions (tri-state logic for non-course conditions like consent or class standing), cross-listed twins, catalog no-credit repeat clauses, 19-unit registration caps, and seasonal offering warnings across **10,365** 2026-27 UC Davis courses (CS B.S., NPB B.S. across 4 tracks, Data Science B.S., and Statistics B.S. Statistical Data Science track).
+- **Two ML models + interest matching ([ml/](ml/)):**
+  - **Course-ranking random forest ([ml/ranker.py](ml/ranker.py)):** 15 features, **0.73 Recall@10** vs **0.56** hand-written rules and **0.42** popularity baseline in leave-one-student-out evaluation ([ml/results.md](ml/results.md)).
+  - **Offering-prediction random forest ([ml/offering.py](ml/offering.py)):** predicts whether a course will be offered in a future season (**80%** 5-fold CV accuracy, **0.86** AUC vs **71%** rule baseline; [ml/offering_results.md](ml/offering_results.md)).
+  - **Interest matching ([ml/interests.py](ml/interests.py)):** TF-IDF over catalog descriptions, topic tiles, goals, and free text blended with readiness scores.
+- **Class-time clash solver ([class_times.py](class_times.py)):** checks whether a conflict-free section combination exists across published Winter/Spring 2027 schedules.
+- **Evaluated LLM planner ([planner.py](planner.py), [eval/](eval/)):** direct standard-library HTTP with SSE streaming and Anthropic prompt caching; **0 checker problems across 27 Haiku 5.5 plans** and **13.7/14** red-team prompts passed ([eval/results/summary.md](eval/results/summary.md)).
+- **131 unit tests ([tests/](tests/))** covering the rule checker, prerequisite parser, clash solver, OASIS transcript parser, ML pipelines, eval harness, and streaming UI helpers.
 
 ## Web app
 
-**Live app:** https://degreepath.streamlit.app/ — password: `<set-in-streamlit-secrets>`
+**Live demo:** https://degreepath.streamlit.app/ *(password-gated to protect API credits; run locally with your own key below)*
 
-[app.py](app.py) is the DegreePath app. Pick a major (CS, NPB, or Data Science) and track, enter your courses one quarter per line or load an anonymous example student, and ask for a plan for the next quarters. Before you ask, it shows which major requirements you've met; afterwards, the checker lists rule problems and offering warnings next to the plan. The app and the model comparison below use the same prompt and model calls, both from [planner.py](planner.py). The app uses Claude Haiku 5.5 by default (about a minute and 1 cent per plan), or Gemini 3 Flash on the free tier.
+[app.py](app.py) is the Streamlit app. Pick a major (CS, NPB, or Data Science) and track, enter courses one quarter per line (or paste from OASIS — names, IDs, and grades are stripped in the browser — or load an example student), pick interests, and generate a verified multi-quarter plan. The app uses Claude Haiku 5.5 by default (~1 minute and ~$0.01 per plan) with automatic fallback to Gemini 3 Flash.
 
-```
+```bash
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run app.py --server.address localhost
 ```
 
-It needs `ANTHROPIC_API_KEY` (or `GEMINI_API_KEY`) in `.env`. `--server.address localhost` keeps the app off the local network, so nobody else can spend the key.
+Set `ANTHROPIC_API_KEY` (and/or `GEMINI_API_KEY`) in `.env`. `--server.address localhost` keeps the app off the local network. When deployed on Streamlit Community Cloud, API keys and an optional `APP_PASSWORD` live in Streamlit Secrets (TOML); never commit keys to the repo.
 
-The deployed copy runs on Streamlit Community Cloud from this repo. Its API keys and `APP_PASSWORD` live in the app's Secrets settings (the same names as in `.env`, written as TOML); never commit API keys to the repo.
+Run the full test suite:
 
-## Dataset
+```bash
+.venv/bin/python -m unittest discover -s tests
+```
 
-[data/ucd_cs_bs_2026-27.json](data/ucd_cs_bs_2026-27.json) comes from the 2026-27 UC Davis General Catalog (retrieved Nov 11, 2026):
+## Datasets
 
-- `meta`: catalog year, retrieval date, source URLs, and a coverage note listing what's missing.
-- `degree_requirements.requirements`: `REQ-1` to `REQ-9`. These cover calculus, linear algebra, lower division ECS, lab science, required upper division ECS, ECS 120 or 122B, probability, upper division composition, and the elective rules.
-- `policies`: `POL-1` to `POL-8`. These cover the 180-unit minimum, College of Engineering rules, catalog rights, composition, senior residence, full-time load, registration unit caps, and internship and special study limits.
-- `courses`: 227 courses, covering every undergraduate ECS course, every elective-eligible course outside ECS, the UWP writing courses, and key prerequisites. Each has `code`, `title`, `units`, `description`, `prerequisites`, `enrollment_restrictions`, `credit_limitations`, `grade_mode`, `general_education`, and `learning_activities` where the catalog lists them.
+[data/build_dataset.py](data/build_dataset.py) rebuilds the 2026-27 UC Davis General Catalog datasets and Cattlelog offering histories using only the Python standard library:
 
-Each course also has `offered`: up to the five most recent quarters it was taught, from the [Cattlelog](https://daviscattlelog.com) course API (records start in Fall 2022 and skip Spring and Fall 2026). It does not include the official schedule of future quarters, instructors, seats or waitlists, GE requirement details, degree audits, or petition decisions on transfer credit.
+```bash
+python3 data/build_dataset.py [cs] [npb] [ds] [index]
+```
 
-[data/ucd_npb_bs_2026-27.json](data/ucd_npb_bs_2026-27.json) has the same shape for the Neurobiology, Physiology, & Behavior B.S. (College of Biological Sciences). Its 191 courses cover every undergraduate NPB course and every course named in the requirements, the four track lists, and the college English composition list. Eight courses in the requirements are discontinued and have no entry.
+- [data/ucd_cs_bs_2026-27.json](data/ucd_cs_bs_2026-27.json): CS B.S. requirements (`REQ-1` to `REQ-9`), policies (`POL-1` to `POL-8`), and 227 courses.
+- [data/ucd_npb_bs_2026-27.json](data/ucd_npb_bs_2026-27.json): NPB B.S. (4 tracks) and 191 courses.
+- [data/ucd_ds_bs_2026-27.json](data/ucd_ds_bs_2026-27.json): Data Science B.S. & Statistics B.S. (Statistical Data Science track) and 185 courses.
+- [data/ucd_course_index_2026-27.json](data/ucd_course_index_2026-27.json): all 10,365 catalog courses so the checker distinguishes real GE courses from hallucinated codes.
+- Each course includes `offered` (up to the 5 most recent quarters taught, from the [Cattlelog](https://daviscattlelog.com) API).
 
-`python3 data/build_dataset.py [cs] [npb] [ds] [index]` rebuilds them from catalog.ucdavis.edu and Cattlelog using only the standard library. To add another major, add an entry to `MAJORS` in that script. Every requirement has a machine-readable `check` next to the human-readable `rule`. `index` writes [data/ucd_course_index_2026-27.json](data/ucd_course_index_2026-27.json), every course in the catalog (code, title, units, prerequisites), so the checker can tell real GE courses from invented ones.
+> **Note on example histories:** To protect student privacy, [data/histories/](data/histories/) in this public repository contains **synthetic example histories** for local demo and testing. The evaluation metrics reported in [ml/results.md](ml/results.md) and [eval/results/summary.md](eval/results/summary.md) were measured on the private 11-student UC Davis cohort.
 
-[checker.py](checker.py) checks a plan against any of these datasets: prerequisites, unit caps, and which requirements are still missing. It also warns when a course is placed in a Fall, Winter or Spring quarter that its recent offering history skips (with at least 3 recorded quarters to go on). `python3 checker.py data/ucd_npb_bs_2026-27.json data/histories/<file>.json` prints a quick audit.
+## Course-ranking & offering random forests
 
-## Course-ranking random forest
-
-[ml/ranker.py](ml/ranker.py) ranks real catalog courses for a student before the LLM writes the plan, so the plan prompt starts from courses that exist and that students like them actually took. The candidates are every course in the major's dataset that the student hasn't taken and whose prerequisites are met. A random forest scores each one from 15 features: whether it fills a still-missing requirement, how many needed courses it unlocks, whether it follows from the latest quarter, whether it's offered in the next quarter's season, and how similar it is to the student's past courses (plus any interests they type in). The app shows the top 15 and adds them to the plan prompt; the "Rank courses with the random forest first" checkbox turns this off.
-
-Training data comes from the anonymous histories: each history is cut after every quarter, and a candidate counts as a positive if the student took it in the next two quarters. [ml/tune.py](ml/tune.py) picks the forest's settings (tree depth, leaf size, features per split, class weighting) by leave-one-student-out grid search, compares the result with a hand-written ranking, and writes the chosen settings to [ml/params.json](ml/params.json) and the scores to [ml/results.md](ml/results.md). The app retrains on start-up with those settings (a few seconds), so no model file is stored. Rerun `python ml/tune.py` whenever new histories arrive.
-
-[ml/feature_matrix.py](ml/feature_matrix.py) exports the forest's training data: one row per student, cut and candidate course, the 15 features, and the `took_it` label. `python ml/feature_matrix.py` writes `ml/output/feature_matrix.csv` and `ml/output/feature_matrix.png`, a figure with the matrix's size, a heatmap of sample rows for one student, and each feature's average for taken and not-taken courses. `--student`, `--cut` and `--rows` pick the sample; `--show` also displays the figure (inline in Colab). `ml/output/` is not committed.
+- [ml/ranker.py](ml/ranker.py): scores eligible untaken courses using 15 features (missing requirements filled, downstream courses unlocked, continuity from the latest quarter, seasonal offering history, and similarity to past courses). [ml/tune.py](ml/tune.py) runs leave-one-student-out grid search and writes [ml/params.json](ml/params.json) and [ml/results.md](ml/results.md).
+- [ml/feature_matrix.py](ml/feature_matrix.py): exports the training feature matrix (`ml/output/feature_matrix.csv` and `ml/output/feature_matrix.png`).
+- [ml/offering.py](ml/offering.py): predicts future-quarter course offering probability from recent Cattlelog timelines and compares against the Winter 2027 schedule.
 
 ## Model comparison
 
-[eval/harness.py](eval/harness.py) compares models on the same tests: plan tests that hide the end of a real history and ask for the next quarters (scored by the checker, and against what the student actually took), plus the red-team prompts in [eval/redteam.json](eval/redteam.json), graded by Claude Sonnet 5.5 against a rubric. `python3 eval/harness.py gemini-3-flash haiku-5.5` runs both; replies are saved in `eval/results/raw/` and reused (that folder stays local, so a fresh clone calls the APIs again), and [eval/results/summary.md](eval/results/summary.md) has the table. It needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in `.env`.
+[eval/harness.py](eval/harness.py) compares models on holdout quarter-planning tests (scored by `checker.py` and against held-out choices) plus 14 red-team prompts in [eval/redteam.json](eval/redteam.json) graded by Claude Sonnet 5.5 against rubrics.
 
-[data/histories/](data/histories/) holds anonymous course histories (no names, IDs, or grades) for testing, one JSON file per student. `major` is the dataset key (`cs`, `npb`, or `ds`), `track` is the NPB track or Data Science track, and `equivalents` maps transfer or petitioned courses to catalog codes.
+```bash
+python3 eval/harness.py gemini-3-flash haiku-5.5
+```
 
 ## Layout
 
-- `data/`: the CS, NPB, and Data Science catalog datasets (Data Science covers the Data Science B.S. and the Statistics B.S. Statistical Data Science track), the build script, and `histories/` (anonymous test histories).
-- `app.py`: the Streamlit web app.
-- `checker.py`: the rule-based plan checker for any major dataset.
-- `planner.py`: the dataset loading, prompt and model calls that the app and the model comparison share.
-- `ml/`: the course-ranking random forest, its tuning script, chosen settings and results.
-- `eval/`: the model comparison harness, red-team prompts, and results.
-- `docs/DECISIONS.md`: design choices, model comparison numbers, and external constraints that cannot be inferred from the code.
-- `docs/WEBSITE_PLAN.md`: the plan for the final web page and where each algorithm runs in it.
-- `requirements.txt`: Python dependencies for running the app locally.
-- `.github/`: CODEOWNERS and the workflow that tests, reviews and merges pull requests.
+- `app.py`: Streamlit web app (phone-first 5-step flow, live streaming, and "How it works" pipeline view).
+- `checker.py`: deterministic rule-based degree auditor and plan verifier.
+- `planner.py`: shared dataset loading, prompt construction, SSE streaming, and LLM fallback logic.
+- `class_times.py`: UC Davis schedule parser and backtracking section clash solver.
+- `oasis.py`: browser-side OASIS transcript paste parser (strips names, IDs, grades, and withdrawals).
+- `ml/`: course-ranking forest, offering-prediction forest, TF-IDF interest matcher, tuning scripts, and results.
+- `data/`: 2026-27 catalog datasets, dataset builder, interest tiles, class times, and synthetic example histories.
+- `eval/`: evaluation harness, red-team suite, and benchmark summary.
+- `docs/`: design rationale ([DECISIONS.md](docs/DECISIONS.md)), architecture plan ([WEBSITE_PLAN.md](docs/WEBSITE_PLAN.md)), and system diagram.
+- `tests/`: 131 unit tests across every module.
+- `.github/`: CODEOWNERS and CI PR auto-review workflow.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).

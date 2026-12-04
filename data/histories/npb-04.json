@@ -1,0 +1,75 @@
+{
+ "id": "npb-04",
+ "major": "npb",
+ "track": "Organismal Biology & Behavior",
+ "entered": "Fall 2024",
+ "transfer_student": false,
+ "source": "Synthetic example history for public repository",
+ "units_completed": 92,
+ "notes": [
+  "Synthetic third-year NPB B.S. (Organismal Biology & Behavior track) example; Fall 2026 is in progress."
+ ],
+ "equivalents": {},
+ "terms": [
+  {
+   "term": "Fall 2024",
+   "courses": [
+    "BIO 001",
+    "BIO 001L",
+    "CHE 002A",
+    "MAT 017A",
+    "UWP 001"
+   ]
+  },
+  {
+   "term": "Winter 2025",
+   "courses": [
+    "BIO 002",
+    "BIO 002L",
+    "CHE 002B",
+    "MAT 017B"
+   ]
+  },
+  {
+   "term": "Spring 2025",
+   "courses": [
+    "BIO 003",
+    "CHE 002C",
+    "MAT 017C"
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "CHE 008A",
+    "PHY 007A",
+    "STA 100"
+   ]
+  },
+  {
+   "term": "Winter 2026",
+   "courses": [
+    "CHE 008B",
+    "PHY 007B",
+    "BIS 101"
+   ]
+  },
+  {
+   "term": "Spring 2026",
+   "courses": [
+    "PHY 007C",
+    "BIS 105",
+    "NPB 102"
+   ]
+  },
+  {
+   "term": "Fall 2026",
+   "status": "in progress",
+   "courses": [
+    "NPB 110A",
+    "NPB 101L",
+    "UWP 104F"
+   ]
+  }
+ ]
+}

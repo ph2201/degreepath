@@ -1,0 +1,73 @@
+{
+ "id": "ds-02",
+ "major": "ds",
+ "track": "Statistics B.S. (Statistical Data Science track)",
+ "entered": "Fall 2024",
+ "transfer_student": false,
+ "source": "Synthetic example history for public repository",
+ "units_completed": 90,
+ "notes": [
+  "Synthetic Statistics B.S. (Statistical Data Science track) example; Fall 2026 is in progress."
+ ],
+ "equivalents": {},
+ "terms": [
+  {
+   "term": "Fall 2024",
+   "courses": [
+    "MAT 021A",
+    "STA 035A",
+    "ECS 032A",
+    "UWP 001"
+   ]
+  },
+  {
+   "term": "Winter 2025",
+   "courses": [
+    "MAT 021B",
+    "STA 035B",
+    "ECS 032B"
+   ]
+  },
+  {
+   "term": "Spring 2025",
+   "courses": [
+    "MAT 021C",
+    "STA 035C",
+    "MAT 022A"
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "MAT 021D",
+    "MAT 022AL",
+    "STA 108"
+   ]
+  },
+  {
+   "term": "Winter 2026",
+   "courses": [
+    "STA 131A",
+    "STA 141A",
+    "MAT 108"
+   ]
+  },
+  {
+   "term": "Spring 2026",
+   "courses": [
+    "STA 131B",
+    "STA 106",
+    "STA 141B"
+   ]
+  },
+  {
+   "term": "Fall 2026",
+   "status": "in progress",
+   "courses": [
+    "STA 131C",
+    "STA 142A",
+    "UWP 104A"
+   ]
+  }
+ ]
+}

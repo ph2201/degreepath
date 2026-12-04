@@ -1,0 +1,52 @@
+{
+ "id": "npb-03",
+ "major": "npb",
+ "track": "Neurobiology",
+ "entered": "Fall 2025",
+ "transfer_student": false,
+ "source": "Synthetic example history for public repository",
+ "units_completed": 52,
+ "notes": [
+  "Synthetic second-year NPB B.S. (Neurobiology track) example; Fall 2026 is in progress."
+ ],
+ "equivalents": {},
+ "terms": [
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "BIO 001",
+    "BIO 001L",
+    "CHE 002A",
+    "MAT 017A",
+    "UWP 001"
+   ]
+  },
+  {
+   "term": "Winter 2026",
+   "courses": [
+    "BIO 002",
+    "BIO 002L",
+    "CHE 002B",
+    "MAT 017B"
+   ]
+  },
+  {
+   "term": "Spring 2026",
+   "courses": [
+    "BIO 003",
+    "CHE 002C",
+    "MAT 017C",
+    "STA 100"
+   ]
+  },
+  {
+   "term": "Fall 2026",
+   "status": "in progress",
+   "courses": [
+    "CHE 118A",
+    "PHY 007A",
+    "BIS 101"
+   ]
+  }
+ ]
+}

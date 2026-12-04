@@ -51,7 +51,7 @@ Every plan is checked against the catalog's rules before the student sees it. De
 - Model comparison: Claude Haiku 5.5 made zero checker errors in 15 plans and passed 14 of 14 trick prompts across three runs; Gemini 3 Flash made four prerequisite errors (`docs/DECISIONS.md`, `eval/results/summary.md`).
 - Ranking forest: Recall@10 of 0.73 against 0.56 for a rule baseline and 0.42 for popularity, over 11 histories in leave-one-student-out evaluation (`ml/results.md`).
 - Offering forest: right on 80% of held-out Winter 2027 courses against 71% for the checker's rule (`ml/offering_results.md`).
-- Anonymised student histories in `data/histories/` (no names, IDs or grades). System diagram: `docs/system-diagram.png`.
+- Synthetic example student histories in `data/histories/` for public demo and testing (benchmark metrics measured on the private 11-student cohort). System diagram: `docs/system-diagram.png`.
 - No testimonials, user counts, or advisor endorsements exist; do not invent them.
 
 ## Product Principles

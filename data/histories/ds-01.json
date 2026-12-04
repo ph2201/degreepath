@@ -1,0 +1,81 @@
+{
+ "id": "ds-01",
+ "major": "ds",
+ "track": "Data Science B.S.",
+ "entered": "Fall 2024",
+ "transfer_student": false,
+ "source": "Synthetic example history for public repository",
+ "units_completed": 96,
+ "notes": [
+  "Synthetic Data Science B.S. example; Fall 2026 is in progress."
+ ],
+ "equivalents": {},
+ "terms": [
+  {
+   "term": "AP/IB/transfer credit",
+   "courses": [
+    "MAT 021A",
+    "MAT 021B"
+   ]
+  },
+  {
+   "term": "Fall 2024",
+   "courses": [
+    "MAT 021C",
+    "STA 035A",
+    "ECS 032A",
+    "UWP 001"
+   ]
+  },
+  {
+   "term": "Winter 2025",
+   "courses": [
+    "MAT 022A",
+    "MAT 022AL",
+    "STA 035B",
+    "ECS 032B"
+   ]
+  },
+  {
+   "term": "Spring 2025",
+   "courses": [
+    "STA 035C",
+    "ECS 032C",
+    "STA 108"
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "STA 131A",
+    "STA 141A",
+    "ECS 165A"
+   ]
+  },
+  {
+   "term": "Winter 2026",
+   "courses": [
+    "STA 131B",
+    "STA 141B",
+    "ECN 001A"
+   ]
+  },
+  {
+   "term": "Spring 2026",
+   "courses": [
+    "STA 142A",
+    "ECS 117",
+    "ECN 001B"
+   ]
+  },
+  {
+   "term": "Fall 2026",
+   "status": "in progress",
+   "courses": [
+    "STA 142B",
+    "STA 141C",
+    "UWP 101"
+   ]
+  }
+ ]
+}

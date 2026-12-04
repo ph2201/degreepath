@@ -1,0 +1,99 @@
+{
+ "id": "npb-02",
+ "major": "npb",
+ "track": "Physiology",
+ "entered": "Fall 2023",
+ "transfer_student": false,
+ "source": "Synthetic example history for public repository",
+ "units_completed": 135,
+ "notes": [
+  "Synthetic NPB B.S. (Physiology track) example; Fall 2026 is in progress."
+ ],
+ "equivalents": {},
+ "terms": [
+  {
+   "term": "Fall 2023",
+   "courses": [
+    "BIO 001",
+    "BIO 001L",
+    "CHE 002A",
+    "MAT 017A",
+    "UWP 001"
+   ]
+  },
+  {
+   "term": "Winter 2024",
+   "courses": [
+    "BIO 002",
+    "BIO 002L",
+    "CHE 002B",
+    "MAT 017B"
+   ]
+  },
+  {
+   "term": "Spring 2024",
+   "courses": [
+    "BIO 003",
+    "CHE 002C",
+    "MAT 017C"
+   ]
+  },
+  {
+   "term": "Fall 2024",
+   "courses": [
+    "CHE 118A",
+    "PHY 007A",
+    "STA 100"
+   ]
+  },
+  {
+   "term": "Winter 2025",
+   "courses": [
+    "CHE 118B",
+    "PHY 007B",
+    "BIS 101"
+   ]
+  },
+  {
+   "term": "Spring 2025",
+   "courses": [
+    "CHE 118C",
+    "PHY 007C",
+    "BIS 102"
+   ]
+  },
+  {
+   "term": "Fall 2025",
+   "courses": [
+    "BIS 103",
+    "NPB 110A",
+    "NPB 101L"
+   ]
+  },
+  {
+   "term": "Winter 2026",
+   "courses": [
+    "NPB 110B",
+    "NPB 114",
+    "UWP 104F"
+   ]
+  },
+  {
+   "term": "Spring 2026",
+   "courses": [
+    "NPB 110C",
+    "NPB 130",
+    "EXB 106"
+   ]
+  },
+  {
+   "term": "Fall 2026",
+   "status": "in progress",
+   "courses": [
+    "NPB 113",
+    "NPB 128",
+    "EXB 106L"
+   ]
+  }
+ ]
+}
