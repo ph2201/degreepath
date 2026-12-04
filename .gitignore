@@ -4,9 +4,6 @@
 !/LICENSE
 !/README.md
 !/PRODUCT.md
-!/.impeccable/
-/.impeccable/*
-!/.impeccable/config.json
 !/requirements.txt
 !/checker.py
 !/planner.py
