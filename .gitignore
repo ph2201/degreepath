@@ -8,6 +8,7 @@
 !/checker.py
 !/planner.py
 !/app.py
+!/ui/
 !/oasis.py
 !/class_times.py
 !/.streamlit/

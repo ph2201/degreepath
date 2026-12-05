@@ -68,7 +68,8 @@ python3 eval/harness.py gemini-3-flash haiku-5.5
 
 ## Layout
 
-- `app.py`: Streamlit web app (phone-first 5-step flow, live streaming, and "How it works" pipeline view).
+- `app.py`: Streamlit web app entrypoint.
+- `ui/`: Streamlit views, styling (`styles.css`), pure formatting/HTML helpers, sidebar, state callbacks, and background streaming jobs.
 - `checker.py`: deterministic rule-based degree auditor and plan verifier.
 - `planner.py`: shared dataset loading, prompt construction, SSE streaming, and LLM fallback logic.
 - `class_times.py`: UC Davis schedule parser and backtracking section clash solver.

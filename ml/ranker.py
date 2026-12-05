@@ -18,7 +18,7 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from checker import CODE_RE, SEASONS, any_match, history_courses, norm, prereq_met
+from checker import MIN_OFFERINGS, SEASONS, any_match, codes_in, history_courses, norm, prereq_met, quarter
 from ml.interests import because, blend, shortlist
 
 ML = os.path.dirname(os.path.abspath(__file__))
@@ -46,14 +46,7 @@ FEATURES = [
 ]
 
 
-def mentions(text):
-    """Course codes named in a prerequisite string, carrying the subject over ("ECS 034 or 036C")."""
-    out, subject = set(), None
-    for m in CODE_RE.finditer(text or ""):
-        subject = m.group(1) or subject
-        if subject:
-            out.add(norm(f"{subject} {m.group(2)}"))
-    return out
+mentions = codes_in
 
 
 def fits(node, code, track):
@@ -132,36 +125,49 @@ def candidates_and_features(mi, done, last_term, track, next_term, interests="")
 
     codes, rows = [], []
     for code in mi.codes:
-        n = course_number(code)
-        if code in done or n >= 200 or chk.credit_blocker(code, done):
+        if code in done or course_number(code) >= 200 or chk.credit_blocker(code, done):
             continue
-        course = mi.courses[code]
-        if prereq_met(course.get("prerequisites", ""), done) is False:
+        if prereq_met(mi.courses[code].get("prerequisites", ""), done) is False:
             continue
-        fixed = any(fits(check, code, track) and not is_pick(check, track) for _, check in missing)
-        pick = any(fits(check, code, track) and is_pick(check, track) for _, check in missing)
-        offered = course.get("offered") or []
-        if season is None or len(offered) < 3:
-            offered_next = 0.5
-        else:
-            offered_next = float(any(q.startswith(season) for q in offered))
-        unlocks = mi.unlocked_by[code]
-        unlocks_missing = sum(any(fits(check, d, track) for _, check in missing) for d in unlocks)
-        units = re.match(r"[\d.]+", course.get("units", ""))
-        rows.append([
-            float(fixed), float(pick), float(any(fits(check, code, track) for _, check in reqs)),
-            n, float(units.group()) if units else 0.0, len(unlocks), unlocks_missing,
-            float(bool(mi.prereqs[code] & last_term)), float(bool(mi.prereqs[code])),
-            offered_next, len(offered),
-            subjects.count(code.split()[0]) / max(len(subjects), 1),
-            sims[mi.row[code]], progress, len(done),
-        ])
+        rows.append(_course_features(mi, code, done, last_term, track, reqs, missing, season, subjects,
+                                     sims[mi.row[code]], progress))
         codes.append(code)
     return codes, np.array(rows, dtype=float).reshape(-1, len(FEATURES))
 
 
+def _course_features(mi, code, done, last_term, track, reqs, missing, season, subjects, similarity, progress):
+    """One candidate's row, in FEATURES order."""
+    course = mi.courses[code]
+    offered = course.get("offered") or []
+    if season is None or len(offered) < MIN_OFFERINGS:
+        offered_next = 0.5
+    else:
+        offered_next = float(any(q.startswith(season) for q in offered))
+    unlocks = mi.unlocked_by[code]
+    units = re.match(r"[\d.]+", course.get("units", ""))
+    picks = [is_pick(check, track) for _, check in missing if fits(check, code, track)]
+    row = {
+        "fills_missing_fixed": float(any(not p for p in picks)),
+        "fills_missing_pick": float(any(picks)),
+        "in_any_requirement": float(any(fits(check, code, track) for _, check in reqs)),
+        "course_number": course_number(code),
+        "units": float(units.group()) if units else 0.0,
+        "unlocks": len(unlocks),
+        "unlocks_missing": sum(any(fits(check, d, track) for _, check in missing) for d in unlocks),
+        "follows_last_term": float(bool(mi.prereqs[code] & last_term)),
+        "has_prereqs": float(bool(mi.prereqs[code])),
+        "offered_next_season": offered_next,
+        "times_offered": len(offered),
+        "subject_share": subjects.count(code.split()[0]) / max(len(subjects), 1),
+        "text_similarity": similarity,
+        "progress": progress,
+        "courses_done": len(done),
+    }
+    return [row[name] for name in FEATURES]
+
+
 def is_credit_term(term):
-    return not re.search(r"(Winter|Spring|Summer|Fall)\b.*\d{4}", term["term"]) or "credit" in term["term"].lower()
+    return quarter(term["term"]) is None or "credit" in term["term"].lower()
 
 
 def training_queries(index, histories, horizon=HORIZON):
@@ -186,6 +192,11 @@ def training_queries(index, histories, horizon=HORIZON):
             if y.sum():
                 queries.append({"student": h["id"], "cut": terms[cut]["term"], "codes": codes, "X": X, "y": y})
     return queries
+
+
+def load_training_queries(checkers, histories):
+    """`training_queries` over a fresh MajorIndex for each major's checker."""
+    return training_queries({k: MajorIndex(chk) for k, chk in checkers.items()}, histories)
 
 
 def load_params():

@@ -178,7 +178,7 @@ def write_results(r, path):
     for row in r["labels"]:
         share = f"{row['offered']:.0%}" if row["offered"] is not None else ""
         lines.append(f"| {row['label']} | {row['courses']} | {share} |")
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
 
@@ -190,4 +190,5 @@ if __name__ == "__main__":
     results = evaluate(load_json(INDEX)["courses"])
     out = os.path.join(ROOT, "ml", "offering_results.md")
     write_results(results, out)
-    print(open(out).read())
+    with open(out, encoding="utf-8") as f:
+        print(f.read())

@@ -22,7 +22,7 @@ from sklearn.model_selection import ParameterGrid
 
 ML = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(ML))
-from ml.ranker import DEFAULT_PARAMS, FEATURES, PARAMS, MajorIndex, fit_forest, training_queries  # noqa: E402
+from ml.ranker import DEFAULT_PARAMS, FEATURES, PARAMS, fit_forest, load_training_queries  # noqa: E402
 from planner import load_checkers, load_histories  # noqa: E402
 
 K = 10
@@ -102,9 +102,7 @@ def main():
     ap.add_argument("--quick", action="store_true")
     args = ap.parse_args()
 
-    checkers, histories = load_checkers(), load_histories()
-    index = {k: MajorIndex(chk) for k, chk in checkers.items()}
-    queries = training_queries(index, histories)
+    queries = load_training_queries(load_checkers(), load_histories())
     students = sorted({q["student"] for q in queries})
     rows = sum(len(q["y"]) for q in queries)
     positives = sum(int(q["y"].sum()) for q in queries)
@@ -131,7 +129,7 @@ def main():
 
     final = fit_forest(queries, best)
     importance = sorted(zip(FEATURES, final.feature_importances_), key=lambda p: -p[1])
-    with open(PARAMS, "w") as f:
+    with open(PARAMS, "w", encoding="utf-8") as f:
         json.dump({"params": best, "loso": best_score, "k": K, "students": students, "queries": len(queries)}, f,
                   indent=1)
 
@@ -141,8 +139,12 @@ def main():
 
     tuned = held_out(queries, forest_scorer)
 
-    fmt = lambda m: f"{m['recall']:.2f} | {m['precision']:.2f} | {m['ndcg']:.2f}"  # noqa: E731
-    ci = lambda rows, metric, minus=None: "{:.2f} to {:.2f}".format(*interval(rows, metric, minus))  # noqa: E731
+    def fmt(m):
+        return f"{m['recall']:.2f} | {m['precision']:.2f} | {m['ndcg']:.2f}"
+
+    def ci(rows, metric, minus=None):
+        return "{:.2f} to {:.2f}".format(*interval(rows, metric, minus))
+
     gaps = [("Forest", tuned, None), ("Rules", rules, None), ("Popularity", popular, None),
             ("Forest minus rules", tuned, rules), ("Forest minus popularity", tuned, popular)]
     lines = [
@@ -181,7 +183,7 @@ def main():
         "| Feature | Importance |", "| --- | --- |",
         *[f"| {name} | {imp:.3f} |" for name, imp in importance],
     ]
-    with open(os.path.join(ML, "results.md"), "w") as f:
+    with open(os.path.join(ML, "results.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"wrote {PARAMS} and ml/results.md")
 

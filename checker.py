@@ -55,13 +55,13 @@ def no_credit_after(text):
     return groups
 
 
-def prereq_met(text, done, concurrent=()):
-    text = re.split(r"recommended:", text, flags=re.I)[0]
-    text = re.sub(r"[^;,.()]*\bpreferred\b", " ", text, flags=re.I)
-    text = SCORE_RE.sub(" UNKNOWN ", text)
-    same_term = {norm(c) for c in re.findall(
-        r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) [({]\s*can be concurrent\s*[)}]", text)}
-    done = set(done) | (same_term & {norm(c) for c in concurrent})
+def _extract_concurrent(text):
+    """Courses the text allows in the same quarter: "ECS 020 (can be concurrent)" or "{ can be concurrent }"."""
+    return {norm(c) for c in re.findall(r"\b([A-Z]{2,4} \d{1,3}[A-Z]{0,2}) [({]\s*can be concurrent\s*[)}]", text)}
+
+
+def _split_prereq_clauses(text):
+    """The text's top-level ";" clauses, dropping consent alternatives and recommended-only clauses."""
     text = CONSENT_ALT_RE.sub(" ", text)
     text = re.sub(r"\(([^()]*;[^()]*)\)", lambda m: "((" + ") and (".join(m.group(1).split(";")) + "))", text)
     clauses = []
@@ -71,8 +71,11 @@ def prereq_met(text, done, concurrent=()):
             continue
         if c.strip(" ."):
             clauses.append(c)
-    if not clauses:
-        return True
+    return clauses
+
+
+def _clauses_to_expr_text(clauses):
+    """Clauses joined by "and" (or "or" for a clause starting with it), with non-course conditions as UNKNOWN."""
     s = None
     for c in clauses:
         alt = re.match(r"\s*or\b(.*)", c, re.S)
@@ -85,9 +88,13 @@ def prereq_met(text, done, concurrent=()):
             s = f"({s}) and ({piece})"
     s = re.sub(r"\b[A-D][+-]? or better\b|\{[^}]*\}|\(can be concurrent\)", " ", s)
     s = CONSENT_RE.sub(" UNKNOWN ", s)
-    s = STANDING_RE.sub(" UNKNOWN ", s)
+    return STANDING_RE.sub(" UNKNOWN ", s)
+
+
+def _tokenize_prereqs(expr_text, done):
+    """Parens, commas, connectives and UNKNOWN as-is; each course code as "True"/"False" for whether it's done."""
     tokens, subject = [], None
-    for m in re.finditer(r"\(|\)|,|\band\b|\bor\b|\bUNKNOWN\b|" + CODE_RE.pattern, s):
+    for m in re.finditer(r"\(|\)|,|\band\b|\bor\b|\bUNKNOWN\b|" + CODE_RE.pattern, expr_text):
         t = m.group(0)
         if t in ("(", ")", ",", "and", "or", "UNKNOWN"):
             tokens.append(t)
@@ -95,6 +102,11 @@ def prereq_met(text, done, concurrent=()):
             subject = m.group(1) or subject
             if subject:
                 tokens.append(str(norm(f"{subject} {m.group(2)}") in done))
+    return tokens
+
+
+def _prune_empty_parens(tokens):
+    """Drop groups holding only connectives and commas, such as "( )" left after removing a grade note."""
     cleaned = []
     for t in tokens:
         if t == ")":
@@ -105,7 +117,11 @@ def prereq_met(text, done, concurrent=()):
                 del cleaned[i:]
                 continue
         cleaned.append(t)
-    tokens = cleaned
+    return cleaned
+
+
+def _resolve_commas(tokens):
+    """Each comma takes the next connective at its depth ("A, B, or C" is an or), else "and"."""
     resolved = []
     for i, t in enumerate(tokens):
         if t != ",":
@@ -123,8 +139,13 @@ def prereq_met(text, done, concurrent=()):
                 conn = u
                 break
         resolved.append(conn)
+    return resolved
+
+
+def _assemble_bool_expr(tokens):
+    """A Python boolean expression: "and" between adjacent operands, stray connectives dropped; "True" if empty."""
     expr, prev = [], None
-    for t in resolved:
+    for t in tokens:
         operand = t in ("True", "False", "UNKNOWN", "(")
         if operand and prev in ("True", "False", "UNKNOWN", ")"):
             expr.append("and")
@@ -136,13 +157,29 @@ def prereq_met(text, done, concurrent=()):
         prev = t
     while expr and expr[-1] in ("and", "or"):
         expr.pop()
-    src = " ".join(expr) or "True"
+    return " ".join(expr) or "True"
+
+
+def _eval_tristate(src):
+    """True or False if the result doesn't depend on UNKNOWN, else None (also None if `src` doesn't parse)."""
     try:
         if_unknown_met = bool(eval(src, {"__builtins__": {}, "UNKNOWN": True}))
         if_unknown_unmet = bool(eval(src, {"__builtins__": {}, "UNKNOWN": False}))
     except SyntaxError:
         return None
     return if_unknown_met if if_unknown_met == if_unknown_unmet else None
+
+
+def prereq_met(text, done, concurrent=()):
+    text = re.split(r"recommended:", text, flags=re.I)[0]
+    text = re.sub(r"[^;,.()]*\bpreferred\b", " ", text, flags=re.I)
+    text = SCORE_RE.sub(" UNKNOWN ", text)
+    done = set(done) | (_extract_concurrent(text) & {norm(c) for c in concurrent})
+    clauses = _split_prereq_clauses(text)
+    if not clauses:
+        return True
+    tokens = _tokenize_prereqs(_clauses_to_expr_text(clauses), done)
+    return _eval_tristate(_assemble_bool_expr(_resolve_commas(_prune_empty_parens(tokens))))
 
 
 def matches(code, pattern):
@@ -360,44 +397,54 @@ class Checker:
             term_units = float(GE_SLOT_UNITS * ge)
             seen = set()
             for code in codes:
-                if code not in self.courses:
-                    rows.append(f"| {term} | {code} | ? | NOT IN CATALOG |")
-                    problems.append(Issue(term, code, "not in catalog"))
-                    continue
-                repeatable = bool(self.courses[code].get("repeat_credit"))
-                dup_in_term = code in seen and not repeatable
-                if not dup_in_term:
-                    term_units += self.units_of(code)
-                met = prereq_met(self.courses[code].get("prerequisites", ""), done, codes)
-                notes = [{True: "prereqs met", False: "PREREQS NOT MET", None: "check prereqs by hand"}[met]]
-                if met is False:
-                    problems.append(Issue(term, code, "prerequisites not met"))
-                if (code in taken or code in seen) and not repeatable:
-                    notes.append("ALREADY TAKEN")
-                    problems.append(Issue(term, code, "already taken"))
-                elif blocker := self.credit_blocker(code, taken):
-                    notes.append(blocker.upper())
-                    problems.append(Issue(term, code, blocker))
-                offered = self.courses[code].get("offered") or []
-                if season in SEASONS and len(offered) >= MIN_OFFERINGS and not any(q.startswith(season) for q in offered):
-                    notes.append(f"NOT OFFERED IN {season.upper()} RECENTLY")
-                    warnings.append(Issue(term, code, f"not offered in {season} recently"))
-                units_cell = "0" if dup_in_term else self.courses[code]["units"]
-                rows.append(f"| {term} | {code} | {units_cell} | {', '.join(notes)} |")
+                row, issues, cautions, units = self._check_term_course(term, code, codes, season, done, taken, seen)
+                rows.append(row)
+                problems += issues
+                warnings += cautions
+                term_units += units
                 seen.add(code)
             rows += [f"| {term} | GE course (student's choice) | {GE_SLOT_UNITS} | |"] * ge
-            cap = ("over the 19-unit Pass Two cap" if term_units > PASS_TWO else
-                   "needs Pass Two (over 17)" if term_units > PASS_ONE else
-                   "below full-time (12)" if term_units < FULL_TIME else "ok")
             if term_units > PASS_TWO:
                 problems.append(Issue(term, None, "over unit cap"))
-            rows.append(f"| **{term} total** | | **{term_units:g}** | {cap} |")
+            rows.append(f"| **{term} total** | | **{term_units:g}** | {_term_cap_status(term_units)} |")
             units_by_term[term] = term_units
             if total is not None:
                 total += term_units
             done |= set(codes)
             taken |= set(codes)
         return Report(rows, self.audit(done, history.get("track")), total, problems, warnings, units_by_term)
+
+    def _check_term_course(self, term, code, codes, season, done, taken, seen):
+        """(row, problems, warnings, units) for one planned course; `seen` holds the courses earlier in its term."""
+        if code not in self.courses:
+            return f"| {term} | {code} | ? | NOT IN CATALOG |", [Issue(term, code, "not in catalog")], [], 0.0
+        course = self.courses[code]
+        repeatable = bool(course.get("repeat_credit"))
+        dup_in_term = code in seen and not repeatable
+        problems, warnings = [], []
+        met = prereq_met(course.get("prerequisites", ""), done, codes)
+        notes = [{True: "prereqs met", False: "PREREQS NOT MET", None: "check prereqs by hand"}[met]]
+        if met is False:
+            problems.append(Issue(term, code, "prerequisites not met"))
+        if (code in taken or code in seen) and not repeatable:
+            notes.append("ALREADY TAKEN")
+            problems.append(Issue(term, code, "already taken"))
+        elif blocker := self.credit_blocker(code, taken):
+            notes.append(blocker.upper())
+            problems.append(Issue(term, code, blocker))
+        offered = course.get("offered") or []
+        if season in SEASONS and len(offered) >= MIN_OFFERINGS and not any(q.startswith(season) for q in offered):
+            notes.append(f"NOT OFFERED IN {season.upper()} RECENTLY")
+            warnings.append(Issue(term, code, f"not offered in {season} recently"))
+        units_cell = "0" if dup_in_term else course["units"]
+        row = f"| {term} | {code} | {units_cell} | {', '.join(notes)} |"
+        return row, problems, warnings, 0.0 if dup_in_term else self.units_of(code)
+
+
+def _term_cap_status(term_units):
+    return ("over the 19-unit Pass Two cap" if term_units > PASS_TWO else
+            "needs Pass Two (over 17)" if term_units > PASS_ONE else
+            "below full-time (12)" if term_units < FULL_TIME else "ok")
 
 
 if __name__ == "__main__":

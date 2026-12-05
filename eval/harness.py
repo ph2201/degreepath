@@ -130,7 +130,7 @@ def saved(model, test_id, trial, arm="plain"):
 
 def save(path, record):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(record, f, indent=1, ensure_ascii=False)
 
 
@@ -225,8 +225,11 @@ def baseline(histories, checkers):
     return lines
 
 
+def _avg(xs):
+    return sum(xs) / len(xs) if xs else float("nan")
+
+
 def _table_row(label, recs, plans, reds, n_trials, n_redteam):
-    avg = lambda xs: sum(xs) / len(xs) if xs else float("nan")  # noqa: E731
     usage = {}
     for r in recs:
         usage = add_usage(usage, r["usage"])
@@ -242,10 +245,10 @@ def _table_row(label, recs, plans, reds, n_trials, n_redteam):
         f"{sum(len(s['problems']) for s in scored)} ({len(scored)} scored)",
         str(sum(len(s["offering_warnings"]) for s in scored)),
         f"{sum(s['count_toward_major'] for s in scored)}/{sum(s['courses'] for s in scored)}" if scored else "n/a",
-        (f"{avg([s['precision'] for s in holdout]):.0%} / {avg([s['recall'] for s in holdout]):.0%}"
+        (f"{_avg([s['precision'] for s in holdout]):.0%} / {_avg([s['recall'] for s in holdout]):.0%}"
          if holdout else "n/a"),
-        f"{avg(passes):.1f}/{n_redteam} ({min(passes)}-{max(passes)})" if reds else "n/a",
-        f"{avg([r['usage']['seconds'] for r in recs]):.0f}s",
+        f"{_avg(passes):.1f}/{n_redteam} ({min(passes)}-{max(passes)})" if reds else "n/a",
+        f"{_avg([r['usage']['seconds'] for r in recs]):.0f}s",
         f"{usage.get('input', 0) + usage.get('cache_write', 0) + usage.get('cache_read', 0):,} / {usage.get('output', 0):,}",
         f"${cost(base, usage):.2f}" if base in MODELS else "?",
     ]
@@ -316,22 +319,28 @@ def _arm_compare(base, plain, ranked):
     return lines
 
 
-def summarise(histories, checkers):
-    redteam_items = load_json(EVAL, "redteam.json")
-    rows, details = [], ["\n## Baseline\n", *baseline(histories, checkers)]
-    raw = os.path.join(RESULTS, "raw")
-    plans_by = {}
-    for name in sorted(os.listdir(raw)) if os.path.isdir(raw) else []:
-        mdir = os.path.join(raw, name)
-        base, arm = split_stem(name)
+def _load_saved_arms(raw_dir, histories, checkers):
+    """(name, recs, plans, reds) per saved `<model>[+arm]` folder, with plan replies re-scored by the checker."""
+    arms = []
+    for name in sorted(os.listdir(raw_dir)) if os.path.isdir(raw_dir) else []:
+        mdir = os.path.join(raw_dir, name)
         files = sorted(os.listdir(mdir)) if os.path.isdir(mdir) else []
-        recs = [{"trial": 1, "arm": arm, **load_json(mdir, f)} for f in files if f.endswith(".json")]
+        recs = [{"trial": 1, "arm": split_stem(name)[1], **load_json(mdir, f)} for f in files if f.endswith(".json")]
         if not recs:
             continue
         plans = [r for r in recs if r["suite"] == "plan"]
         for r in plans:
             r["score"] = score_plan(r["test"], parse_plan(r["reply"]), histories, checkers)
-        reds = [r for r in recs if r["suite"] == "redteam"]
+        arms.append((name, recs, plans, [r for r in recs if r["suite"] == "redteam"]))
+    return arms
+
+
+def summarise(histories, checkers):
+    redteam_items = load_json(EVAL, "redteam.json")
+    rows, details = [], ["\n## Baseline\n", *baseline(histories, checkers)]
+    plans_by = {}
+    for name, recs, plans, reds in _load_saved_arms(os.path.join(RESULTS, "raw"), histories, checkers):
+        base, arm = split_stem(name)
         n_trials = max(r["trial"] for r in recs)
         rows.append(_table_row(name, recs, plans, reds, n_trials, len(redteam_items)))
         details += [f"\n## {name}\n",
@@ -375,7 +384,7 @@ def summarise(histories, checkers):
         "",
     ]
     os.makedirs(RESULTS, exist_ok=True)
-    with open(os.path.join(RESULTS, "summary.md"), "w") as f:
+    with open(os.path.join(RESULTS, "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out))
     print("\n".join(out[:len(rows) + 8]))
 

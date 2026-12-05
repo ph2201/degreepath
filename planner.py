@@ -47,10 +47,11 @@ class Cancelled(RuntimeError):
 def load_env():
     path = os.path.join(ROOT, ".env")
     if os.path.exists(path):
-        for line in open(path):
-            k, sep, v = line.strip().partition("=")
-            if sep and not k.startswith("#"):
-                os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                k, sep, v = line.strip().partition("=")
+                if sep and not k.startswith("#"):
+                    os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
 
 
 def load_json(*parts):
@@ -190,123 +191,9 @@ def canonical_term(term):
     return f"{m.group(1).title()} {m.group(2)}" if m else term.strip()
 
 
-def post(url, headers, body, retries=6):
-    data = json.dumps(body).encode()
-    for attempt in range(retries):
-        req = urllib.request.Request(url, data=data, headers={"content-type": "application/json", **headers})
-        try:
-            with urllib.request.urlopen(req, timeout=600) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:300]
-            if e.code not in (429, 500, 503, 504, 529) or attempt == retries - 1:
-                raise RuntimeError(f"HTTP {e.code}: {detail}") from None
-            wait = 60 if e.code == 429 else 15 * (attempt + 1)
-            print(f"    HTTP {e.code}, retrying in {wait}s", flush=True)
-            time.sleep(wait)
-        except OSError as e:
-            if attempt == retries - 1:
-                raise
-            print(f"    {e}, retrying", flush=True)
-            time.sleep(15)
-
-
-def call(model, system, turns):
-    provider, model_id, _ = MODELS[model]
-    key = os.environ[API_KEYS[provider]]
-    start = time.time()
-    if provider == "gemini":
-        body = {
-            "systemInstruction": {"parts": [{"text": system}]},
-            "contents": [{"role": "user" if i % 2 == 0 else "model", "parts": [{"text": t}]} for i, t in enumerate(turns)],
-            "generationConfig": {"maxOutputTokens": MAX_OUTPUT, "thinkingConfig": {"thinkingLevel": "high"}},
-        }
-        r = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent",
-                 {"x-goog-api-key": key}, body)
-        if not r.get("candidates"):
-            raise RuntimeError(f"Gemini returned no candidates; promptFeedback={r.get('promptFeedback')}")
-        cand = r["candidates"][0]
-        parts = (cand.get("content") or {}).get("parts", [])
-        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-        u = r.get("usageMetadata", {})
-        cached = u.get("cachedContentTokenCount", 0)
-        usage = {"input": u.get("promptTokenCount", 0) - cached, "cache_write": 0, "cache_read": cached,
-                 "output": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
-        stop = cand.get("finishReason")
-    else:
-        body = {
-            "model": model_id, "max_tokens": MAX_OUTPUT,
-            "thinking": {"type": "adaptive"}, "output_config": {"effort": "high"},
-            "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            "messages": [{"role": "user" if i % 2 == 0 else "assistant", "content": t} for i, t in enumerate(turns)],
-        }
-        r = post("https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"}, body)
-        text = "".join(b.get("text", "") for b in r["content"] if b["type"] == "text")
-        u = r["usage"]
-        usage = {"input": u["input_tokens"], "cache_write": u.get("cache_creation_input_tokens") or 0,
-                 "cache_read": u.get("cache_read_input_tokens") or 0, "output": u["output_tokens"]}
-        stop = r.get("stop_reason")
-    usage["seconds"] = round(time.time() - start, 1)
-    usage["stop"] = stop
-    if stop in ("max_tokens", "MAX_TOKENS"):
-        raise Truncated(stop)
-    return text, usage
-
-
-def ask(model, system, turns):
-    for attempt in range(3):
-        try:
-            return call(model, system, turns)
-        except Truncated:
-            if attempt == 2:
-                raise
-            print("    truncated, retrying", flush=True)
-
-
-FALLBACK = "gemini-3-flash"
-
-
-def ask_with_fallback(model, system, turns, fallback=FALLBACK):
-    """Like ask(), but if the model fails (an outage, a bad or empty API key, or a reply cut off three times),
-    asks the fallback model once with the same prompt. Returns (text, usage, the model that answered)."""
-    try:
-        text, usage = ask(model, system, turns)
-        return text, usage, model
-    except (RuntimeError, OSError, KeyError) as first:
-        if not fallback or fallback == model or not os.environ.get(API_KEYS[MODELS[fallback][0]]):
-            raise
-        print(f"    {model} failed ({first}); trying {fallback}", flush=True)
-        try:
-            text, usage = ask(fallback, system, turns)
-        except (RuntimeError, OSError, KeyError) as second:
-            raise RuntimeError(f"{model} failed ({first}), and so did {fallback} ({second})") from None
-        return text, usage, fallback
-
-
 def times_block(codes, terms, times=None):
     """Class meeting times of these courses in these quarters, for plan_prompt's `times`; "" if none are on file."""
     return render_times([norm(c) for c in codes], terms, load_times() if times is None else times)
-
-
-def make_plans(model, system, test, record, ranked="", times="", variants=VARIANTS, fallback=FALLBACK):
-    """Asks for one plan per variant in parallel; only the first variant falls back to Gemini to protect free quota.
-    Returns {name: {"text", "usage", "model", "error"}}; a plan that failed has text None and an error message."""
-    if not variants:
-        return {}
-    prompts = {name: plan_prompt(test, record, f"{ranked}\n\n{nudge}".strip(), times)
-               for name, nudge in variants.items()}
-
-    def one(prompt, fb):
-        try:
-            text, usage, used = ask_with_fallback(model, system, [prompt], fallback=fb)
-            return {"text": text, "usage": usage, "model": used, "error": None}
-        except (RuntimeError, OSError, KeyError) as e:
-            return {"text": None, "usage": None, "model": None, "error": str(e)}
-
-    with ThreadPoolExecutor(len(prompts)) as pool:
-        jobs = {name: pool.submit(one, prompt, fallback if i == 0 else None)
-                for i, (name, prompt) in enumerate(prompts.items())}
-        return {name: job.result() for name, job in jobs.items()}
 
 
 def plan_signature(plan):
@@ -343,8 +230,7 @@ def alternative_prompts(test, record, ranked="", times="", plan_a=None):
     }
 
 
-def cost(model, usage):
-    return sum(usage[k] * rate for k, rate in MODELS[model][2].items()) / 1e6
+RETRYABLE_HTTP = (429, 500, 503, 504, 529)
 
 
 def _sleep_cancelable(seconds, cancel_check):
@@ -355,23 +241,44 @@ def _sleep_cancelable(seconds, cancel_check):
         time.sleep(min(0.25, max(0.0, end - time.time())))
 
 
-def _open_stream(url, headers, body, retries=3, cancel_check=None):
+def _urlopen_with_retry(url, headers, body, retries, waits, sleep, log=False, read=None, cancel_check=None):
+    """POSTs `body` as JSON, retrying RETRYABLE_HTTP statuses and network errors. `waits` is (seconds after a 429,
+    backoff step per attempt after another retryable status, seconds after a network error). With `read`, returns
+    read(response) and retries errors raised while reading too; without it, returns the open response."""
     data = json.dumps(body).encode()
+    rate_limited, step, network = waits
     for attempt in range(retries):
         if cancel_check and cancel_check():
             raise Cancelled("Cancelled by user")
         req = urllib.request.Request(url, data=data, headers={"content-type": "application/json", **headers})
         try:
-            return urllib.request.urlopen(req, timeout=600)
+            if read is None:
+                return urllib.request.urlopen(req, timeout=600)
+            with urllib.request.urlopen(req, timeout=600) as r:
+                return read(r)
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")[:300]
-            if e.code not in (429, 500, 503, 504, 529) or attempt == retries - 1:
+            if e.code not in RETRYABLE_HTTP or attempt == retries - 1:
                 raise RuntimeError(f"HTTP {e.code}: {detail}") from None
-            _sleep_cancelable(30 if e.code == 429 else 10 * (attempt + 1), cancel_check)
-        except OSError:
+            wait = rate_limited if e.code == 429 else step * (attempt + 1)
+            if log:
+                print(f"    HTTP {e.code}, retrying in {wait}s", flush=True)
+            sleep(wait)
+        except OSError as e:
             if attempt == retries - 1:
                 raise
-            _sleep_cancelable(10, cancel_check)
+            if log:
+                print(f"    {e}, retrying", flush=True)
+            sleep(network)
+
+
+def post(url, headers, body, retries=6):
+    return _urlopen_with_retry(url, headers, body, retries, (60, 15, 15), time.sleep, log=True, read=json.load)
+
+
+def _open_stream(url, headers, body, retries=3, cancel_check=None):
+    return _urlopen_with_retry(url, headers, body, retries, (30, 10, 10),
+                               lambda seconds: _sleep_cancelable(seconds, cancel_check), cancel_check=cancel_check)
 
 
 def _iter_sse(resp, cancel_check=None):
@@ -390,121 +297,219 @@ def _iter_sse(resp, cancel_check=None):
             continue
 
 
-def stream_call(model, system, turns, on_event=None, cancel_check=None):
-    """Streaming counterpart of `call()`. Emits ("phase"|"thinking"|"text", payload) via `on_event`."""
-    provider, model_id, _ = MODELS[model]
+def _build_request(provider, model_id, system, turns, stream=False):
+    """Returns (url, headers, body) for one request to the provider; raises KeyError if its API key isn't set."""
     key = os.environ[API_KEYS[provider]]
-    start = time.time()
-    emit = on_event or (lambda _k, _v: None)
-    chunks = []
     if provider == "gemini":
+        method = "streamGenerateContent?alt=sse" if stream else "generateContent"
         body = {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user" if i % 2 == 0 else "model", "parts": [{"text": t}]} for i, t in enumerate(turns)],
             "generationConfig": {"maxOutputTokens": MAX_OUTPUT, "thinkingConfig": {"thinkingLevel": "high"}},
         }
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:streamGenerateContent?alt=sse"
-        usage = {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}
-        stop, feedback = None, None
-        with _open_stream(url, {"x-goog-api-key": key}, body, cancel_check=cancel_check) as resp:
-            for ev in _iter_sse(resp, cancel_check):
-                if ev.get("promptFeedback"):
-                    feedback = ev["promptFeedback"]
-                if ev.get("candidates"):
-                    cand = ev["candidates"][0]
-                    for part in (cand.get("content") or {}).get("parts", []):
-                        txt = part.get("text", "")
-                        if not txt:
-                            continue
-                        if part.get("thought"):
-                            emit("thinking", txt)
-                        else:
-                            chunks.append(txt)
-                            emit("text", txt)
-                    if cand.get("finishReason"):
-                        stop = cand["finishReason"]
-                if u := ev.get("usageMetadata"):
-                    cached = u.get("cachedContentTokenCount", 0)
-                    usage = {"input": u.get("promptTokenCount", 0) - cached, "cache_write": 0, "cache_read": cached,
-                             "output": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
-        if not chunks and stop is None:
-            raise RuntimeError(f"Gemini returned no candidates; promptFeedback={feedback}")
-    else:
-        body = {
-            "model": model_id, "max_tokens": MAX_OUTPUT, "stream": True,
-            "thinking": {"type": "adaptive"}, "output_config": {"effort": "high"},
-            "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            "messages": [{"role": "user" if i % 2 == 0 else "assistant", "content": t} for i, t in enumerate(turns)],
-        }
-        headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
-        usage = {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}
-        stop = None
-        with _open_stream("https://api.anthropic.com/v1/messages", headers, body, cancel_check=cancel_check) as resp:
-            for ev in _iter_sse(resp, cancel_check):
-                kind = ev.get("type")
-                if kind == "error":
-                    err = ev.get("error") or {}
-                    raise RuntimeError(f"Anthropic stream error: {err.get('message') or ev}")
-                elif kind == "message_start":
-                    u = (ev.get("message") or {}).get("usage") or {}
-                    usage["input"] = u.get("input_tokens") or 0
-                    usage["cache_write"] = u.get("cache_creation_input_tokens") or 0
-                    usage["cache_read"] = u.get("cache_read_input_tokens") or 0
-                    usage["output"] = u.get("output_tokens") or 0
-                elif kind == "content_block_start":
-                    btype = (ev.get("content_block") or {}).get("type")
-                    if btype == "thinking":
-                        emit("phase", "thinking")
-                    elif btype == "text":
-                        emit("phase", "writing")
-                elif kind == "content_block_delta":
-                    delta = ev.get("delta") or {}
-                    dtype = delta.get("type")
-                    if dtype == "thinking_delta":
-                        emit("thinking", delta.get("thinking", ""))
-                    elif dtype == "text_delta":
-                        txt = delta.get("text", "")
-                        if txt:
-                            chunks.append(txt)
-                            emit("text", txt)
-                elif kind == "message_delta":
-                    delta = ev.get("delta") or {}
-                    if delta.get("stop_reason"):
-                        stop = delta["stop_reason"]
-                    u = ev.get("usage") or {}
-                    if u.get("output_tokens") is not None:
-                        usage["output"] = u["output_tokens"]
+        return (f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:{method}",
+                {"x-goog-api-key": key}, body)
+    body = {
+        "model": model_id, "max_tokens": MAX_OUTPUT, **({"stream": True} if stream else {}),
+        "thinking": {"type": "adaptive"}, "output_config": {"effort": "high"},
+        "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+        "messages": [{"role": "user" if i % 2 == 0 else "assistant", "content": t} for i, t in enumerate(turns)],
+    }
+    return "https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"}, body
+
+
+def _gemini_usage(meta):
+    cached = meta.get("cachedContentTokenCount", 0)
+    return {"input": meta.get("promptTokenCount", 0) - cached, "cache_write": 0, "cache_read": cached,
+            "output": meta.get("candidatesTokenCount", 0) + meta.get("thoughtsTokenCount", 0)}
+
+
+def _anthropic_usage(u):
+    return {"input": u.get("input_tokens") or 0, "cache_write": u.get("cache_creation_input_tokens") or 0,
+            "cache_read": u.get("cache_read_input_tokens") or 0, "output": u.get("output_tokens") or 0}
+
+
+def _finish(text, usage, stop, start):
     usage["seconds"] = round(time.time() - start, 1)
     usage["stop"] = stop
     if stop in ("max_tokens", "MAX_TOKENS"):
         raise Truncated(stop)
-    return "".join(chunks), usage
+    return text, usage
 
 
-def stream_ask(model, system, turns, on_event=None, cancel_check=None):
+def call(model, system, turns):
+    provider, model_id, _ = MODELS[model]
+    url, headers, body = _build_request(provider, model_id, system, turns)
+    start = time.time()
+    r = post(url, headers, body)
+    if provider == "gemini":
+        if not r.get("candidates"):
+            raise RuntimeError(f"Gemini returned no candidates; promptFeedback={r.get('promptFeedback')}")
+        cand = r["candidates"][0]
+        parts = (cand.get("content") or {}).get("parts", [])
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        return _finish(text, _gemini_usage(r.get("usageMetadata", {})), cand.get("finishReason"), start)
+    text = "".join(b.get("text", "") for b in r["content"] if b["type"] == "text")
+    u = r["usage"]
+    usage = {**_anthropic_usage(u), "input": u["input_tokens"], "output": u["output_tokens"]}
+    return _finish(text, usage, r.get("stop_reason"), start)
+
+
+def _stream_gemini(events, emit):
+    """Returns (text, usage, stop) from Gemini SSE events."""
+    chunks, usage, stop, feedback = [], _gemini_usage({}), None, None
+    for ev in events:
+        if ev.get("promptFeedback"):
+            feedback = ev["promptFeedback"]
+        if ev.get("candidates"):
+            cand = ev["candidates"][0]
+            for part in (cand.get("content") or {}).get("parts", []):
+                txt = part.get("text", "")
+                if not txt:
+                    continue
+                if part.get("thought"):
+                    emit("thinking", txt)
+                else:
+                    chunks.append(txt)
+                    emit("text", txt)
+            if cand.get("finishReason"):
+                stop = cand["finishReason"]
+        if u := ev.get("usageMetadata"):
+            usage = _gemini_usage(u)
+    if not chunks and stop is None:
+        raise RuntimeError(f"Gemini returned no candidates; promptFeedback={feedback}")
+    return "".join(chunks), usage, stop
+
+
+def _stream_anthropic(events, emit):
+    """Returns (text, usage, stop) from Anthropic SSE events."""
+    chunks, usage, stop = [], _anthropic_usage({}), None
+    for ev in events:
+        kind = ev.get("type")
+        if kind == "error":
+            err = ev.get("error") or {}
+            raise RuntimeError(f"Anthropic stream error: {err.get('message') or ev}")
+        elif kind == "message_start":
+            usage = _anthropic_usage((ev.get("message") or {}).get("usage") or {})
+        elif kind == "content_block_start":
+            btype = (ev.get("content_block") or {}).get("type")
+            if btype == "thinking":
+                emit("phase", "thinking")
+            elif btype == "text":
+                emit("phase", "writing")
+        elif kind == "content_block_delta":
+            delta = ev.get("delta") or {}
+            dtype = delta.get("type")
+            if dtype == "thinking_delta":
+                emit("thinking", delta.get("thinking", ""))
+            elif dtype == "text_delta":
+                txt = delta.get("text", "")
+                if txt:
+                    chunks.append(txt)
+                    emit("text", txt)
+        elif kind == "message_delta":
+            delta = ev.get("delta") or {}
+            if delta.get("stop_reason"):
+                stop = delta["stop_reason"]
+            u = ev.get("usage") or {}
+            if u.get("output_tokens") is not None:
+                usage["output"] = u["output_tokens"]
+    return "".join(chunks), usage, stop
+
+
+def stream_call(model, system, turns, on_event=None, cancel_check=None):
+    """Streaming counterpart of `call()`. Emits ("phase"|"thinking"|"text", payload) via `on_event`."""
+    provider, model_id, _ = MODELS[model]
+    url, headers, body = _build_request(provider, model_id, system, turns, stream=True)
+    start = time.time()
+    emit = on_event or (lambda _k, _v: None)
+    read = _stream_gemini if provider == "gemini" else _stream_anthropic
+    with _open_stream(url, headers, body, cancel_check=cancel_check) as resp:
+        text, usage, stop = read(_iter_sse(resp, cancel_check), emit)
+    return _finish(text, usage, stop, start)
+
+
+def cost(model, usage):
+    return sum(usage[k] * rate for k, rate in MODELS[model][2].items()) / 1e6
+
+
+def _retry_truncated(fn, log=False):
     for attempt in range(3):
         try:
-            return stream_call(model, system, turns, on_event=on_event, cancel_check=cancel_check)
+            return fn()
         except Truncated:
             if attempt == 2:
                 raise
+            if log:
+                print("    truncated, retrying", flush=True)
 
 
-def stream_ask_with_fallback(model, system, turns, on_event=None, cancel_check=None, fallback=FALLBACK):
+def ask(model, system, turns):
+    return _retry_truncated(lambda: call(model, system, turns), log=True)
+
+
+def stream_ask(model, system, turns, on_event=None, cancel_check=None):
+    return _retry_truncated(lambda: stream_call(model, system, turns, on_event=on_event, cancel_check=cancel_check))
+
+
+FALLBACK = "gemini-3-flash"
+
+
+def _call_with_fallback(ask_model, model, fallback, on_fallback, passthrough=()):
+    """Returns (*ask_model(model), model); if that fails, calls on_fallback(error) and returns
+    (*ask_model(fallback), fallback). Exceptions in `passthrough` propagate without falling back."""
     try:
-        text, usage = stream_ask(model, system, turns, on_event=on_event, cancel_check=cancel_check)
+        text, usage = ask_model(model)
         return text, usage, model
-    except Cancelled:
+    except passthrough:
         raise
     except (RuntimeError, OSError, KeyError) as first:
         if not fallback or fallback == model or not os.environ.get(API_KEYS[MODELS[fallback][0]]):
             raise
-        if on_event:
-            on_event("fallback", fallback)
+        on_fallback(first)
         try:
-            text, usage = stream_ask(fallback, system, turns, on_event=on_event, cancel_check=cancel_check)
-        except Cancelled:
+            text, usage = ask_model(fallback)
+        except passthrough:
             raise
         except (RuntimeError, OSError, KeyError) as second:
             raise RuntimeError(f"{model} failed ({first}), and so did {fallback} ({second})") from None
         return text, usage, fallback
+
+
+def ask_with_fallback(model, system, turns, fallback=FALLBACK):
+    """Like ask(), but if the model fails (an outage, a bad or empty API key, or a reply cut off three times),
+    asks the fallback model once with the same prompt. Returns (text, usage, the model that answered)."""
+    return _call_with_fallback(
+        lambda m: ask(m, system, turns), model, fallback,
+        lambda first: print(f"    {model} failed ({first}); trying {fallback}", flush=True))
+
+
+def stream_ask_with_fallback(model, system, turns, on_event=None, cancel_check=None, fallback=FALLBACK):
+    def on_fallback(_first):
+        if on_event:
+            on_event("fallback", fallback)
+
+    return _call_with_fallback(
+        lambda m: stream_ask(m, system, turns, on_event=on_event, cancel_check=cancel_check),
+        model, fallback, on_fallback, passthrough=(Cancelled,))
+
+
+def make_plans(model, system, test, record, ranked="", times="", variants=VARIANTS, fallback=FALLBACK):
+    """Asks for one plan per variant in parallel; only the first variant falls back to Gemini to protect free quota.
+    Returns {name: {"text", "usage", "model", "error"}}; a plan that failed has text None and an error message."""
+    if not variants:
+        return {}
+    prompts = {name: plan_prompt(test, record, f"{ranked}\n\n{nudge}".strip(), times)
+               for name, nudge in variants.items()}
+
+    def one(prompt, fb):
+        try:
+            text, usage, used = ask_with_fallback(model, system, [prompt], fallback=fb)
+            return {"text": text, "usage": usage, "model": used, "error": None}
+        except (RuntimeError, OSError, KeyError) as e:
+            return {"text": None, "usage": None, "model": None, "error": str(e)}
+
+    with ThreadPoolExecutor(len(prompts)) as pool:
+        jobs = {name: pool.submit(one, prompt, fallback if i == 0 else None)
+                for i, (name, prompt) in enumerate(prompts.items())}
+        return {name: job.result() for name, job in jobs.items()}

@@ -16,7 +16,7 @@ import numpy as np
 
 ML = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(ML))
-from ml.ranker import FEATURES, MajorIndex, training_queries  # noqa: E402
+from ml.ranker import FEATURES, load_training_queries  # noqa: E402
 from planner import load_checkers, load_histories  # noqa: E402
 
 OUT = os.path.join(ML, "output")
@@ -42,9 +42,7 @@ PER_STUDENT = {"progress", "courses_done"}
 
 
 def build_queries():
-    checkers = load_checkers()
-    index = {k: MajorIndex(chk) for k, chk in checkers.items()}
-    return training_queries(index, load_histories())
+    return load_training_queries(load_checkers(), load_histories())
 
 
 def write_csv(queries, path):
@@ -72,8 +70,11 @@ def sample_rows(q, n):
     """Every course the student took next, then the not-taken courses that look most like requirements."""
     f = {name: i for i, name in enumerate(FEATURES)}
     taken = [i for i in range(len(q["y"])) if q["y"][i]][:n]
-    likeness = lambda i: (q["X"][i][f["fills_missing_fixed"]], q["X"][i][f["fills_missing_pick"]],  # noqa: E731
-                          q["X"][i][f["unlocks_missing"]], q["X"][i][f["text_similarity"]])
+
+    def likeness(i):
+        return tuple(q["X"][i][f[name]] for name in
+                     ("fills_missing_fixed", "fills_missing_pick", "unlocks_missing", "text_similarity"))
+
     rest = sorted((i for i in range(len(q["y"])) if not q["y"][i]), key=likeness, reverse=True)
     return taken + rest[: n - len(taken)]
 
@@ -87,7 +88,9 @@ def draw(queries, q, idx, path, show):
     X = np.vstack([qq["X"] for qq in queries])
     y = np.concatenate([qq["y"] for qq in queries])
     lo, hi = X.min(axis=0), X.max(axis=0)
-    scale = lambda v: (v - lo) / np.where(hi > lo, hi - lo, 1)  # noqa: E731
+
+    def scale(v):
+        return (v - lo) / np.where(hi > lo, hi - lo, 1)
 
     fig = plt.figure(figsize=(14, 13))
     grid = fig.add_gridspec(2, 1, height_ratios=[len(idx) + 4, 15], hspace=0.45, top=0.95)
